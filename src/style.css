@@ -214,3 +214,28 @@ body .note{font-size:12px!important}
 /* With larger text more pages scroll, so the way back stays in view. */
 .overlay>.close,.overlay .mission-intro:not(.mission-brief)>.buttonbar,.overlay .mission-intro:not(.mission-brief)>#advance{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 5px #152a23}
 @media (orientation:landscape) and (max-height:540px){body .overlay p,body .overlay li,body .overlay .brief-task{font-size:14px!important}body .overlay .mission-brief h2,body .overlay .mission-intro h2{font-size:21px!important}body .overlay h2{font-size:18px!important}}
+
+/* v0.6.5: SELECT and START move out of the thumbs' path. In portrait and on
+   desktop they sit centred on their own row below the D-pad and A/B, slanted
+   like a Game Boy, with the speaker grille to the lower right. The console
+   logo keeps the space between the D-pad and the action buttons. The small
+   landscape layout keeps its own placement. */
+@media not all and (orientation:landscape) and (max-height:540px){
+ .controls{grid-template-rows:auto auto}
+ .controls>.left{grid-column:1;grid-row:1}
+ .controls>.brandplate{grid-column:2;grid-row:1;align-self:center;justify-self:center;margin-bottom:18px}
+ .controls>.right{grid-column:3;grid-row:1}
+ .controls>.middle{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0;margin:22px 0 0;padding:0}
+ .controls .systemkeys{grid-column:2;display:flex;flex-wrap:nowrap;gap:20px;justify-content:center}
+ .controls .systemkeys div{display:grid;justify-items:center;gap:7px;transform:rotate(-25deg)}
+ .controls .pillkey{position:relative;width:46px;height:15px;min-height:15px;transform:none}
+ .controls .pillkey:after{content:"";position:absolute;inset:-12px -6px}
+ .controls .pillkey.pressed,.controls .pillkey:active{transform:translateY(2px)}
+ .controls .systemkeys label{font-size:9px;letter-spacing:.06em}
+ .controls>.middle .speaker{grid-column:3;justify-self:center}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-height:700px){
+ .controls{padding-top:8px;padding-bottom:6px}
+ .controls>.middle{margin-top:10px}
+ .controls>.brandplate{margin-bottom:10px}
+}
