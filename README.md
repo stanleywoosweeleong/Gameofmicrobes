@@ -1,7 +1,9 @@
-# Game of Microbes (v0.6.3)
+# Game of Microbes (v0.6.4)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
+
+Reading text in mission cards, the journal, atlas, map, pause screen, prompt line and help is 13px on phones (12px for small labels) with heavier weight; back buttons stay in view while a long page scrolls.
 
 In portrait, mission cards, maps and menus grow the screen into the spare console space so nothing is cut off; the title and action buttons stay pinned if a card still needs to scroll.
 

@@ -193,6 +193,28 @@ html{touch-action:manipulation;overscroll-behavior-x:none}
 /* v0.6.3: console brand shows the game name on two lines. */
 .brandplate{line-height:.95;text-align:center;word-spacing:.18em}.brandplate span{display:block}
 
+
+/* v0.6.4: easier reading. Card, journal, atlas, map, pause, prompt and help
+   text was 8-11px on phones; raise it to 12-13px and give it more weight.
+   The pixel playfield, HUD and console keep their size. */
+body .overlay p,body .overlay li,body .overlay .brief-task{font-size:clamp(13px,2.1vw,16px)!important;font-weight:500;line-height:1.4!important}
+body .overlay .brief-task{font-weight:600}
+body .overlay .mission-list li{font-size:clamp(12.5px,1.9vw,14px)!important}
+body .overlay .heading,body .overlay .mission-intro .chapter{font-size:clamp(11px,1.6vw,12px)!important;font-weight:800;letter-spacing:.1em!important}
+body .overlay .mission-brief h2,body .overlay .mission-intro h2{font-size:clamp(20px,3.6vw,28px)!important}
+body .overlay h2{font-size:clamp(17px,3vw,22px)!important}
+body .overlay button{font-size:clamp(12px,1.8vw,13px)!important;font-weight:800}
+body .overlay .brief-grid b{font-size:11px!important}
+body .overlay .brief-grid small{font-size:11px!important;font-weight:600;line-height:1.3;color:#d3e3c9}
+body .overlay .text-muted,body .overlay .nav-legend,body .overlay a,body .overlay .medal{font-size:12px!important;font-weight:600;line-height:1.35}
+body .overlay .text-muted{color:#c9dcbf}
+body .prompt{font-size:clamp(12px,1.9vw,14px)!important;font-weight:700}
+body .help{font-size:13px!important;line-height:1.5}
+body .note{font-size:12px!important}
+/* With larger text more pages scroll, so the way back stays in view. */
+.overlay>.close,.overlay .mission-intro:not(.mission-brief)>.buttonbar,.overlay .mission-intro:not(.mission-brief)>#advance{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 5px #152a23}
+@media (orientation:landscape) and (max-height:540px){body .overlay p,body .overlay li,body .overlay .brief-task{font-size:14px!important}body .overlay .mission-brief h2,body .overlay .mission-intro h2{font-size:21px!important}body .overlay h2{font-size:18px!important}}
+
 /* ---------- Stains (bacteria) ---------- */
 .il{--fb:#F6F1E2}
 .il .fieldbg{fill:var(--fb)}
@@ -276,7 +298,7 @@ html{touch-action:manipulation;overscroll-behavior-x:none}
 <section id="playArea" class="console" aria-label="Pocket game console"><div class="console-edge"></div><div class="bezel"><div class="bezelhead"><div><i></i> FIELD LINK</div><span>MICRO DISPLAY / 16</span><div class="battery">▪▪▪</div></div><div class="screen" id="screen"><canvas id="world" width="384" height="240" role="img" aria-label="Pixel-art campaign world; use the D-pad to explore and A to interact"></canvas><div class="hud"><span><span class="hud-label">MISSION</span> <b id="count">1/5</b></span><span class="hud-right"><span class="hud-label">XP</span> <b id="xp">000</b></span></div><div class="statusline" id="statusline"></div><div class="prompt" id="prompt">Press A to start your expedition.</div><div class="overlay" id="overlay" hidden></div></div><div class="bezelfoot"><button id="focusGame" class="focus-button" aria-label="Fit game console to the viewport">⛶ FIT GAME</button><button id="screenHelp" class="focus-button" aria-expanded="false" aria-controls="gameHelp">? HELP</button><button id="navButton" class="nav-button" aria-label="Open map and mission hints">⌖ MAP / HINT</button></div></div>
 <div class="controls"><div class="left"><div class="control-label">DIRECTION</div><div class="dpad"><button class="d-up dir" data-key="up" aria-label="Move up"><span>▲</span></button><button class="d-left dir" data-key="left" aria-label="Move left"><span>◀</span></button><div class="d-centre"></div><button class="d-right dir" data-key="right" aria-label="Move right"><span>▶</span></button><button class="d-down dir" data-key="down" aria-label="Move down"><span>▼</span></button></div></div>
 <div class="middle"><div class="brandplate">GAME OF<span>MICROBES</span></div><div class="systemkeys"><div><button id="select" class="pillkey" data-key="select" aria-label="Open mission journal"></button><label>SELECT</label></div><div><button id="start" class="pillkey" data-key="start" aria-label="Pause or resume"></button><label>START</label></div></div><div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="right"><div class="control-label">ACTION</div><div class="actioncluster"><div class="buttonwrap bwrap"><button class="action b" data-key="b" aria-label="Run or back">B</button><small>DASH / BACK</small></div><div class="buttonwrap awrap"><button class="action a" data-key="a" aria-label="Interact or confirm">A</button><small>ACT / ATTACK</small></div></div></div></div><div class="console-bottom"><span>GOM—06.3</span><span>LOCAL EDITION</span></div></section>
+<div class="right"><div class="control-label">ACTION</div><div class="actioncluster"><div class="buttonwrap bwrap"><button class="action b" data-key="b" aria-label="Run or back">B</button><small>DASH / BACK</small></div><div class="buttonwrap awrap"><button class="action a" data-key="a" aria-label="Interact or confirm">A</button><small>ACT / ATTACK</small></div></div></div></div><div class="console-bottom"><span>GOM—06.4</span><span>LOCAL EDITION</span></div></section>
 <footer id="gameHelp"><div class="help"><b>Move</b> D-pad or arrow keys <span>·</span> <b>Action</b> A / Z <span>·</span> <b>Run / back</b> B / X <span>·</span> <b>Journal</b> Select / J <span>·</span> <b>Pause</b> Start / Enter <span>·</span> <b>Map</b> Hint / M</div><p class="note">Scientific teaching game · Symbolic scale and resource values · Not a diagnostic tool.</p><button id="closeHelp" class="focus-button">Close help</button></footer></main><dialog id="audioPanel" aria-labelledby="audioTitle"><div class="audio-panel-head"><h2 id="audioTitle">8-bit sound studio</h2><button id="audioClose">Close</button></div><label for="musicVolume">Music <span id="musicValue"></span></label><input id="musicVolume" type="range" min="0" max="100" step="1"><label for="effectsVolume">Effects <span id="effectsValue"></span></label><input id="effectsVolume" type="range" min="0" max="100" step="1"><label for="trackPreview">Soundtrack preview</label><select id="trackPreview"></select><p id="previewLabel" aria-live="polite">Choose a track to listen.</p><div class="audio-panel-actions"><button id="previewTrack">▶ Play track</button><button id="previewEffect">Test effect</button></div><small>Chapter music changes automatically. No external audio files.</small></dialog><script>/* MicrobeScope drawing engine.
    Every view is drawn inside an eyepiece: a 340×284 frame with a round field
    (centre 170,140, radius 124). Drawings are inline SVG. Colours for stains

@@ -192,3 +192,25 @@ html{touch-action:manipulation;overscroll-behavior-x:none}
 
 /* v0.6.3: console brand shows the game name on two lines. */
 .brandplate{line-height:.95;text-align:center;word-spacing:.18em}.brandplate span{display:block}
+
+
+/* v0.6.4: easier reading. Card, journal, atlas, map, pause, prompt and help
+   text was 8-11px on phones; raise it to 12-13px and give it more weight.
+   The pixel playfield, HUD and console keep their size. */
+body .overlay p,body .overlay li,body .overlay .brief-task{font-size:clamp(13px,2.1vw,16px)!important;font-weight:500;line-height:1.4!important}
+body .overlay .brief-task{font-weight:600}
+body .overlay .mission-list li{font-size:clamp(12.5px,1.9vw,14px)!important}
+body .overlay .heading,body .overlay .mission-intro .chapter{font-size:clamp(11px,1.6vw,12px)!important;font-weight:800;letter-spacing:.1em!important}
+body .overlay .mission-brief h2,body .overlay .mission-intro h2{font-size:clamp(20px,3.6vw,28px)!important}
+body .overlay h2{font-size:clamp(17px,3vw,22px)!important}
+body .overlay button{font-size:clamp(12px,1.8vw,13px)!important;font-weight:800}
+body .overlay .brief-grid b{font-size:11px!important}
+body .overlay .brief-grid small{font-size:11px!important;font-weight:600;line-height:1.3;color:#d3e3c9}
+body .overlay .text-muted,body .overlay .nav-legend,body .overlay a,body .overlay .medal{font-size:12px!important;font-weight:600;line-height:1.35}
+body .overlay .text-muted{color:#c9dcbf}
+body .prompt{font-size:clamp(12px,1.9vw,14px)!important;font-weight:700}
+body .help{font-size:13px!important;line-height:1.5}
+body .note{font-size:12px!important}
+/* With larger text more pages scroll, so the way back stays in view. */
+.overlay>.close,.overlay .mission-intro:not(.mission-brief)>.buttonbar,.overlay .mission-intro:not(.mission-brief)>#advance{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 5px #152a23}
+@media (orientation:landscape) and (max-height:540px){body .overlay p,body .overlay li,body .overlay .brief-task{font-size:14px!important}body .overlay .mission-brief h2,body .overlay .mission-intro h2{font-size:21px!important}body .overlay h2{font-size:18px!important}}
