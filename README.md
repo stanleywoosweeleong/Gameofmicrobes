@@ -1,4 +1,4 @@
-# MicrobeScope — Arcade Adventure (v0.6)
+# Game of Microbes — MicrobeScope Arcade Adventure (v0.6.1)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
@@ -7,6 +7,13 @@ The landscape layout fits the available mobile viewport, including safe-area ins
 
 Landscape uses the live visible viewport, with a non-scrolling game console, a compact header, and an optional HELP drawer. Portrait retains scrolling; FIT GAME recenters the console. Controller touch input suppresses native selection, double-tap gestures and synthetic duplicate clicks without disabling page pinch zoom.
 
+## Install as a web app
+- Manifest: `manifest.webmanifest`; stable ID `/Gameofmicrobes/` (resolved at the Pages origin).
+- Start URL and scope are restricted to this game. The original MicrobeScope PWA is independent.
+- Dedicated PNG icons include 192px, 512px, maskable 512px, and 180px Apple touch icon. Regenerate with `python make-icons.py`.
+- The scoped service worker caches the game shell for offline use after a successful online load. Network-first navigation serves the latest online version; old game-specific caches are cleaned on activation.
+- In Safari, use Share → Add to Home Screen. Existing saves use browser storage; installing can create a separate storage context on some devices, so do not delete your original web app solely to change the icon.
+ 
 ## Controls
 - Direction pad / arrows / WASD: move
 - A / Z: interact, collect, capture, confirm; hold to repeat attacks in the arena
@@ -35,6 +42,7 @@ The original MicrobeScope scientific illustrations and reference entries are ada
 - AMF: https://invam.ku.edu/
 
 ## Build and tests
+node src/pwa-test.cjs verifies manifest ID, icon dimensions, scope and mocked offline caching.
 node src/audio-test.cjs verifies the six arrangements and mocked WebAudio scheduling.
 python3 build.py rebuilds all code and embedded art into the HTML file.
 node src/test.cjs runs a full five-chapter logic test (mocked DOM/canvas).

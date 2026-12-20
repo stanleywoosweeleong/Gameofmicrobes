@@ -167,3 +167,8 @@ html{touch-action:manipulation;overscroll-behavior-x:none}
 @media(orientation:landscape) and (max-height:540px){#audioPanel{padding:10px 12px}.audio-panel-head{margin-bottom:4px}#audioPanel label{margin-top:3px}#audioPanel input[type=range]{margin:0 0 2px}#audioPanel select{padding:5px}#audioPanel button{min-height:26px;padding:5px 9px}}
 @media(max-width:420px){.logo strong{font-size:12px}.logo small{font-size:7px}.logo-mark{font-size:25px}#musicMixer{font-size:9px;padding:6px 5px}.topActions{gap:2px}}
 @media(max-width:360px){.logo strong{font-size:10px}.logo small{display:none}.logo-mark{font-size:22px}.topActions .audio{padding:5px 5px;font-size:9px}}
+.logo-mark.game-icon{display:block;width:36px;height:36px;object-fit:contain;image-rendering:pixelated;flex-shrink:0;border-radius:8px}
+.logo{min-width:0}.logo strong{word-spacing:.02em}
+@media(max-width:480px){.logo-mark.game-icon{width:27px;height:27px;border-radius:6px}.logo strong{font-size:11px;letter-spacing:.035em}.logo small{font-size:7px;letter-spacing:.12em}}
+@media(max-width:360px){.logo-mark.game-icon{width:23px;height:23px}.logo strong{font-size:9px}}
+@media(orientation:landscape) and (max-height:540px){.logo-mark.game-icon{width:23px;height:23px;border-radius:5px}.logo strong{font-size:11px}}
