@@ -2,10 +2,18 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1],els=new Map(),events={};
 const canvas=new Proxy({measureText:t=>({width:t.length*4})},{get(o,k){return k in o?o[k]:(()=>{})},set(o,k,v){o[k]=v;return true}});
-function element(id){if(!els.has(id))els.set(id,{textContent:'',innerHTML:'',hidden:false,style:{},dataset:{},getContext:()=>canvas,addEventListener(){},setAttribute(){},classList:{add(){},remove(){}}});return els.get(id)}
+function element(id){if(!els.has(id))els.set(id,{textContent:'',innerHTML:'',hidden:false,style:{},dataset:{},getContext:()=>canvas,handlers:{},addEventListener(type,fn){this.handlers[type]=fn},setAttribute(){},classList:{add(){},remove(){}}});return els.get(id)}
 const buttons=['up','down','left','right','a','b','start','select'].map(k=>Object.assign(element('btn-'+k),{dataset:{key:k}}));
 const context={console,window:null,document:{getElementById:element,querySelectorAll:s=>s==='[data-key]'?buttons:[],querySelector:()=>null,addEventListener(){}},localStorage:{m:{},getItem(k){return this.m[k]||null},setItem(k,v){this.m[k]=v}},requestAnimationFrame(){},confirm:()=>true};context.window=context;context.addEventListener=(k,v)=>events[k]=v;vm.createContext(context);vm.runInContext(js,context);const r=s=>vm.runInContext(s,context);
 assert.equal(r('screenMode'),'intro');r('cmd("a")');assert.equal(r('screenMode'),'world');
+// Rapid multitouch and Safari synthetic click: only one logical action edge; all releases clear held state.
+r('let inputCalls=0;let originalCmd=cmd;cmd=k=>{inputCalls++};down("a","finger1");down("a","finger2");up("finger1")');
+assert.equal(r('inputCalls'),1);assert.equal(r('pressed.has("a")'),true);r('up("finger2")');assert.equal(r('pressed.has("a")'),false);
+const aButton=element('btn-a');let prevented=0;const evt={pointerId:24,button:0,cancelable:true,preventDefault(){prevented++}};
+for(let i=0;i<20;i++){aButton.handlers.pointerdown(evt);aButton.handlers.pointerup(evt);aButton.handlers.click({...evt,detail:0})}
+assert.equal(r('inputCalls'),21);assert.equal(r('held.size'),0);assert.equal(r('pressed.size'),0);assert(prevented>=40);
+aButton.handlers.pointerdown(evt);aButton.handlers.pointercancel(evt);assert.equal(r('pressed.size'),0);
+r('cmd=originalCmd');
 function reach(targets){let reachable=r(`(()=>{let start={x:Math.round(player.x),y:Math.round(player.y)},q=[[start.x,start.y]],seen=new Set([start.x+","+start.y]);for(let i=0;i<q.length;i++){let [x,y]=q[i];for(let [dx,dy] of [[4,0],[-4,0],[0,4],[0,-4]]){let nx=x+dx,ny=y+dy,k=nx+","+ny;if(!seen.has(k)&&!solid(nx,ny)){seen.add(k);q.push([nx,ny])}}}return (${targets}).map(s=>q.some(([x,y])=>Math.hypot(s.x-x,s.y-y)<24))})()`);assert(reachable.every(Boolean),JSON.stringify(reachable))}
 reach('[...labSpots,bench]');assert.equal(r('navItems().length'),4);r('openNav()');assert.equal(r('screenMode'),'nav');assert(element('overlay').innerHTML.includes('Microscope'));r('cmd("b")');assert.equal(r('screenMode'),'world');r('down("right","t");step(.1);up("t")');assert(r('player.x')>50);
 for(let i=0;i<3;i++)r('player.x=labSpots['+i+'].x;player.y=labSpots['+i+'].y;interact()');

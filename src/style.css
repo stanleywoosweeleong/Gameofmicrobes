@@ -70,3 +70,40 @@ main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env
  .overlay .brief-actions button{font-size:10px;min-height:29px;padding:4px 6px}
  .overlay .mission-brief{gap:3px}
 }
+
+/* v0.5.2: a scrollable page around a near-full-viewport game console. */
+html{touch-action:manipulation;overscroll-behavior-x:none}
+.console,.console *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.console button,.top button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.controls{touch-action:pan-y}
+.console [data-key],.console [data-key] *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.console [data-key] span{pointer-events:none}
+.focus-button{border:1px solid #7b9b7b;background:#31483c;color:#d9e8c7;cursor:pointer;border-radius:5px;padding:5px 8px;min-height:30px;font:800 10px ui-monospace,monospace;box-shadow:0 2px #172a21}
+.focus-button:active{transform:translateY(2px);box-shadow:none}
+#playArea{scroll-margin-block:5px}
+@media (pointer:coarse) and (orientation:portrait){
+ main{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .top{padding:0 4px;min-height:42px}
+ .console{min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 14px);display:flex;flex-direction:column;padding:10px 7px 12px;border-radius:20px 20px 38px 20px}
+ .bezel{padding:5px 5px 6px}
+ .screen{width:100%;max-height:none;aspect-ratio:8/5}
+ .controls{flex:1;grid-template-columns:minmax(0,1.1fr) minmax(65px,.66fr) minmax(0,1.1fr);align-content:center;gap:5px;padding:15px 5px}
+ .dpad{width:min(100%,160px);max-width:none}
+ .dir{font-size:clamp(17px,5vw,26px)}
+ .actioncluster{gap:7px;min-height:130px}
+ .action{width:min(100%,78px);font-size:clamp(26px,7vw,38px)}
+ .systemkeys{gap:6px;flex-wrap:wrap}.pillkey{min-height:23px;width:32px;transform:none}
+ .middle{gap:12px}.console-bottom{padding-bottom:5px}
+ .help{margin:20px 8px 10px}.note{padding:0 8px 15px}
+}
+@media (orientation:landscape) and (max-height:540px){
+ main{--game-w:clamp(210px,calc((var(--avail-h) - 66px)*1.6),740px)}
+ .console{min-height:calc(var(--avail-h) - 10px);grid-template-columns:minmax(75px,1fr) minmax(0,min(var(--game-w),calc(100% - 164px))) minmax(75px,1fr);padding:5px 7px;align-content:center;align-items:center;grid-template-rows:minmax(0,1fr) auto}
+ .bezel{align-self:center}
+ .bezelhead{padding:1px 2px 3px}
+ .bezelfoot{padding:2px 1px 0;min-height:28px}
+ .focus-button,.nav-button{min-height:26px;padding:3px 7px}
+ .help,.note{display:block;margin:12px 6px 5px;font-size:10px}
+ .systemkeys div{gap:3px}
+ .action{max-width:78px}
+}
