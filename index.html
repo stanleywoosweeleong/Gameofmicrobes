@@ -14,6 +14,63 @@
 .nav-head{display:flex;justify-content:space-between;align-items:center;gap:5px;position:sticky;top:0;background:#152a23;z-index:2;padding:2px 0 4px}.nav-head h2{margin:0}.nav-head button{white-space:nowrap}.overlay .nav-next{color:#ffe4a1;font-weight:700;margin:4px 0 8px}.nav-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:start}.nav-map{position:relative;aspect-ratio:608/384;background:#425b43;border:2px solid #a1b98a;border-radius:5px;overflow:hidden}.nav-block{position:absolute;background:#263e32;border:1px solid #7b8f69;border-radius:3px}.nav-pin,.nav-player{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:18px;height:18px;font:800 10px ui-monospace,monospace;border:1px solid #233a2b;border-radius:50%;background:#ffe38a;color:#263829;z-index:1}.nav-pin.done{background:#9bcd80}.nav-pin.locked{background:#8b9c91;color:#172a20}.nav-pin.target{outline:2px solid #fff2b5;outline-offset:1px}.nav-player{background:#20392d;color:white;border:1px solid #fff;z-index:2;width:15px;height:15px}.nav-dot{position:absolute;background:#ffe38a;width:3px;height:3px;border-radius:50%;transform:translate(-50%,-50%)}.overlay .nav-legend{font-size:10px;color:#dce9c6;margin:0 0 4px}.overlay .nav-current{color:#ffe38a;border-color:#ffe38a}.overlay #navToggle{margin:5px 0}
 @media(max-width:480px){.nav-layout{grid-template-columns:1fr;gap:5px}.nav-map{max-height:135px;max-width:100%;width:210px;margin:auto}.nav-pin{width:15px;height:15px;font-size:9px}.nav-button{font-size:10px;min-height:32px}.nav-list .mission-list{grid-template-columns:1fr 1fr;gap:3px}.nav-list .mission-list li{overflow-wrap:anywhere}}
 
+/* v0.5.1: fit the playable console to the visible mobile viewport.
+   Keep mission title/actions outside the scroll region; never center overflowing text. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.overlay{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.overlay .mission-intro{justify-content:flex-start;min-height:0}
+.overlay .mission-brief{height:100%;min-height:0;display:flex;gap:5px;padding:2px 4px;overflow:hidden}
+.brief-header{flex:0 0 auto;width:100%;min-width:0}
+.overlay .mission-brief h2{margin:3px 0 0;font-size:clamp(17px,3.3vw,27px);line-height:1.1;overflow-wrap:anywhere}
+.brief-scroll{flex:1 1 auto;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding-right:4px}
+.overlay .brief-task{font-weight:600;color:#eff5d9;margin-top:2px}
+.overlay .brief-actions{flex:0 0 auto;width:100%;padding-top:4px;border-top:1px solid #73946b;gap:5px}
+.overlay .brief-actions button{margin:0;min-height:30px;white-space:normal}
+.overlay .brief-actions #begin{flex:1 1 auto}
+.overlay .brief-actions #openJournal{flex:1 1 auto}
+.overlay .brief-grid{width:100%;margin-bottom:0}
+.overlay .pause{height:auto;min-height:100%;place-content:start center;padding:4px 0}
+@media (orientation:landscape) and (max-height:540px){
+  main{--avail-h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--game-w:clamp(210px,calc((var(--avail-h) - 112px)*1.6),560px);max-width:none;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom));padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}
+  .top{margin:0 2px 4px;min-height:30px}
+  .logo{gap:5px}.logo-mark{font-size:24px}.logo strong{font-size:12px}.logo small{font-size:7px}
+  .topActions .audio{font-size:10px;padding:4px 9px;min-height:28px}
+  .console{grid-template-columns:minmax(70px,1fr) minmax(0,min(var(--game-w),calc(100% - 164px))) minmax(70px,1fr);grid-template-rows:minmax(0,1fr) auto;gap:3px 7px;padding:6px 8px 7px;border-radius:19px 19px 32px 19px;align-items:center}
+  .bezel{grid-row:1/3;grid-column:2;min-width:0;padding:4px 5px 3px;border-radius:9px 9px 16px 9px}
+  .bezelhead{padding:2px 2px 4px;font-size:7px;letter-spacing:.08em}.bezelhead i{width:5px;height:5px;margin-right:2px}
+  .screen{border-width:2px;width:100%;max-height:none;aspect-ratio:8/5}
+  .bezelfoot{padding:3px 1px 0;font-size:6px;letter-spacing:.06em;min-height:28px}
+  .nav-button{min-height:27px;font-size:10px;padding:4px 7px}
+  .left{grid-column:1;grid-row:1;align-self:center}
+  .right{grid-column:3;grid-row:1/3;align-self:center}
+  .middle{grid-column:1;grid-row:2;flex-direction:column;gap:2px;align-self:end;margin:0;padding:0 0 6px}
+  .brandplate,.speaker{display:none}.systemkeys{gap:9px}.systemkeys div{gap:4px}.systemkeys label{font-size:7px}.pillkey{width:32px;height:23px;transform:none}
+  .dpad{width:min(100%,clamp(80px,calc(var(--avail-h)*.44),148px));max-width:none}
+  .control-label{font-size:8px;margin-bottom:5px}
+  .actioncluster{min-height:0;gap:6px}.buttonwrap{gap:6px;width:46%}
+  .action{width:min(100%,70px);max-width:70px;font-size:clamp(22px,4vw,32px)}
+  .buttonwrap small{font-size:7px;white-space:normal}.awrap{margin-bottom:17px}.bwrap{margin-top:17px}
+  .help,.note{display:none}
+  .overlay{padding:5px 7px}
+  .overlay h2{font-size:16px}.overlay p{font-size:11px;line-height:1.25;margin:3px 0}
+  .overlay .mission-intro{gap:3px;padding:1px 2px}
+  .overlay .mission-brief h2{font-size:clamp(15px,2.2vw,21px);line-height:1.1;margin:2px 0}
+  .overlay .mission-intro .chapter{font-size:8px;letter-spacing:.09em}
+  .overlay .brief-grid{gap:3px;margin:3px 0}.overlay .brief-grid>div{padding:3px 4px}.brief-grid b{font-size:8px}.brief-grid small{font-size:8px;margin-top:2px}
+  .overlay .brief-actions button{font-size:10px;min-height:28px;padding:4px 6px}
+  .overlay .record svg{max-height:110px}.overlay .focusui svg{max-height:100px}
+  .overlay .nav-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+  .overlay .nav-head h2{font-size:15px}.overlay .mission-list li{font-size:10px;padding:3px 4px}
+  .hud{font-size:11px;padding:4px 5px}.statusline{top:22px;left:4px;font-size:8px;gap:3px}.statusline>span{padding:2px 3px}.meter{width:24px}
+  .prompt{font-size:10px;min-height:20px;padding:3px 5px}
+}
+@media (max-width:480px) and (orientation:portrait){
+ .overlay .mission-brief h2{font-size:18px}
+ .overlay .brief-actions button{font-size:10px;min-height:29px;padding:4px 6px}
+ .overlay .mission-brief{gap:3px}
+}
+
 /* ---------- Stains (bacteria) ---------- */
 .il{--fb:#F6F1E2}
 .il .fieldbg{fill:var(--fb)}
@@ -97,7 +154,7 @@
 <section class="console" aria-label="Pocket game console"><div class="console-edge"></div><div class="bezel"><div class="bezelhead"><div><i></i> FIELD LINK</div><span>MICRO DISPLAY / 16</span><div class="battery">▪▪▪</div></div><div class="screen" id="screen"><canvas id="world" width="384" height="240" role="img" aria-label="Pixel-art campaign world; use the D-pad to explore and A to interact"></canvas><div class="hud"><span><span class="hud-label">MISSION</span> <b id="count">1/5</b></span><span class="hud-right"><span class="hud-label">XP</span> <b id="xp">000</b></span></div><div class="statusline" id="statusline"></div><div class="prompt" id="prompt">Press A to start your expedition.</div><div class="overlay" id="overlay" hidden></div></div><div class="bezelfoot"><span>THE HIDDEN WORLD · ARCADE</span><button id="navButton" class="nav-button" aria-label="Open map and mission hints">⌖ MAP / HINT</button></div></div>
 <div class="controls"><div class="left"><div class="control-label">DIRECTION</div><div class="dpad"><button class="d-up dir" data-key="up" aria-label="Move up"><span>▲</span></button><button class="d-left dir" data-key="left" aria-label="Move left"><span>◀</span></button><div class="d-centre"></div><button class="d-right dir" data-key="right" aria-label="Move right"><span>▶</span></button><button class="d-down dir" data-key="down" aria-label="Move down"><span>▼</span></button></div></div>
 <div class="middle"><div class="brandplate">FIELD<span>LAB</span></div><div class="systemkeys"><div><button id="select" class="pillkey" data-key="select" aria-label="Open mission journal"></button><label>SELECT</label></div><div><button id="start" class="pillkey" data-key="start" aria-label="Pause or resume"></button><label>START</label></div></div><div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="right"><div class="control-label">ACTION</div><div class="actioncluster"><div class="buttonwrap bwrap"><button class="action b" data-key="b" aria-label="Run or back">B</button><small>DASH / BACK</small></div><div class="buttonwrap awrap"><button class="action a" data-key="a" aria-label="Interact or confirm">A</button><small>ACT / ATTACK</small></div></div></div></div><div class="console-bottom"><span>MS—05</span><span>LOCAL EDITION</span></div></section>
+<div class="right"><div class="control-label">ACTION</div><div class="actioncluster"><div class="buttonwrap bwrap"><button class="action b" data-key="b" aria-label="Run or back">B</button><small>DASH / BACK</small></div><div class="buttonwrap awrap"><button class="action a" data-key="a" aria-label="Interact or confirm">A</button><small>ACT / ATTACK</small></div></div></div></div><div class="console-bottom"><span>MS—05.1</span><span>LOCAL EDITION</span></div></section>
 <div class="help"><b>Move</b> D-pad or arrow keys <span>·</span> <b>Action</b> A / Z <span>·</span> <b>Run / back</b> B / X <span>·</span> <b>Journal</b> Select / J <span>·</span> <b>Pause</b> Start / Enter <span>·</span> <b>Map</b> Hint / M</div><p class="note">Scientific teaching game · Symbolic scale and resource values · Not a diagnostic tool.</p></main><script>/* MicrobeScope drawing engine.
    Every view is drawn inside an eyepiece: a 340×284 frame with a round field
    (centre 170,140, radius 124). Drawings are inline SVG. Colours for stains
@@ -1336,7 +1393,7 @@ function show(html,mode){screenMode=mode;releaseKeys();$("overlay").innerHTML=ht
 function resume(){screenMode="world";$("overlay").hidden=true;$("overlay").innerHTML="";releaseKeys();syncHUD();save()}
 function bind(id,fn){let el=$(id);if(el)el.onclick=fn}
 function rank(){return state.complete?"Microbiome researcher":state.chapter===2?"Rhizosphere specialist":state.chapter===1?"Junior microbiologist":"Field trainee"}
-function intro(){let c=chapterInfo[state.chapter];show('<div class="mission-intro"><div class="chapter">'+esc(c.subtitle)+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.story)+'</p><p><b>Mission:</b> '+esc(c.task)+'</p><div class="brief-grid"><div><b>INVENTORY</b><small>'+esc(c.kit)+'</small></div><div><b>RANK</b><small>'+esc(rank())+'</small></div><div><b>REWARD</b><small>'+esc(c.reward)+'</small></div></div><div class="buttonbar"><button id="begin">A · BEGIN MISSION</button><button id="openJournal">SELECT · JOURNAL</button></div></div>',"intro");bind("begin",resume);bind("openJournal",()=>journal("intro"))}
+function intro(){let c=chapterInfo[state.chapter];show('<div class="mission-intro mission-brief"><header class="brief-header"><div class="chapter">'+esc(c.subtitle)+'</div><h2>'+esc(c.title)+'</h2></header><div class="brief-scroll" tabindex="0" aria-label="Mission briefing, scroll for story and equipment"><p class="brief-task"><b>Mission:</b> '+esc(c.task)+'</p><p>'+esc(c.story)+'</p><div class="brief-grid"><div><b>INVENTORY</b><small>'+esc(c.kit)+'</small></div><div><b>RANK</b><small>'+esc(rank())+'</small></div><div><b>REWARD</b><small>'+esc(c.reward)+'</small></div></div></div><div class="buttonbar brief-actions"><button id="begin">A · BEGIN MISSION</button><button id="openJournal">SELECT · JOURNAL</button></div></div>',"intro");bind("begin",resume);bind("openJournal",()=>journal("intro"))}
 function objectiveList(){if(state.chapter===0)return [["Find all 3 sample trays",state.collected.length===3,state.collected.length+"/3"],["Analyse the three slides",state.analysed.length===3,state.analysed.length+"/3"],["Finish lab training",state.finished.includes(0),""]];if(state.chapter===1)return [["Explore organic matter sites",state.scanned.length===5,state.scanned.length+"/5"],["Return to recharge dock",state.finished.includes(1),""],["Unlock root-tracking equipment",state.finished.includes(1),""]];return [["Acquire mineral phosphorus",state.harvested.length>0,state.harvested.length+" deposits"],["Connect 3 root exchange sites",state.exchanges.length===3,state.exchanges.length+"/3"],["Complete the living network",state.finished.includes(2),""]]}
 function journal(from="world",tab="mission"){returnMode=from;journalTab=tab;let tabs='<div class="journaltabs"><button id="missionTab" '+(tab==="mission"?'class="active"':'')+'>MISSIONS</button><button id="atlasTab" '+(tab==="atlas"?'class="active"':'')+'>ATLAS '+state.found.length+'/7</button><button id="kitTab" '+(tab==="kit"?'class="active"':'')+'>EQUIPMENT</button></div>',content="";
  if(tab==="mission")content='<h2>'+esc(chapterInfo[state.chapter].title)+'</h2><ul class="mission-list">'+objectiveList().map(o=>'<li class="'+(o[1]?"done":"")+'">'+(o[1]?"✓ ":"□ ")+esc(o[0])+' '+esc(o[2])+'</li>').join("")+'</ul><p class="text-muted">Chapter '+(state.chapter+1)+' of 5 · '+state.retries+' rescues · '+Math.floor(state.elapsed/60)+'m '+Math.floor(state.elapsed%60)+'s in current chapter</p>';
@@ -1499,7 +1556,7 @@ function startPractice(ch){if(!practiceMode){campaignSnapshot=JSON.parse(JSON.st
 function leavePractice(){if(practiceMode){state=campaignSnapshot||initial();campaignSnapshot=null;practiceMode=false;bind("arcadeLaunch",()=>{if(practiceMode){arcadeMenu();return}arcadeFrom=["world","pause","summary","complete"].includes(screenMode)?screenMode:"intro";arcadeMenu()});
 atStart();syncHUD();if(state.complete)campaignEnd();else if(state.finished.includes(state.chapter))completeChapter();else intro()}else intro()}
 function addAfterButton(id,txt,fn){let el=$(id);if(el){let b=document.createElement("button");b.textContent=txt;b.className="quick-play";b.onclick=fn;el.parentElement.appendChild(b)}}
-intro=function(){baseIntro();let el=$("openJournal");if(el&&el.parentElement&&typeof document.createElement==="function")addAfterButton("openJournal",practiceMode?"RETURN TO CAMPAIGN":"ARCADE · QUICK PLAY",()=>{if(practiceMode){leavePractice();return}arcadeFrom="intro";arcadeMenu()});}
+intro=function(){baseIntro();let el=$("openJournal");if(practiceMode&&el&&el.parentElement&&typeof document.createElement==="function")addAfterButton("openJournal","RETURN TO CAMPAIGN",leavePractice)}
 pause=function(){basePause();let reset=$("reset");if(reset&&reset.parentElement&&typeof document.createElement==="function"){addAfterButton("reset","FIELD JOURNAL",()=>journal("world"));addAfterButton("reset",practiceMode?"RETURN TO CAMPAIGN":"ARCADE · QUICK PLAY",()=>{if(practiceMode)leavePractice();else{arcadeFrom="pause";arcadeMenu()}})}}
 completeChapter=function(){saveArcadeRecord();if(state.chapter<3){baseComplete();return}let c=chapterInfo[state.chapter],result=state.scores[state.chapter]||{medal:"GOLD",seconds:0,rescues:0};
  show('<div class="mission-intro"><div class="chapter">'+(practiceMode?"ARCADE CLEAR":"MISSION COMPLETE")+'</div><h2>'+esc(c.title)+'</h2><div class="medal">★ '+result.medal+' · '+state.xp+' XP'+(state.chapter===3?" · "+state.bestCombo+"× combo":"")+'</div><p>'+(state.chapter===3?"Some Trichoderma strains antagonize fungi via contact and mycoparasitism. Some Bacillus strains produce inhibitory metabolites. Arcade damage and pulse effects are fictional.":"Drainage and preventing movement of contaminated material can reduce disease risk. Completing this game is not proof of field control or an eradication claim.")+'</p><p><b>Reward:</b> '+esc(c.reward)+'</p><a href="'+c.ref+'" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">Scientific background ↗</a>'+(state.chapter===3?'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4353342/" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">Bacillus strain evidence ↗</a>':'')+'<button id="advance">'+(practiceMode?"A · ARCADE MENU":state.chapter===4?"A · FINISH CAMPAIGN":"A · NEXT CHAPTER")+'</button></div>',"complete");bind("advance",advance);

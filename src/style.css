@@ -13,3 +13,60 @@
 .nav-button{background:#d1e5a8;color:#263829;border:1px solid #ecf5c9;border-radius:5px;box-shadow:0 2px 0 #6a8157;padding:6px 10px;min-height:30px;cursor:pointer;font:800 11px ui-monospace,monospace;letter-spacing:.03em;touch-action:manipulation}.nav-button:active{transform:translateY(2px);box-shadow:none}
 .nav-head{display:flex;justify-content:space-between;align-items:center;gap:5px;position:sticky;top:0;background:#152a23;z-index:2;padding:2px 0 4px}.nav-head h2{margin:0}.nav-head button{white-space:nowrap}.overlay .nav-next{color:#ffe4a1;font-weight:700;margin:4px 0 8px}.nav-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:start}.nav-map{position:relative;aspect-ratio:608/384;background:#425b43;border:2px solid #a1b98a;border-radius:5px;overflow:hidden}.nav-block{position:absolute;background:#263e32;border:1px solid #7b8f69;border-radius:3px}.nav-pin,.nav-player{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:18px;height:18px;font:800 10px ui-monospace,monospace;border:1px solid #233a2b;border-radius:50%;background:#ffe38a;color:#263829;z-index:1}.nav-pin.done{background:#9bcd80}.nav-pin.locked{background:#8b9c91;color:#172a20}.nav-pin.target{outline:2px solid #fff2b5;outline-offset:1px}.nav-player{background:#20392d;color:white;border:1px solid #fff;z-index:2;width:15px;height:15px}.nav-dot{position:absolute;background:#ffe38a;width:3px;height:3px;border-radius:50%;transform:translate(-50%,-50%)}.overlay .nav-legend{font-size:10px;color:#dce9c6;margin:0 0 4px}.overlay .nav-current{color:#ffe38a;border-color:#ffe38a}.overlay #navToggle{margin:5px 0}
 @media(max-width:480px){.nav-layout{grid-template-columns:1fr;gap:5px}.nav-map{max-height:135px;max-width:100%;width:210px;margin:auto}.nav-pin{width:15px;height:15px;font-size:9px}.nav-button{font-size:10px;min-height:32px}.nav-list .mission-list{grid-template-columns:1fr 1fr;gap:3px}.nav-list .mission-list li{overflow-wrap:anywhere}}
+
+/* v0.5.1: fit the playable console to the visible mobile viewport.
+   Keep mission title/actions outside the scroll region; never center overflowing text. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.overlay{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.overlay .mission-intro{justify-content:flex-start;min-height:0}
+.overlay .mission-brief{height:100%;min-height:0;display:flex;gap:5px;padding:2px 4px;overflow:hidden}
+.brief-header{flex:0 0 auto;width:100%;min-width:0}
+.overlay .mission-brief h2{margin:3px 0 0;font-size:clamp(17px,3.3vw,27px);line-height:1.1;overflow-wrap:anywhere}
+.brief-scroll{flex:1 1 auto;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding-right:4px}
+.overlay .brief-task{font-weight:600;color:#eff5d9;margin-top:2px}
+.overlay .brief-actions{flex:0 0 auto;width:100%;padding-top:4px;border-top:1px solid #73946b;gap:5px}
+.overlay .brief-actions button{margin:0;min-height:30px;white-space:normal}
+.overlay .brief-actions #begin{flex:1 1 auto}
+.overlay .brief-actions #openJournal{flex:1 1 auto}
+.overlay .brief-grid{width:100%;margin-bottom:0}
+.overlay .pause{height:auto;min-height:100%;place-content:start center;padding:4px 0}
+@media (orientation:landscape) and (max-height:540px){
+  main{--avail-h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));--game-w:clamp(210px,calc((var(--avail-h) - 112px)*1.6),560px);max-width:none;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom));padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}
+  .top{margin:0 2px 4px;min-height:30px}
+  .logo{gap:5px}.logo-mark{font-size:24px}.logo strong{font-size:12px}.logo small{font-size:7px}
+  .topActions .audio{font-size:10px;padding:4px 9px;min-height:28px}
+  .console{grid-template-columns:minmax(70px,1fr) minmax(0,min(var(--game-w),calc(100% - 164px))) minmax(70px,1fr);grid-template-rows:minmax(0,1fr) auto;gap:3px 7px;padding:6px 8px 7px;border-radius:19px 19px 32px 19px;align-items:center}
+  .bezel{grid-row:1/3;grid-column:2;min-width:0;padding:4px 5px 3px;border-radius:9px 9px 16px 9px}
+  .bezelhead{padding:2px 2px 4px;font-size:7px;letter-spacing:.08em}.bezelhead i{width:5px;height:5px;margin-right:2px}
+  .screen{border-width:2px;width:100%;max-height:none;aspect-ratio:8/5}
+  .bezelfoot{padding:3px 1px 0;font-size:6px;letter-spacing:.06em;min-height:28px}
+  .nav-button{min-height:27px;font-size:10px;padding:4px 7px}
+  .left{grid-column:1;grid-row:1;align-self:center}
+  .right{grid-column:3;grid-row:1/3;align-self:center}
+  .middle{grid-column:1;grid-row:2;flex-direction:column;gap:2px;align-self:end;margin:0;padding:0 0 6px}
+  .brandplate,.speaker{display:none}.systemkeys{gap:9px}.systemkeys div{gap:4px}.systemkeys label{font-size:7px}.pillkey{width:32px;height:23px;transform:none}
+  .dpad{width:min(100%,clamp(80px,calc(var(--avail-h)*.44),148px));max-width:none}
+  .control-label{font-size:8px;margin-bottom:5px}
+  .actioncluster{min-height:0;gap:6px}.buttonwrap{gap:6px;width:46%}
+  .action{width:min(100%,70px);max-width:70px;font-size:clamp(22px,4vw,32px)}
+  .buttonwrap small{font-size:7px;white-space:normal}.awrap{margin-bottom:17px}.bwrap{margin-top:17px}
+  .help,.note{display:none}
+  .overlay{padding:5px 7px}
+  .overlay h2{font-size:16px}.overlay p{font-size:11px;line-height:1.25;margin:3px 0}
+  .overlay .mission-intro{gap:3px;padding:1px 2px}
+  .overlay .mission-brief h2{font-size:clamp(15px,2.2vw,21px);line-height:1.1;margin:2px 0}
+  .overlay .mission-intro .chapter{font-size:8px;letter-spacing:.09em}
+  .overlay .brief-grid{gap:3px;margin:3px 0}.overlay .brief-grid>div{padding:3px 4px}.brief-grid b{font-size:8px}.brief-grid small{font-size:8px;margin-top:2px}
+  .overlay .brief-actions button{font-size:10px;min-height:28px;padding:4px 6px}
+  .overlay .record svg{max-height:110px}.overlay .focusui svg{max-height:100px}
+  .overlay .nav-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+  .overlay .nav-head h2{font-size:15px}.overlay .mission-list li{font-size:10px;padding:3px 4px}
+  .hud{font-size:11px;padding:4px 5px}.statusline{top:22px;left:4px;font-size:8px;gap:3px}.statusline>span{padding:2px 3px}.meter{width:24px}
+  .prompt{font-size:10px;min-height:20px;padding:3px 5px}
+}
+@media (max-width:480px) and (orientation:portrait){
+ .overlay .mission-brief h2{font-size:18px}
+ .overlay .brief-actions button{font-size:10px;min-height:29px;padding:4px 6px}
+ .overlay .mission-brief{gap:3px}
+}

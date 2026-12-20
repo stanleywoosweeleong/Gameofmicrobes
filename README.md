@@ -1,7 +1,9 @@
-# MicrobeScope — Arcade Adventure (v0.5)
+# MicrobeScope — Arcade Adventure (v0.5.1)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
+
+The landscape layout fits the available mobile viewport, including safe-area insets; mission headings and primary actions stay visible while briefing details scroll independently.
 
 ## Controls
 - Direction pad / arrows / WASD: move
