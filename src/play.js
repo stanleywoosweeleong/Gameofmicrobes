@@ -140,9 +140,29 @@ for(let b of controls){
 for(let evt of ["pointerup","pointercancel"])window.addEventListener(evt,e=>up("p"+e.pointerId));
 const playArea=$("playArea");
 for(let evt of ["selectstart","contextmenu","dragstart","dblclick"])playArea?.addEventListener(evt,suppressNative);
-function fitGame(){playArea?.scrollIntoView?.({block:"center",inline:"nearest",behavior:"instant"})}
+const gameHelp=$("gameHelp"),screenHelp=$("screenHelp");
+let helpOpen=false;
+function setHelp(open){helpOpen=open;gameHelp?.classList?.[open?"add":"remove"]("help-open");screenHelp?.setAttribute?.("aria-expanded",String(open));if(open)releaseKeys()}
+bind("screenHelp",()=>setHelp(screenHelp?.getAttribute?.("aria-expanded")!=="true"));
+bind("closeHelp",()=>setHelp(false));
+// Use the live visual viewport, not just the CSS layout viewport. On iOS the
+// Safari/in-app chrome can change the former without changing orientation.
+function measureGameViewport(){
+ if(typeof document.documentElement?.style?.setProperty!=="function")return;
+ let vv=window.visualViewport;
+ let h=Math.floor(vv?.height||window.innerHeight||document.documentElement.clientHeight);
+ if(h>0)document.documentElement.style.setProperty("--visible-h",h+"px");
+}
+function measureGameStage(){
+ if(typeof playArea?.style?.setProperty!=="function")return;
+ let h=playArea.clientHeight;if(h>0)playArea.style.setProperty("--stage-h",h+"px");
+}
+function fitGame(){setHelp(false);measureGameViewport();measureGameStage();if(typeof matchMedia==="function"&&matchMedia("(orientation: landscape) and (max-height:540px)").matches)return;playArea?.scrollIntoView?.({block:"center",inline:"nearest",behavior:"auto"})}
 bind("focusGame",fitGame);
-function fitMobileGame(){if(typeof matchMedia==="function"&&matchMedia("(pointer: coarse)").matches)fitGame()}
+function fitMobileGame(){measureGameViewport();measureGameStage();if(typeof matchMedia==="function"&&matchMedia("(pointer: coarse)").matches)fitGame()}
+window.addEventListener("resize",measureGameViewport);
+window.visualViewport?.addEventListener("resize",measureGameViewport);
+if(typeof ResizeObserver==="function"&&playArea){let stageObserver=new ResizeObserver(measureGameStage);stageObserver.observe(playArea)}
 const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right",z:"a",x:"b",j:"select",Enter:"start",Escape:"b"};
 window.addEventListener("keydown",e=>{if(e.target?.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;let k=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(!e.repeat)down(k,"k"+e.code)});
 window.addEventListener("keyup",e=>up("k"+e.code));window.addEventListener("blur",releaseKeys);document.addEventListener("visibilitychange",()=>{if(document.hidden){releaseKeys();save()}});window.addEventListener("pagehide",save);window.addEventListener("orientationchange",()=>{releaseKeys();setTimeout(fitMobileGame,220)});

@@ -14,6 +14,12 @@ for(let i=0;i<20;i++){aButton.handlers.pointerdown(evt);aButton.handlers.pointer
 assert.equal(r('inputCalls'),21);assert.equal(r('held.size'),0);assert.equal(r('pressed.size'),0);assert(prevented>=40);
 aButton.handlers.pointerdown(evt);aButton.handlers.pointercancel(evt);assert.equal(r('pressed.size'),0);
 r('cmd=originalCmd');
+// Visual viewport is authoritative over the layout viewport and help freezes simulation.
+const cssVars={};context.document.documentElement={style:{setProperty(k,v){cssVars[k]=v}}};context.innerHeight=430;context.visualViewport={height:353.8};
+element('playArea').clientHeight=310;element('playArea').style.setProperty=(k,v)=>cssVars[k]=v;
+r('measureGameViewport();measureGameStage()');assert.equal(cssVars['--visible-h'],'353px');assert.equal(cssVars['--stage-h'],'310px');
+r('setHelp(true)');let beforeHelp=r('state.elapsed');r('step(.1)');assert.equal(r('state.elapsed'),beforeHelp);r('cmd("b")');assert.equal(r('helpOpen'),false);
+
 function reach(targets){let reachable=r(`(()=>{let start={x:Math.round(player.x),y:Math.round(player.y)},q=[[start.x,start.y]],seen=new Set([start.x+","+start.y]);for(let i=0;i<q.length;i++){let [x,y]=q[i];for(let [dx,dy] of [[4,0],[-4,0],[0,4],[0,-4]]){let nx=x+dx,ny=y+dy,k=nx+","+ny;if(!seen.has(k)&&!solid(nx,ny)){seen.add(k);q.push([nx,ny])}}}return (${targets}).map(s=>q.some(([x,y])=>Math.hypot(s.x-x,s.y-y)<24))})()`);assert(reachable.every(Boolean),JSON.stringify(reachable))}
 reach('[...labSpots,bench]');assert.equal(r('navItems().length'),4);r('openNav()');assert.equal(r('screenMode'),'nav');assert(element('overlay').innerHTML.includes('Microscope'));r('cmd("b")');assert.equal(r('screenMode'),'world');r('down("right","t");step(.1);up("t")');assert(r('player.x')>50);
 for(let i=0;i<3;i++)r('player.x=labSpots['+i+'].x;player.y=labSpots['+i+'].y;interact()');
