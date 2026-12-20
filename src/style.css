@@ -239,3 +239,46 @@ body .note{font-size:12px!important}
  .controls>.middle{margin-top:10px}
  .controls>.brandplate{margin-bottom:10px}
 }
+
+/* v0.6.6: Share panel (QR code, WhatsApp, copy link, Woo Brothers) opened from the top bar.
+   The title text left the top bar, so the buttons get bigger, more readable labels. */
+.share-launch{display:inline-flex;align-items:center;gap:5px}
+.share-launch svg{width:1.15em;height:1.15em;flex-shrink:0}
+.topActions .audio{font-size:12px;font-weight:700;white-space:nowrap}
+@media(max-width:480px){.topActions{gap:4px}.topActions .audio,#musicMixer{font-size:12px;padding:7px 8px}}
+@media(max-width:380px){.topActions{gap:3px}.topActions .audio,#musicMixer{font-size:11px;padding:6px 6px}.share-launch{gap:3px}}
+@media(max-width:340px){.share-launch span{display:none}.share-launch svg{width:16px;height:16px}}
+@media(orientation:landscape) and (max-height:540px){.topActions .audio,#musicMixer{font-size:11px}}
+#sharePanel{width:min(92vw,400px);max-height:calc(var(--visible-h,100dvh) - 18px);overflow:auto;padding:16px;background:#20372b;color:#e6efd6;border:1px solid #a8c58a;border-radius:14px;box-shadow:0 8px 38px #000b;touch-action:pan-y;font:15px/1.4 system-ui;overscroll-behavior:contain}
+#sharePanel::backdrop{background:#071710b8}
+#sharePanel #shareClose{border:0;border-radius:5px;background:#c9e6a2;color:#21392a;font:700 14px system-ui;padding:8px 14px;min-height:38px;cursor:pointer}
+.share-body{display:grid;gap:12px;justify-items:center;text-align:center}
+.share-info{display:grid;gap:10px;justify-items:center;width:100%}
+.qr-box{background:#fff;padding:10px;border-radius:10px;width:min(210px,58vw);box-shadow:0 0 0 3px #a8c58a}
+.qr-box .qr{display:block;width:100%;height:auto}
+#sharePanel p{margin:0}
+.share-hint{color:#e6efd6;font-weight:500;max-width:32ch}
+.wb-row{color:#c3d3b8;font-weight:500}
+.wb-link,.wb-link a{font-weight:800;color:#d4eca5;white-space:nowrap}
+.share-url{width:100%;font:600 13px/1.45 ui-monospace,monospace;padding:9px 10px;border:1px solid #78996e;border-radius:6px;background:#15291e;color:#e6efd6;word-break:break-all;-webkit-user-select:all;user-select:all}
+.share-actions{display:grid;gap:9px;width:100%}
+.btn-wa,.btn-sec{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:6px;font:800 16px system-ui;cursor:pointer;text-decoration:none}
+.btn-wa{background:#25D366;color:#073B1C;border:0;box-shadow:0 3px 0 #127a3a}
+.btn-sec{background:#c9e6a2;color:#21392a;border:0;box-shadow:0 3px 0 #6a8157}
+.btn-wa:active,.btn-sec:active{transform:translateY(2px);box-shadow:none}
+.share-status{min-height:1.4em;font-weight:700;color:#d4eca5}
+.share-status.err{color:#ffe6a7}
+.share-status:empty{min-height:0}
+@media(orientation:landscape) and (max-height:540px){
+ #sharePanel{width:min(94vw,620px);padding:10px 14px}
+ #sharePanel .audio-panel-head{margin-bottom:6px}
+ .share-body{grid-template-columns:auto 1fr;align-items:center;gap:14px}
+ .qr-box{width:min(170px,calc(var(--visible-h,100dvh) - 110px))}
+ .share-info{gap:7px}
+ .btn-wa,.btn-sec{min-height:40px;font-size:15px}
+}
+.topActions #musicMixer{padding-top:8px;padding-bottom:8px}
+@media(max-width:480px){.topActions #musicMixer{padding-top:7px;padding-bottom:7px}}
+@media(max-width:380px){.topActions #musicMixer{padding-top:6px;padding-bottom:6px}}
+@media(orientation:landscape) and (max-height:540px){.topActions #musicMixer{padding-top:3px;padding-bottom:3px}}
+@media(orientation:portrait) and (max-height:620px){.qr-box{width:min(160px,50vw)}#sharePanel{padding:12px 14px}.share-body{gap:9px}.share-info{gap:8px}}

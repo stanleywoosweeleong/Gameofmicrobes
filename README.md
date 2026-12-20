@@ -1,7 +1,9 @@
-# Game of Microbes (v0.6.5)
+# Game of Microbes (v0.6.6)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
+
+The Share button in the top bar opens a share panel with an offline QR code of the game's address, Share on WhatsApp, Copy link and a link to more apps from Woo Brothers. The game pauses while the panel is open. Links shared on WhatsApp show a preview picture (`icons/og-image.png`). The top bar shows only the game icon, so the Arcade, Sound, MIX and Share buttons have room for larger labels. Regenerate the QR code and preview picture with `python3 make-share.py`, then `python3 build.py`.
 
 Reading text in mission cards, the journal, atlas, map, pause screen, prompt line and help is 13px on phones (12px for small labels) with heavier weight; back buttons stay in view while a long page scrolls.
 
