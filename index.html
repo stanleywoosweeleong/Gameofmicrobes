@@ -282,6 +282,30 @@ body .note{font-size:12px!important}
 @media(max-width:380px){.topActions #musicMixer{padding-top:6px;padding-bottom:6px}}
 @media(orientation:landscape) and (max-height:540px){.topActions #musicMixer{padding-top:3px;padding-bottom:3px}}
 @media(orientation:portrait) and (max-height:620px){.qr-box{width:min(160px,50vw)}#sharePanel{padding:12px 14px}.share-body{gap:9px}.share-info{gap:8px}}
+/* v0.7.0: languages. Language button (shows the current language), first-launch picker,
+   Chinese fonts (the pixel/mono fonts have no Chinese letters). */
+.lang-launch{min-width:2.9em;justify-content:center}
+#langpick[hidden]{display:none}
+#langpick{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#32433a,#131d18 75%);color:#e6efd6;text-align:center;overflow:auto}
+#langpick:focus{outline:0}
+#langpick img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 18px #000a}
+#langpick .lptitle{margin:0 0 8px;display:grid;gap:3px}
+#langpick .lptitle b{font:800 24px system-ui;color:#d4eca5;letter-spacing:.02em}
+#langpick .lptitle span{font:600 17px system-ui;color:#c3d3b8}
+#langpick .lptitle span[lang="zh-Hans"]{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+#langpick button{width:min(18rem,84vw);min-height:58px;border:0;border-radius:10px;background:#c9e6a2;color:#1d3524;font:800 21px system-ui;cursor:pointer;box-shadow:0 4px 0 #6a8157}
+#langpick button[lang="zh-Hans"]{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+#langpick button:active{transform:translateY(3px);box-shadow:0 1px 0 #6a8157}
+@media(orientation:landscape) and (max-height:540px){#langpick{gap:8px}#langpick img{width:56px;height:56px}#langpick .lptitle{margin:0}#langpick .lptitle b{font-size:19px}#langpick .lptitle span{font-size:14px}#langpick button{min-height:44px;font-size:18px}}
+body.picking{overflow:hidden}
+.help i{font-style:normal}
+.brandplate b{font-weight:inherit}
+/* Chinese: CJK font family everywhere text is shown; letter spacing removed (it splits characters). */
+body.lang-zh,body.lang-zh .overlay,body.lang-zh .overlay h2,body.lang-zh .overlay button,body.lang-zh .hud,body.lang-zh .prompt,body.lang-zh .audio,body.lang-zh .control-label,body.lang-zh .buttonwrap small,body.lang-zh .systemkeys label,body.lang-zh .bezelhead,body.lang-zh .bezelfoot,body.lang-zh .console-bottom,body.lang-zh .brandplate,body.lang-zh .focus-button,body.lang-zh .nav-button,body.lang-zh #audioPanel,body.lang-zh .audio-panel-head h2,body.lang-zh #sharePanel,body.lang-zh .btn-wa,body.lang-zh .btn-sec,body.lang-zh .help{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei','WenQuanYi Zen Hei',system-ui,sans-serif}
+body.lang-zh .overlay .heading,body.lang-zh .control-label,body.lang-zh .bezelhead,body.lang-zh .console-bottom,body.lang-zh .brandplate,body.lang-zh .logo{letter-spacing:.04em}
+body.lang-zh .brandplate{font-style:normal}
+/* Malay: the console's long title word gets a smaller size so it stays between the D-pad and B. */
+body.lang-ms .brandplate{font-size:clamp(8px,1.75vw,14px);letter-spacing:-.06em}
 
 /* ---------- Stains (bacteria) ---------- */
 .il{--fb:#F6F1E2}
@@ -362,11 +386,453 @@ body .note{font-size:12px!important}
 
 
 </style></head>
-<body><main><div class="top"><div class="logo"><img class="logo-mark game-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAGXklEQVR42q1WTWxdVxGeOefcn/f83nPeT5zEdtwk1GlLGpqqSaFNBIG2StQUWhWoEHRRwQIJCht+JCSEBItW3SB2bJAQYoFgU/5C0loVTaO0GFNI6rhOHMeOE/+8+N/Pz/fn3HNmWFzbfY7jOEiM7uZezZ3vzPnmmxms3NcBDAwMDYaAgPA/2LoIq0EUAKASSskVTxCIzGwt3S0GAwqUQjCvwbDGsiXFzNKRju8REzAgorFWCMxnfWZAxLuJrrUJo8hRziqGEIKj2BirUiciElIqzzHGOI589XvfeurwY7X6oiFzZwxmkAL7Bq+9+svfXp8Yy/geA9jEkLHpnclsuVkqKZR0fNdp8j3f+/G3X3ryyMHuofc937lnW7vnOU3ZTDbj3/ZpymZc12nOZ/Y/sPfSyGg9Cr2sD0RWG7ZEyxmsWBwn33zh2eNHHr0+cbN3YKBeCZMaaaPvkAQDSCFKxebtleZD+x+amHrLaJNSnJpqdFVKde7aPb+w+MrPf32+d0gqjBONgOsrZLlOEInZc9QPXv5asaUYRbGNNLprDr3mxVrblPV//8euf/Vf+s53TyCTFJIZAJgZEJdx0hJGBEuU8d2e88Ov/OI3P/rh16UQtYnZws7K8nnXAyCiEJhok21yX3j2IDJNLsx5jpICXVdqbZUUABAnBhFjbZSUhXxmrr741mlmovQmBQJtlAEzM7MQwhh7cfhaEEZRshRF9H7fuJCYJCQlEnFLMXffx8pLYdjZvicwdnii6qzICAAsMW4EsAojhaxHS9Ym1ZvRxeHqjrbCtuKWJDGOUgmZnosj18cXj36qoxbOaVJZzyPmjapAbKR8V6k4ppNvXzGuWVgKhWuLxcyCrjkuHNi/g/LJH/7aP16tMdhbBH9Lxd3KQUOmNtYmScjz5PZK3hXO7OJia6mUGDs2Pe85cn4xHhietczM0NiJhECyG3PwUWpCbil4Ha3N1wYWM543MjljrG3y/EjrybFouqo7dxUPH9rZe3nKWm7sjdZuxkGqkjhOtDZfePLevoHpt7tHHCUZgCiUEk1CTx3e9eD9lf4rU1lfZn1FtCEH6rbyQYG5vJfEIJV8/FD7vvu3eo4KY+M6ghksUWlLZinQnXvKk7OBNqQaqmgzDhC11mGY/LN73CQaABlYCoGIzJz+zAzEDAxSIjFPVpd0HFtLm3MAAFGkDz2y71e/+8trP31dSZHSTkREDAhrpAzAzMJRFuDpz32yOZ+zdmYTDgRiGEZPPPbwaz95uffDK0KKMIgBwPddx3EAeKWHMaSNw3G4WvXn5p958fOXjWGm9W3x1gyEEIv1pccf/cTzz3z29dNnz/1nAAAOPtj53LEji/UAERlAIgIzKWWv33DOX8hlM9UPPlDFEigHVq7xTjoQQs4tzAdBeHXoxhtvnkGA9kp+bGIqiOKM5wqAemKAOZfLmaFryeBw4no54FImaxFxUx0QUdb3zvVc7OkbUlIoBGvt37re/fPps1/94rEvP/2ZDyfnRlkB0R7PuJqEoVIpU5ueH50PpMhsrgMiBsQgCN85849CIQsAUoixiWqtFsSR1szvTS2wVAA8XoNj+x4YHxkfvXpDtrdtPXjA6e7nO+mAWUgZ6ZjIep5bKRccJeMwAoDWHdu2Vqzvu7FOwjiRfjr+jNNWuvf547W5erHSbAChu5+YBWIjzEczWTpKShHWk46drQ9/fPeLXzoOiO/19Fqil75y4mff/8Y97dscgYPDo3OGdJyUwvBAe4vne9lcZmR86uTf//3Gqa7pyZnm7SUie5uZjADMfPJPp5j4uRNHXSVna8Hu3R0AMFsLegdH60HkSNnuuYMXLgPAIw/tvXBllJim5+pDoze7TnVdvTTY3FIiZk5Fk4Yt793p+K70HOW7fj5bn6nVxmc+/cTRto42MkZKmQrNMqfyEgIzrgMAoU7SFiSlePedcwN9l7e0lHM7SlKiibUOYhsnSaTVmh7C3FQqSCnOnTnrNmxR6QxepSodLwIxrWtLFCwFxe2VQmuZgUEgNIwItTqfbWKTMGZi13ebyvmwFqBc3gaxcYqvANLqR4H5ciFbylmtmRkRjU5Wf1CpvxCCrI3rFhCYWUjRVC7AxoNw/XakwziNvtoR0nMpRKTEJhyv2V+gofHcTfh1y7gFIGMRUQEAG0qMhf+3pev7fwFvkH4PgFq9DgAAAABJRU5ErkJggg==" alt="Game of Microbes"></div><div class="topActions"><button id="arcadeLaunch" class="audio arcade-launch" title="Play arcade challenges">▶ Arcade</button><button id="sound" class="audio" aria-pressed="true" title="Toggle sound">♫ Sound on</button><button id="musicMixer" class="audio mix-button" aria-label="Music and effects mixer" title="Music mixer">♫ MIX</button><button id="shareApp" class="audio share-launch" aria-label="Share this game" title="Share this game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Share</span></button></div></div>
-<section id="playArea" class="console" aria-label="Pocket game console"><div class="console-edge"></div><div class="bezel"><div class="bezelhead"><div><i></i> FIELD LINK</div><span>MICRO DISPLAY / 16</span><div class="battery">▪▪▪</div></div><div class="screen" id="screen"><canvas id="world" width="384" height="240" role="img" aria-label="Pixel-art campaign world; use the D-pad to explore and A to interact"></canvas><div class="hud"><span><span class="hud-label">MISSION</span> <b id="count">1/5</b></span><span class="hud-right"><span class="hud-label">XP</span> <b id="xp">000</b></span></div><div class="statusline" id="statusline"></div><div class="prompt" id="prompt">Press A to start your expedition.</div><div class="overlay" id="overlay" hidden></div></div><div class="bezelfoot"><button id="focusGame" class="focus-button" aria-label="Fit game console to the viewport">⛶ FIT GAME</button><button id="screenHelp" class="focus-button" aria-expanded="false" aria-controls="gameHelp">? HELP</button><button id="navButton" class="nav-button" aria-label="Open map and mission hints">⌖ MAP / HINT</button></div></div>
-<div class="controls"><div class="left"><div class="control-label">DIRECTION</div><div class="dpad"><button class="d-up dir" data-key="up" aria-label="Move up"><span>▲</span></button><button class="d-left dir" data-key="left" aria-label="Move left"><span>◀</span></button><div class="d-centre"></div><button class="d-right dir" data-key="right" aria-label="Move right"><span>▶</span></button><button class="d-down dir" data-key="down" aria-label="Move down"><span>▼</span></button></div></div>
-<div class="brandplate">GAME OF<span>MICROBES</span></div><div class="right"><div class="control-label">ACTION</div><div class="actioncluster"><div class="buttonwrap bwrap"><button class="action b" data-key="b" aria-label="Run or back">B</button><small>DASH / BACK</small></div><div class="buttonwrap awrap"><button class="action a" data-key="a" aria-label="Interact or confirm">A</button><small>ACT / ATTACK</small></div></div></div><div class="middle"><div class="systemkeys"><div><button id="select" class="pillkey" data-key="select" aria-label="Open mission journal"></button><label>SELECT</label></div><div><button id="start" class="pillkey" data-key="start" aria-label="Pause or resume"></button><label>START</label></div></div><div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="console-bottom"><span>GOM—06.8</span><span>LOCAL EDITION</span></div></section>
-<footer id="gameHelp"><div class="help"><b>Move</b> D-pad, arrow keys or WASD <span>·</span> <b>Action</b> A button or Z key <span>·</span> <b>Run / back</b> B button or X key <span>·</span> <b>Journal</b> Select or J <span>·</span> <b>Pause</b> Start or Enter <span>·</span> <b>Map</b> Hint or M</div><p class="note">Scientific teaching game · Symbolic scale and resource values · Not a diagnostic tool.</p><button id="closeHelp" class="focus-button">Close help</button></footer></main><dialog id="audioPanel" aria-labelledby="audioTitle"><div class="audio-panel-head"><h2 id="audioTitle">8-bit sound studio</h2><button id="audioClose">Close</button></div><label for="musicVolume">Music <span id="musicValue"></span></label><input id="musicVolume" type="range" min="0" max="100" step="1"><label for="effectsVolume">Effects <span id="effectsValue"></span></label><input id="effectsVolume" type="range" min="0" max="100" step="1"><label for="trackPreview">Soundtrack preview</label><select id="trackPreview"></select><p id="previewLabel" aria-live="polite">Choose a track to listen.</p><div class="audio-panel-actions"><button id="previewTrack">▶ Play track</button><button id="previewEffect">Test effect</button></div><small>Chapter music changes automatically. No external audio files.</small></dialog><dialog id="sharePanel" aria-labelledby="shareTitle"><div class="audio-panel-head"><h2 id="shareTitle">Share this game</h2><button id="shareClose">Close</button></div><div class="share-body"><div class="qr-box"><!--QR--><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code: https://stanleywoosweeleong.github.io/Gameofmicrobes/" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h6v1h-6zM18 2h5v1h-5zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM24 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM17 4h1v1h-1zM20 4h3v1h-3zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM16 5h3v1h-3zM20 5h1v1h-1zM24 5h3v1h-3zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h3v1h-3zM15 6h2v1h-2zM19 6h1v1h-1zM21 6h2v1h-2zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM15 7h1v1h-1zM20 7h3v1h-3zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h2v1h-2zM14 9h1v1h-1zM19 9h4v1h-4zM24 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h4v1h-4zM23 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h2v1h-2zM4 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h3v1h-3zM24 11h2v1h-2zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h3v1h-3zM16 12h1v1h-1zM19 12h1v1h-1zM25 12h1v1h-1zM27 12h5v1h-5zM33 12h2v1h-2zM4 13h4v1h-4zM11 13h2v1h-2zM14 13h4v1h-4zM22 13h1v1h-1zM25 13h2v1h-2zM28 13h2v1h-2zM31 13h1v1h-1zM2 14h8v1h-8zM11 14h1v1h-1zM13 14h2v1h-2zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h4v1h-4zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM5 15h2v1h-2zM9 15h2v1h-2zM12 15h2v1h-2zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM2 16h4v1h-4zM7 16h2v1h-2zM10 16h3v1h-3zM15 16h4v1h-4zM20 16h3v1h-3zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h2v1h-2zM32 16h1v1h-1zM4 17h2v1h-2zM7 17h1v1h-1zM11 17h3v1h-3zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h4v1h-4zM27 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM4 18h2v1h-2zM8 18h2v1h-2zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM23 18h2v1h-2zM27 18h2v1h-2zM30 18h3v1h-3zM2 19h2v1h-2zM5 19h1v1h-1zM9 19h2v1h-2zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h3v1h-3zM22 19h1v1h-1zM25 19h2v1h-2zM28 19h1v1h-1zM30 19h2v1h-2zM34 19h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM8 20h2v1h-2zM11 20h1v1h-1zM14 20h2v1h-2zM17 20h3v1h-3zM22 20h1v1h-1zM29 20h2v1h-2zM32 20h2v1h-2zM2 21h1v1h-1zM4 21h1v1h-1zM12 21h1v1h-1zM16 21h3v1h-3zM21 21h2v1h-2zM24 21h2v1h-2zM27 21h2v1h-2zM30 21h1v1h-1zM34 21h1v1h-1zM3 22h1v1h-1zM7 22h2v1h-2zM10 22h1v1h-1zM12 22h2v1h-2zM20 22h2v1h-2zM23 22h1v1h-1zM31 22h4v1h-4zM2 23h3v1h-3zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h4v1h-4zM20 23h6v1h-6zM28 23h2v1h-2zM31 23h1v1h-1zM34 23h1v1h-1zM7 24h3v1h-3zM11 24h2v1h-2zM18 24h3v1h-3zM22 24h5v1h-5zM28 24h7v1h-7zM3 25h2v1h-2zM7 25h1v1h-1zM10 25h1v1h-1zM14 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM26 25h1v1h-1zM28 25h2v1h-2zM31 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h4v1h-4zM13 26h2v1h-2zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h5v1h-5zM33 26h1v1h-1zM10 27h3v1h-3zM15 27h5v1h-5zM21 27h1v1h-1zM25 27h2v1h-2zM30 27h2v1h-2zM2 28h7v1h-7zM10 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM21 28h6v1h-6zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM21 29h3v1h-3zM25 29h2v1h-2zM30 29h3v1h-3zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM16 30h2v1h-2zM19 30h1v1h-1zM21 30h10v1h-10zM32 30h3v1h-3zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h2v1h-2zM13 31h1v1h-1zM15 31h1v1h-1zM19 31h2v1h-2zM22 31h3v1h-3zM29 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h4v1h-4zM15 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM24 32h6v1h-6zM31 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM14 33h1v1h-1zM17 33h5v1h-5zM24 33h4v1h-4zM29 33h2v1h-2zM34 33h1v1h-1zM2 34h7v1h-7zM10 34h1v1h-1zM13 34h8v1h-8zM23 34h1v1h-1zM25 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z" fill="#000"/></svg><!--/QR--></div><div class="share-info"><p class="share-hint">Scan this code with a phone camera to open the game.</p><p class="wb-row">More apps: <span class="wb-link"><a href="https://woobrothers.my/" target="_blank" rel="noopener">Woo Brothers · woobrothers.my</a></span></p><p id="shareUrl" class="share-url" tabindex="0">https://stanleywoosweeleong.github.io/Gameofmicrobes/</p><div class="share-actions"><a id="shareWa" class="btn-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 9.6c.2 1.9 2.4 4.3 4.6 4.8l1.2-1.2 1.9.9c-.2 1.1-1 1.7-2 1.7-3.4-.3-6.4-3.4-6.7-6.7 0-1 .6-1.8 1.7-2l.9 1.9z" fill="currentColor" stroke="none"/></svg><span>Share on WhatsApp</span></a><button type="button" id="shareCopy" class="btn-sec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Copy link</span></button><button type="button" id="shareMore" class="btn-sec" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>More options</span></button></div><p id="shareStatus" class="share-status" role="status" aria-live="polite"></p></div></div></dialog><script>/* MicrobeScope drawing engine.
+<body><main><div class="top"><div class="logo"><img class="logo-mark game-icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAGXklEQVR42q1WTWxdVxGeOefcn/f83nPeT5zEdtwk1GlLGpqqSaFNBIG2StQUWhWoEHRRwQIJCht+JCSEBItW3SB2bJAQYoFgU/5C0loVTaO0GFNI6rhOHMeOE/+8+N/Pz/fn3HNmWFzbfY7jOEiM7uZezZ3vzPnmmxms3NcBDAwMDYaAgPA/2LoIq0EUAKASSskVTxCIzGwt3S0GAwqUQjCvwbDGsiXFzNKRju8REzAgorFWCMxnfWZAxLuJrrUJo8hRziqGEIKj2BirUiciElIqzzHGOI589XvfeurwY7X6oiFzZwxmkAL7Bq+9+svfXp8Yy/geA9jEkLHpnclsuVkqKZR0fNdp8j3f+/G3X3ryyMHuofc937lnW7vnOU3ZTDbj3/ZpymZc12nOZ/Y/sPfSyGg9Cr2sD0RWG7ZEyxmsWBwn33zh2eNHHr0+cbN3YKBeCZMaaaPvkAQDSCFKxebtleZD+x+amHrLaJNSnJpqdFVKde7aPb+w+MrPf32+d0gqjBONgOsrZLlOEInZc9QPXv5asaUYRbGNNLprDr3mxVrblPV//8euf/Vf+s53TyCTFJIZAJgZEJdx0hJGBEuU8d2e88Ov/OI3P/rh16UQtYnZws7K8nnXAyCiEJhok21yX3j2IDJNLsx5jpICXVdqbZUUABAnBhFjbZSUhXxmrr741mlmovQmBQJtlAEzM7MQwhh7cfhaEEZRshRF9H7fuJCYJCQlEnFLMXffx8pLYdjZvicwdnii6qzICAAsMW4EsAojhaxHS9Ym1ZvRxeHqjrbCtuKWJDGOUgmZnosj18cXj36qoxbOaVJZzyPmjapAbKR8V6k4ppNvXzGuWVgKhWuLxcyCrjkuHNi/g/LJH/7aP16tMdhbBH9Lxd3KQUOmNtYmScjz5PZK3hXO7OJia6mUGDs2Pe85cn4xHhietczM0NiJhECyG3PwUWpCbil4Ha3N1wYWM543MjljrG3y/EjrybFouqo7dxUPH9rZe3nKWm7sjdZuxkGqkjhOtDZfePLevoHpt7tHHCUZgCiUEk1CTx3e9eD9lf4rU1lfZn1FtCEH6rbyQYG5vJfEIJV8/FD7vvu3eo4KY+M6ghksUWlLZinQnXvKk7OBNqQaqmgzDhC11mGY/LN73CQaABlYCoGIzJz+zAzEDAxSIjFPVpd0HFtLm3MAAFGkDz2y71e/+8trP31dSZHSTkREDAhrpAzAzMJRFuDpz32yOZ+zdmYTDgRiGEZPPPbwaz95uffDK0KKMIgBwPddx3EAeKWHMaSNw3G4WvXn5p958fOXjWGm9W3x1gyEEIv1pccf/cTzz3z29dNnz/1nAAAOPtj53LEji/UAERlAIgIzKWWv33DOX8hlM9UPPlDFEigHVq7xTjoQQs4tzAdBeHXoxhtvnkGA9kp+bGIqiOKM5wqAemKAOZfLmaFryeBw4no54FImaxFxUx0QUdb3zvVc7OkbUlIoBGvt37re/fPps1/94rEvP/2ZDyfnRlkB0R7PuJqEoVIpU5ueH50PpMhsrgMiBsQgCN85849CIQsAUoixiWqtFsSR1szvTS2wVAA8XoNj+x4YHxkfvXpDtrdtPXjA6e7nO+mAWUgZ6ZjIep5bKRccJeMwAoDWHdu2Vqzvu7FOwjiRfjr+jNNWuvf547W5erHSbAChu5+YBWIjzEczWTpKShHWk46drQ9/fPeLXzoOiO/19Fqil75y4mff/8Y97dscgYPDo3OGdJyUwvBAe4vne9lcZmR86uTf//3Gqa7pyZnm7SUie5uZjADMfPJPp5j4uRNHXSVna8Hu3R0AMFsLegdH60HkSNnuuYMXLgPAIw/tvXBllJim5+pDoze7TnVdvTTY3FIiZk5Fk4Yt793p+K70HOW7fj5bn6nVxmc+/cTRto42MkZKmQrNMqfyEgIzrgMAoU7SFiSlePedcwN9l7e0lHM7SlKiibUOYhsnSaTVmh7C3FQqSCnOnTnrNmxR6QxepSodLwIxrWtLFCwFxe2VQmuZgUEgNIwItTqfbWKTMGZi13ebyvmwFqBc3gaxcYqvANLqR4H5ciFbylmtmRkRjU5Wf1CpvxCCrI3rFhCYWUjRVC7AxoNw/XakwziNvtoR0nMpRKTEJhyv2V+gofHcTfh1y7gFIGMRUQEAG0qMhf+3pev7fwFvkH4PgFq9DgAAAABJRU5ErkJggg==" alt="Game of Microbes" data-t-alt="Game of Microbes"></div><div class="topActions"><button id="arcadeLaunch" class="audio arcade-launch" data-t="▶ Arcade" data-t-title="Play arcade challenges" title="Play arcade challenges">▶ Arcade</button><button id="sound" class="audio" aria-pressed="true" data-t-title="Toggle sound" title="Toggle sound">♫ Sound on</button><button id="musicMixer" class="audio mix-button" data-t="♫ MIX" data-t-aria="Music and effects mixer" data-t-title="Music mixer" aria-label="Music and effects mixer" title="Music mixer">♫ MIX</button><button id="shareApp" class="audio share-launch" data-t-aria="Share this game" data-t-title="Share this game" aria-label="Share this game" title="Share this game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span data-t="Share">Share</span></button><button id="langBtn" class="audio lang-launch" data-t-aria="Language: tap to change" data-t-title="Language" aria-label="Language: tap to change" title="Language">EN</button></div></div>
+<section id="playArea" class="console" data-t-aria="Pocket game console" aria-label="Pocket game console"><div class="console-edge"></div><div class="bezel"><div class="bezelhead"><div><i></i> <span data-t="FIELD LINK">FIELD LINK</span></div><span data-t="MICRO DISPLAY / 16">MICRO DISPLAY / 16</span><div class="battery">▪▪▪</div></div><div class="screen" id="screen"><canvas id="world" width="384" height="240" role="img" data-t-aria="Pixel-art campaign world; use the D-pad to explore and A to interact" aria-label="Pixel-art campaign world; use the D-pad to explore and A to interact"></canvas><div class="hud"><span><span class="hud-label" data-t="MISSION">MISSION</span> <b id="count">1/5</b></span><span class="hud-right"><span class="hud-label" data-t="XP">XP</span> <b id="xp">000</b></span></div><div class="statusline" id="statusline"></div><div class="prompt" id="prompt" data-t="Press A to start your expedition.">Press A to start your expedition.</div><div class="overlay" id="overlay" hidden></div></div><div class="bezelfoot"><button id="focusGame" class="focus-button" data-t="⛶ FIT GAME" data-t-aria="Fit game console to the viewport" aria-label="Fit game console to the viewport">⛶ FIT GAME</button><button id="screenHelp" class="focus-button" aria-expanded="false" aria-controls="gameHelp" data-t="? HELP">? HELP</button><button id="navButton" class="nav-button" data-t="⌖ MAP / HINT" data-t-aria="Open map and mission hints" aria-label="Open map and mission hints">⌖ MAP / HINT</button></div></div>
+<div class="controls"><div class="left"><div class="control-label" data-t="DIRECTION">DIRECTION</div><div class="dpad"><button class="d-up dir" data-key="up" data-t-aria="Move up" aria-label="Move up"><span>▲</span></button><button class="d-left dir" data-key="left" data-t-aria="Move left" aria-label="Move left"><span>◀</span></button><div class="d-centre"></div><button class="d-right dir" data-key="right" data-t-aria="Move right" aria-label="Move right"><span>▶</span></button><button class="d-down dir" data-key="down" data-t-aria="Move down" aria-label="Move down"><span>▼</span></button></div></div>
+<div class="brandplate"><b data-t="GAME OF">GAME OF</b><span data-t="MICROBES">MICROBES</span></div><div class="right"><div class="control-label" data-t="ACTION">ACTION</div><div class="actioncluster"><div class="buttonwrap bwrap"><button class="action b" data-key="b" data-t-aria="Run or back" aria-label="Run or back">B</button><small data-t="DASH / BACK">DASH / BACK</small></div><div class="buttonwrap awrap"><button class="action a" data-key="a" data-t-aria="Interact or confirm" aria-label="Interact or confirm">A</button><small data-t="ACT / ATTACK">ACT / ATTACK</small></div></div></div><div class="middle"><div class="systemkeys"><div><button id="select" class="pillkey" data-key="select" data-t-aria="Open mission journal" aria-label="Open mission journal"></button><label data-t="SELECT">SELECT</label></div><div><button id="start" class="pillkey" data-key="start" data-t-aria="Pause or resume" aria-label="Pause or resume"></button><label data-t="START">START</label></div></div><div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="console-bottom"><span>GOM—07.0</span><span data-t="LOCAL EDITION">LOCAL EDITION</span></div></section>
+<footer id="gameHelp"><div class="help"><b data-t="Move">Move</b> <i data-t="D-pad, arrow keys or WASD">D-pad, arrow keys or WASD</i> <span>·</span> <b data-t="Action">Action</b> <i data-t="A button or Z key">A button or Z key</i> <span>·</span> <b data-t="Run / back">Run / back</b> <i data-t="B button or X key">B button or X key</i> <span>·</span> <b data-t="Journal">Journal</b> <i data-t="Select or J">Select or J</i> <span>·</span> <b data-t="Pause">Pause</b> <i data-t="Start or Enter">Start or Enter</i> <span>·</span> <b data-t="Map">Map</b> <i data-t="Hint or M">Hint or M</i></div><p class="note" data-t="Scientific teaching game · Symbolic scale and resource values · Not a diagnostic tool.">Scientific teaching game · Symbolic scale and resource values · Not a diagnostic tool.</p><button id="closeHelp" class="focus-button" data-t="Close help">Close help</button></footer></main><dialog id="audioPanel" aria-labelledby="audioTitle"><div class="audio-panel-head"><h2 id="audioTitle" data-t="8-bit sound studio">8-bit sound studio</h2><button id="audioClose" data-t="Close">Close</button></div><label for="musicVolume"><span data-t="Music">Music</span> <span id="musicValue"></span></label><input id="musicVolume" type="range" min="0" max="100" step="1"><label for="effectsVolume"><span data-t="Effects">Effects</span> <span id="effectsValue"></span></label><input id="effectsVolume" type="range" min="0" max="100" step="1"><label for="trackPreview" data-t="Soundtrack preview">Soundtrack preview</label><select id="trackPreview"></select><p id="previewLabel" aria-live="polite" data-t="Choose a track to listen.">Choose a track to listen.</p><div class="audio-panel-actions"><button id="previewTrack" data-t="▶ Play track">▶ Play track</button><button id="previewEffect" data-t="Test effect">Test effect</button></div><small data-t="Chapter music changes automatically. No external audio files.">Chapter music changes automatically. No external audio files.</small></dialog><dialog id="sharePanel" aria-labelledby="shareTitle"><div class="audio-panel-head"><h2 id="shareTitle" data-t="Share this game">Share this game</h2><button id="shareClose" data-t="Close">Close</button></div><div class="share-body"><div class="qr-box"><!--QR--><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code: https://stanleywoosweeleong.github.io/Gameofmicrobes/" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h7v1h-7zM10 2h6v1h-6zM18 2h5v1h-5zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM24 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM17 4h1v1h-1zM20 4h3v1h-3zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM16 5h3v1h-3zM20 5h1v1h-1zM24 5h3v1h-3zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h3v1h-3zM15 6h2v1h-2zM19 6h1v1h-1zM21 6h2v1h-2zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM15 7h1v1h-1zM20 7h3v1h-3zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h2v1h-2zM14 9h1v1h-1zM19 9h4v1h-4zM24 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h4v1h-4zM23 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h2v1h-2zM4 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h3v1h-3zM24 11h2v1h-2zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h3v1h-3zM16 12h1v1h-1zM19 12h1v1h-1zM25 12h1v1h-1zM27 12h5v1h-5zM33 12h2v1h-2zM4 13h4v1h-4zM11 13h2v1h-2zM14 13h4v1h-4zM22 13h1v1h-1zM25 13h2v1h-2zM28 13h2v1h-2zM31 13h1v1h-1zM2 14h8v1h-8zM11 14h1v1h-1zM13 14h2v1h-2zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h4v1h-4zM29 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM5 15h2v1h-2zM9 15h2v1h-2zM12 15h2v1h-2zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM33 15h1v1h-1zM2 16h4v1h-4zM7 16h2v1h-2zM10 16h3v1h-3zM15 16h4v1h-4zM20 16h3v1h-3zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h2v1h-2zM32 16h1v1h-1zM4 17h2v1h-2zM7 17h1v1h-1zM11 17h3v1h-3zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h4v1h-4zM27 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM4 18h2v1h-2zM8 18h2v1h-2zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM23 18h2v1h-2zM27 18h2v1h-2zM30 18h3v1h-3zM2 19h2v1h-2zM5 19h1v1h-1zM9 19h2v1h-2zM12 19h1v1h-1zM15 19h1v1h-1zM17 19h3v1h-3zM22 19h1v1h-1zM25 19h2v1h-2zM28 19h1v1h-1zM30 19h2v1h-2zM34 19h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM8 20h2v1h-2zM11 20h1v1h-1zM14 20h2v1h-2zM17 20h3v1h-3zM22 20h1v1h-1zM29 20h2v1h-2zM32 20h2v1h-2zM2 21h1v1h-1zM4 21h1v1h-1zM12 21h1v1h-1zM16 21h3v1h-3zM21 21h2v1h-2zM24 21h2v1h-2zM27 21h2v1h-2zM30 21h1v1h-1zM34 21h1v1h-1zM3 22h1v1h-1zM7 22h2v1h-2zM10 22h1v1h-1zM12 22h2v1h-2zM20 22h2v1h-2zM23 22h1v1h-1zM31 22h4v1h-4zM2 23h3v1h-3zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h4v1h-4zM20 23h6v1h-6zM28 23h2v1h-2zM31 23h1v1h-1zM34 23h1v1h-1zM7 24h3v1h-3zM11 24h2v1h-2zM18 24h3v1h-3zM22 24h5v1h-5zM28 24h7v1h-7zM3 25h2v1h-2zM7 25h1v1h-1zM10 25h1v1h-1zM14 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM26 25h1v1h-1zM28 25h2v1h-2zM31 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h4v1h-4zM13 26h2v1h-2zM17 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h5v1h-5zM33 26h1v1h-1zM10 27h3v1h-3zM15 27h5v1h-5zM21 27h1v1h-1zM25 27h2v1h-2zM30 27h2v1h-2zM2 28h7v1h-7zM10 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM21 28h6v1h-6zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM21 29h3v1h-3zM25 29h2v1h-2zM30 29h3v1h-3zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM16 30h2v1h-2zM19 30h1v1h-1zM21 30h10v1h-10zM32 30h3v1h-3zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h2v1h-2zM13 31h1v1h-1zM15 31h1v1h-1zM19 31h2v1h-2zM22 31h3v1h-3zM29 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h4v1h-4zM15 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM24 32h6v1h-6zM31 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM14 33h1v1h-1zM17 33h5v1h-5zM24 33h4v1h-4zM29 33h2v1h-2zM34 33h1v1h-1zM2 34h7v1h-7zM10 34h1v1h-1zM13 34h8v1h-8zM23 34h1v1h-1zM25 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z" fill="#000"/></svg><!--/QR--></div><div class="share-info"><p class="share-hint" data-t="Scan this code with a phone camera to open the game.">Scan this code with a phone camera to open the game.</p><p class="wb-row"><span data-t="More apps:">More apps:</span> <span class="wb-link"><a href="https://woobrothers.my/" target="_blank" rel="noopener">Woo Brothers · woobrothers.my</a></span></p><p id="shareUrl" class="share-url" tabindex="0">https://stanleywoosweeleong.github.io/Gameofmicrobes/</p><div class="share-actions"><a id="shareWa" class="btn-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 9.6c.2 1.9 2.4 4.3 4.6 4.8l1.2-1.2 1.9.9c-.2 1.1-1 1.7-2 1.7-3.4-.3-6.4-3.4-6.7-6.7 0-1 .6-1.8 1.7-2l.9 1.9z" fill="currentColor" stroke="none"/></svg><span data-t="Share on WhatsApp">Share on WhatsApp</span></a><button type="button" id="shareCopy" class="btn-sec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-t="Copy link">Copy link</span></button><button type="button" id="shareMore" class="btn-sec" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span data-t="More options">More options</span></button></div><p id="shareStatus" class="share-status" role="status" aria-live="polite"></p></div></div></dialog><div id="langpick" role="dialog" aria-modal="true" tabindex="-1" aria-label="中文 · English · Malay" hidden><img src="./icons/game-192.png" alt="" width="96" height="96"><p class="lptitle"><b lang="en">Game of Microbes</b><span lang="zh-Hans">微生物大冒险</span><span lang="ms">Pengembaraan Mikrob</span></p><button type="button" data-lang="zh" lang="zh-Hans">中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ms" lang="ms">Malay</button></div><script>/* v0.7.0 Languages: Chinese (Simplified), English and Malay.
+   English text is the key. I18N (src/i18n-text.js) maps each English text to [Chinese, Malay].
+   {name} marks a value filled in when the text is shown, e.g. tr("Soil scans {n}/5",{n:3}). */
+const GOM_LANG_KEY="gameofmicrobes-lang-v1";
+const GOM_LANGS={zh:"zh-Hans",en:"en",ms:"ms"};
+const GOM_LANG_LABEL={zh:"中文",en:"EN",ms:"BM"};
+let LANG=(()=>{try{return localStorage.getItem(GOM_LANG_KEY)}catch{return null}})();
+const LANG_FIRST=!GOM_LANGS[LANG];   // nothing valid saved: ask on this launch
+if(LANG_FIRST)LANG="zh";             // what shows behind the language picker
+const I18N_MISS=new Set();           // texts with no translation (checked by the tests)
+function trLook(s,quiet){if(LANG==="en")return s;let d=I18N[s],v=d&&d[LANG==="zh"?0:1];if(v)return v;if(!quiet&&/[A-Za-z]{2}/.test(s))I18N_MISS.add(s);return s}
+function trFill(out,v){return v?out.replace(/\{(\w+)\}/g,(m,k)=>k in v?String(v[k]):m):out}
+function tr(s,v){if(s==null)return s;return trFill(trLook(String(s),false),v)}
+// Quiet version for text that may already be translated (canvas labels, prompt line, toasts).
+function trq(s,v){if(s==null)return s;return trFill(trLook(String(s),true),v)}
+const CJK_FONT="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei','WenQuanYi Zen Hei',sans-serif";
+// Canvas labels: the pixel monospace has no Chinese letters, so Chinese uses a CJK font, 3px larger.
+function canvasFont(sz){return LANG==="zh"?"bold "+(sz+3)+"px "+CJK_FONT:"bold "+sz+"px monospace"}
+
+/* v0.7.0 Game text in Simplified Chinese and Malay. Key: the English text. Value: [Chinese, Malay].
+   Keep {placeholders} exactly as in the English key. Reference titles (sources in case-data.js)
+   stay in their original English, because the linked pages are in English. */
+const I18N={
+/* ---------- title, top bar, console ---------- */
+"Game of Microbes":["微生物大冒险","Pengembaraan Mikrob"],
+"Game of Microbes: a retro handheld-style microbiology adventure game. Free to play, works offline.":["微生物大冒险：复古掌机风格的微生物学冒险游戏。免费游玩，没有网络也能玩。","Pengembaraan Mikrob: permainan pengembaraan mikrobiologi gaya konsol pegang retro. Percuma, boleh dimain tanpa internet."],
+"▶ Arcade":["▶ 街机","▶ Arked"],
+"Play arcade challenges":["玩街机挑战","Main cabaran arked"],
+"Toggle sound":["开关声音","Hidupkan atau matikan bunyi"],
+"♫ Sound on":["♫ 声音开","♫ Bunyi hidup"],
+"♫ Sound off":["♫ 声音关","♫ Bunyi mati"],
+"♫ MIX":["♫ 混音","♫ MIKS"],
+"Music and effects mixer":["音乐和音效混音器","Pengadun muzik dan kesan bunyi"],
+"Music mixer":["音乐混音器","Pengadun muzik"],
+"Share this game":["分享这个游戏","Kongsi permainan ini"],
+"Share":["分享","Kongsi"],
+"Language: tap to change":["语言：点击更换","Bahasa: ketik untuk tukar"],
+"Language":["语言","Bahasa"],
+"Pocket game console":["掌上游戏机","Konsol permainan poket"],
+"FIELD LINK":["野外连线","PAUTAN LAPANGAN"],
+"MICRO DISPLAY / 16":["微型屏幕 / 16","SKRIN MIKRO / 16"],
+"Pixel-art campaign world; use the D-pad to explore and A to interact":["像素风格的游戏世界；用方向键探索，按 A 互动","Dunia permainan seni piksel; guna pad arah untuk meneroka dan A untuk bertindak"],
+"MISSION":["任务","MISI"],
+"XP":["经验","XP"],
+"HP":["生命","HP"],
+"Press A to start your expedition.":["按 A 开始你的探险。","Tekan A untuk memulakan ekspedisi anda."],
+"⛶ FIT GAME":["⛶ 适应屏幕","⛶ MUAT SKRIN"],
+"Fit game console to the viewport":["让游戏机适应屏幕","Muatkan konsol permainan pada skrin"],
+"? HELP":["? 帮助","? BANTUAN"],
+"⌖ MAP / HINT":["⌖ 地图 / 提示","⌖ PETA / PETUNJUK"],
+"Open map and mission hints":["打开地图和任务提示","Buka peta dan petunjuk misi"],
+"DIRECTION":["方向","ARAH"],
+"Move up":["向上","Gerak ke atas"],
+"Move left":["向左","Gerak ke kiri"],
+"Move right":["向右","Gerak ke kanan"],
+"Move down":["向下","Gerak ke bawah"],
+"GAME OF":["微生物","PENGEMBARAAN"],
+"MICROBES":["大冒险","MIKROB"],
+"ACTION":["动作","TINDAKAN"],
+"Run or back":["跑步或返回","Lari atau undur"],
+"DASH / BACK":["冲刺 / 返回","PECUT / UNDUR"],
+"Interact or confirm":["互动或确认","Bertindak atau sahkan"],
+"ACT / ATTACK":["互动 / 攻击","AKSI / SERANG"],
+"Open mission journal":["打开任务日志","Buka jurnal misi"],
+"SELECT":["选择","PILIH"],
+"Pause or resume":["暂停或继续","Jeda atau sambung"],
+"START":["开始","MULA"],
+"LOCAL EDITION":["本地版","EDISI TEMPATAN"],
+/* ---------- help ---------- */
+"Move":["移动","Gerak"],
+"D-pad, arrow keys or WASD":["方向键、键盘箭头键或 WASD","Pad arah, kekunci anak panah atau WASD"],
+"Action":["动作","Tindakan"],
+"A button or Z key":["A 键或键盘 Z 键","Butang A atau kekunci Z"],
+"Run / back":["跑步 / 返回","Lari / undur"],
+"B button or X key":["B 键或键盘 X 键","Butang B atau kekunci X"],
+"Journal":["日志","Jurnal"],
+"Select or J":["选择键或键盘 J 键","Pilih atau kekunci J"],
+"Pause":["暂停","Jeda"],
+"Start or Enter":["开始键或键盘 Enter 键","Mula atau kekunci Enter"],
+"Map":["地图","Peta"],
+"Hint or M":["提示键或键盘 M 键","Petunjuk atau kekunci M"],
+"Scientific teaching game · Symbolic scale and resource values · Not a diagnostic tool.":["科学教学游戏 · 大小和资源数值只是象征 · 不能用来诊断病害。","Permainan pengajaran sains · Skala dan nilai sumber hanya simbolik · Bukan alat diagnosis."],
+"Close help":["关闭帮助","Tutup bantuan"],
+/* ---------- sound studio ---------- */
+"8-bit sound studio":["8 位音乐室","Studio bunyi 8-bit"],
+"Close":["关闭","Tutup"],
+"Music":["音乐","Muzik"],
+"Effects":["音效","Kesan bunyi"],
+"Soundtrack preview":["试听配乐","Dengar runut bunyi"],
+"Choose a track to listen.":["选一首曲子来听。","Pilih lagu untuk didengar."],
+"▶ Play track":["▶ 播放","▶ Main lagu"],
+"Test effect":["试听音效","Uji kesan bunyi"],
+"Chapter music changes automatically. No external audio files.":["每章的音乐会自动切换。不使用外部音频文件。","Muzik bertukar sendiri mengikut bab. Tiada fail audio luar."],
+"Audio unavailable in this browser.":["这个浏览器不能播放声音。","Audio tidak tersedia dalam pelayar ini."],
+"Previewing: {x}":["正在播放：{x}","Sedang dimainkan: {x}"],
+"Field Link":["野外连线","Pautan Lapangan"],
+"Mystery Slides":["神秘玻片","Slaid Misteri"],
+"Under the Soil":["土壤之下","Di Bawah Tanah"],
+"Living Network":["生命网络","Rangkaian Hidup"],
+"Petri Showdown":["培养皿对决","Pertarungan Petri"],
+"Monsoon Alert":["季风警报","Amaran Monsun"],
+/* ---------- share panel ---------- */
+"Scan this code with a phone camera to open the game.":["用手机相机扫描这个二维码，就能打开游戏。","Imbas kod ini dengan kamera telefon untuk membuka permainan."],
+"More apps:":["更多软件：","Lagi aplikasi:"],
+"Share on WhatsApp":["分享到 WhatsApp","Kongsi di WhatsApp"],
+"Copy link":["复制链接","Salin pautan"],
+"More options":["更多方式","Pilihan lain"],
+"Link copied":["链接已复制","Pautan disalin"],
+"Couldn't copy automatically. The link is selected; copy it from there.":["无法自动复制。链接已选中，请从那里复制。","Tidak dapat menyalin secara automatik. Pautan sudah dipilih; salin dari situ."],
+/* ---------- chapters ---------- */
+"The Microbiology Laboratory":["微生物实验室","Makmal Mikrobiologi"],
+"Chapter 1 • The first discovery":["第 1 章 • 第一个发现","Bab 1 • Penemuan pertama"],
+"Professor Lin has prepared three mystery slides. Find the specimen trays and master the microscope before you enter the hidden world.":["林教授准备了三片神秘玻片。找到标本托盘，学会使用显微镜，再进入隐藏的微观世界。","Profesor Lin telah menyediakan tiga slaid misteri. Cari dulang spesimen dan kuasai mikroskop sebelum anda memasuki dunia tersembunyi."],
+"Collect 3 slides, then focus and analyse them at the microscope.":["收集 3 片玻片，然后在显微镜下对焦并分析。","Kumpul 3 slaid, kemudian fokus dan analisis di mikroskop."],
+"Micro-explorer unlocked":["解锁微型探测器","Penjelajah mikro dibuka"],
+"Field kit":["野外工具包","Kit lapangan"],
+"Journey into the Soil":["深入土壤","Perjalanan ke Dalam Tanah"],
+"Chapter 2 • A world beneath your feet":["第 2 章 • 脚下的世界","Bab 2 • Dunia di bawah kaki anda"],
+"Take the micro-explorer through soil pores. Navigate particles and moving grazers, gather organic-matter signals and return to your recharge dock.":["驾驶微型探测器穿过土壤孔隙。绕过土粒和移动的啃食者，收集有机质信号，再回到充电站。","Bawa penjelajah mikro melalui liang tanah. Elak zarah tanah dan peragut yang bergerak, kumpul isyarat bahan organik dan kembali ke dok cas semula."],
+"Scan five decomposition sites, keep the explorer powered and return to the dock.":["扫描五个分解点，保持探测器有电，再回到充电站。","Imbas lima tapak penguraian, pastikan penjelajah ada kuasa dan kembali ke dok."],
+"Root-tracking module":["根部追踪模块","Modul penjejak akar"],
+"Micro-explorer":["微型探测器","Penjelajah mikro"],
+"The Underground Partnership":["地下的伙伴关系","Perkongsian Bawah Tanah"],
+"Chapter 3 • Network of life":["第 3 章 • 生命网络","Bab 3 • Rangkaian kehidupan"],
+"Control a model fungal hyphal tip. Extend the network from a colonised root, collect phosphate and exchange it for plant carbon at three root cells.":["控制一个真菌菌丝尖端模型。从已定殖的根部延伸菌丝网络，收集磷酸盐，在三个根细胞处换取植物的碳。","Kawal model hujung hifa kulat. Panjangkan rangkaian dari akar yang telah dikolonikan, kumpul fosfat dan tukarkan dengan karbon tumbuhan di tiga sel akar."],
+"Grow towards phosphorus deposits, collect two P units per root and complete all three exchanges.":["向磷矿点生长，每个根收集两个单位的磷，完成全部三次交换。","Tumbuh ke arah longgokan fosforus, kumpul dua unit P bagi setiap akar dan lengkapkan ketiga-tiga pertukaran."],
+"Microbiome researcher rank":["微生物组研究员称号","Pangkat penyelidik mikrobiom"],
+"Hyphal growth model":["菌丝生长模型","Model pertumbuhan hifa"],
+"Microbial Warfare":["微生物大战","Perang Mikrob"],
+"Chapter 4 • Petri dish arena":["第 4 章 • 培养皿竞技场","Bab 4 • Gelanggang piring Petri"],
+"A simulated fungal colony is spreading across the agar. Switch between Trichoderma and Bacillus models, dodge growing hyphal fronts and survive three waves.":["一个模拟的真菌菌落正在琼脂上扩散。在木霉和芽孢杆菌两种模型之间切换，躲开不断生长的菌丝前沿，撑过三波攻击。","Koloni kulat simulasi sedang merebak di atas agar. Tukar antara model Trichoderma dan Bacillus, elak barisan hifa yang tumbuh dan bertahan tiga gelombang."],
+"A attacks (hold to repeat), B dashes, SELECT switches between two microbial abilities. Clear all 3 waves.":["A 攻击（按住连续攻击），B 冲刺，选择键切换两种微生物能力。清除全部 3 波。","A menyerang (tekan lama untuk ulang), B memecut, PILIH menukar dua kebolehan mikrob. Tewaskan ketiga-tiga gelombang."],
+"Storm response kit":["暴雨应急工具包","Kit tindakan ribut"],
+"Biocontrol avatars":["生物防治角色","Watak kawalan biologi"],
+"The Monsoon Crisis":["季风危机","Krisis Monsun"],
+"Chapter 5 • Durian orchard boss":["第 5 章 • 榴莲园大挑战","Bab 5 • Cabaran besar dusun durian"],
+"A storm has raised the risk of water-associated Phytophthora spread. Navigate runoff, open three symbolic drainage channels and survey and isolate three affected sites.":["暴雨提高了疫霉随水传播的风险。避开地表径流，打开三条象征性的排水沟，再调查并隔离三个受影响的地点。","Ribut telah meningkatkan risiko Phytophthora merebak melalui air. Elak air larian, buka tiga parit saliran simbolik, dan tinjau serta asingkan tiga tapak yang terjejas."],
+"A opens drains and surveys/isolates sites. B dashes. Return to the field station after the pressure meter falls.":["A 打开排水沟、调查或隔离地点。B 冲刺。病害压力下降后回到野外站。","A membuka parit dan meninjau/mengasingkan tapak. B memecut. Kembali ke stesen lapangan selepas meter tekanan turun."],
+"Microbiome master medal":["微生物组大师奖章","Pingat pakar ulung mikrobiom"],
+/* ---------- places and labels in the world ---------- */
+"Rod sample":["杆菌样本","Sampel rod"],
+"Fungal sample":["真菌样本","Sampel kulat"],
+"Root section":["根部切片","Keratan akar"],
+"RECHARGE DOCK":["充电站","DOK CAS SEMULA"],
+"MICROSCOPE":["显微镜","MIKROSKOP"],
+"Leaf litter":["落叶层","Sarap daun"],
+"Leaf litter: decomposers recycle nutrients.":["落叶层：分解者让养分循环再用。","Sarap daun: pengurai mengitar semula nutrien."],
+"Woody residue":["木质残体","Sisa kayu"],
+"Wood: some fungi break down complex plant material.":["木头：有些真菌能分解复杂的植物物质。","Kayu: sesetengah kulat mengurai bahan tumbuhan yang kompleks."],
+"Decomposing root":["腐烂中的根","Akar yang mereput"],
+"Roots host microbes; not all are pathogens.":["根上住着微生物，但不全是病原菌。","Akar menjadi perumah mikrob; bukan semuanya patogen."],
+"Insect remains":["昆虫残骸","Sisa serangga"],
+"Insects also contribute organic matter to soil.":["昆虫也为土壤提供有机质。","Serangga juga menyumbang bahan organik kepada tanah."],
+"Plant residue":["植物残体","Sisa tumbuhan"],
+"Organic residues support the soil food web.":["有机残体支撑着土壤食物网。","Sisa organik menyokong siratan makanan tanah."],
+"LAB":["实验室","MAKMAL"],
+"ENTRY":["入口","PINTU"],
+"GRAZER":["啃食者","PERAGUT"],
+"RECHARGE":["充电","CAS SEMULA"],
+"CONNECTED":["已连接","DISAMBUNG"],
+"ROOT CELL {n}":["根细胞 {n}","SEL AKAR {n}"],
+"DEPLETED":["已采完","HABIS"],
+"PHOSPHATE":["磷酸盐","FOSFAT"],
+"CARBON ROOT":["碳源根","AKAR KARBON"],
+"DRAIN WEST":["西排水沟","PARIT BARAT"],
+"DRAIN SOUTH":["南排水沟","PARIT SELATAN"],
+"DRAIN EAST":["东排水沟","PARIT TIMUR"],
+"TREE A":["A 号树","POKOK A"],
+"TREE B":["B 号树","POKOK B"],
+"TREE C":["C 号树","POKOK C"],
+"SURVEYED":["已调查","DITINJAU"],
+"FIELD STATION":["野外站","STESEN LAPANGAN"],
+"SHELTER":["避雨棚","TEMPAT BERTEDUH"],
+"PETRI ARENA":["培养皿竞技场","GELANGGANG PETRI"],
+"TRICHODERMA · COIL":["木霉 · 缠绕","TRICHODERMA · LILIT"],
+"BACILLUS · PULSE":["芽孢杆菌 · 脉冲","BACILLUS · DENYUT"],
+"WAVE {n}":["第 {n} 波","GELOMBANG {n}"],
+"WAVE CLEARED":["本波已清除","GELOMBANG TAMAT"],
+"DASH READY":["冲刺就绪","PECUT SEDIA"],
+"HEAVY RAIN":["大雨","HUJAN LEBAT"],
+"RAIN EASING":["雨势减弱","HUJAN BERKURANG"],
+"MAP · GUIDE":["地图 · 导航","PETA · PANDU"],
+"MAP · FREE":["地图 · 自由","PETA · BEBAS"],
+"{n}× COMBO":["{n} 连击","{n}× KOMBO"],
+"CLEAR!":["清除！","TEWAS!"],
+"+12 HP":["+12 生命","+12 HP"],
+/* ---------- status line and prompts ---------- */
+"Return to the microscope":["回到显微镜","Kembali ke mikroskop"],
+"Slides {a}/3 · analysed {b}/3":["玻片 {a}/3 · 已分析 {b}/3","Slaid {a}/3 · dianalisis {b}/3"],
+"Soil scans {n}/5":["土壤扫描 {n}/5","Imbasan tanah {n}/5"],
+"Root exchanges {n}/3":["根部交换 {n}/3","Pertukaran akar {n}/3"],
+"POWER":["电量","KUASA"],
+"CARBON":["碳","KARBON"],
+"COIL":["缠绕","LILIT"],
+"PULSE":["脉冲","DENYUT"],
+"READY":["就绪","SEDIA"],
+"PRESSURE":["压力","TEKANAN"],
+"Wave {a}/3 · {b} left":["第 {a}/3 波 · 剩 {b} 个","Gelombang {a}/3 · tinggal {b}"],
+"Drains {a}/3 · Sites {b}/3":["排水沟 {a}/3 · 地点 {b}/3","Parit {a}/3 · Tapak {b}/3"],
+"Slide already collected":["这片玻片已收集","Slaid sudah dikumpul"],
+"A · Collect {x}":["A · 收集{x}","A · Kumpul {x}"],
+"A · Analyse samples":["A · 分析样本","A · Analisis sampel"],
+"Collect all 3 trays first":["先收集全部 3 个托盘","Kumpul ketiga-tiga dulang dahulu"],
+"Find the three glowing sample trays":["找到三个发光的样本托盘","Cari tiga dulang sampel yang bercahaya"],
+"A · Return to lab":["A · 回到实验室","A · Kembali ke makmal"],
+"A · Recharge explorer":["A · 给探测器充电","A · Cas semula penjelajah"],
+"Site recorded":["这个地点已记录","Tapak sudah direkod"],
+"A · Scan {x}":["A · 扫描{x}","A · Imbas {x}"],
+"Avoid grazers · B boosts · dock recharges":["避开啃食者 · B 加速 · 充电站可充电","Elak peragut · B memecut · dok mengecas semula"],
+"A · Replenish carbon at connected root":["A · 在已连接的根补充碳","A · Tambah karbon di akar yang disambung"],
+"A · Replenish at linked root":["A · 在已连接的根补充","A · Tambah di akar yang disambung"],
+"A · Exchange 2 P for carbon":["A · 用 2 个 P 换碳","A · Tukar 2 P dengan karbon"],
+"Need 2 P to establish exchange":["需要 2 个 P 才能交换","Perlu 2 P untuk membuat pertukaran"],
+"Phosphate site depleted":["这个磷酸盐点已采完","Tapak fosfat sudah habis"],
+"P storage full":["P 已装满","Simpanan P penuh"],
+"A · Acquire 2 P units":["A · 获取 2 个单位的 P","A · Ambil 2 unit P"],
+"Grow the hyphal tip · gather P · visit roots":["让菌丝尖端生长 · 收集 P · 前往根部","Tumbuhkan hujung hifa · kumpul P · pergi ke akar"],
+"Grazer encounter! −22 power":["遇到啃食者！电量 −22","Bertembung peragut! Kuasa −22"],
+"Carbon low · visit a connected root":["碳不足 · 去已连接的根","Karbon rendah · pergi ke akar yang disambung"],
+"Rescue tow · scans retained":["已拖回救援 · 扫描记录保留","Ditunda pulang · imbasan disimpan"],
+"Growth reset at linked root · P retained":["从已连接的根重新生长 · P 保留","Tumbuh semula dari akar yang disambung · P disimpan"],
+"Slide collected · +15 XP":["已收集玻片 · +15 经验","Slaid dikumpul · +15 XP"],
+"Explorer fully recharged":["探测器已充满电","Penjelajah dicas penuh"],
+"{x} +80 XP":["{x} +80 经验","{x} +80 XP"],
+"All sites scanned! Return to recharge dock":["所有地点已扫描！回到充电站","Semua tapak diimbas! Kembali ke dok cas semula"],
+"Carbon renewed by connected host root":["已连接的寄主根补充了碳","Karbon diperbaharui oleh akar perumah yang disambung"],
+"Carbon restored at connected root":["在已连接的根恢复了碳","Karbon dipulihkan di akar yang disambung"],
+"Acquire 2 phosphorus units first":["先获取 2 个单位的磷","Ambil 2 unit fosforus dahulu"],
+"Exchange established! P delivered · carbon restored":["交换成功！P 已送达 · 碳已恢复","Pertukaran berjaya! P dihantar · karbon dipulihkan"],
+"Acquired 2 phosphorus units · +50 XP":["获得 2 个单位的磷 · +50 经验","Dapat 2 unit fosforus · +50 XP"],
+"WAVE {n} · Prepare!":["第 {n} 波 · 准备！","GELOMBANG {n} · Bersedia!"],
+"A · COIL (close range) | SELECT · switch":["A · 缠绕（近距离）| 选择键 · 切换","A · LILIT (jarak dekat) | PILIH · tukar"],
+"A · METABOLITE PULSE (area) | SELECT · switch":["A · 代谢物脉冲（范围）| 选择键 · 切换","A · DENYUT METABOLIT (kawasan) | PILIH · tukar"],
+"A · End crisis at field station":["A · 在野外站结束危机","A · Tamatkan krisis di stesen lapangan"],
+"A · Recover power at field station":["A · 在野外站恢复电量","A · Pulihkan kuasa di stesen lapangan"],
+"Drain open · risk reduced":["排水沟已打开 · 风险降低","Parit dibuka · risiko berkurang"],
+"A · Open drainage channel":["A · 打开排水沟","A · Buka parit saliran"],
+"Survey and isolation recorded":["调查和隔离已记录","Tinjauan dan pengasingan direkod"],
+"Open all 3 drains first":["先打开全部 3 条排水沟","Buka ketiga-tiga parit dahulu"],
+"A · Isolate site (simulation)":["A · 隔离地点（模拟）","A · Asingkan tapak (simulasi)"],
+"A · Survey symptoms":["A · 调查症状","A · Tinjau simptom"],
+"A · Recover power":["A · 恢复电量","A · Pulihkan kuasa"],
+"RAIN BAND · avoid moving runoff":["雨带 · 避开流动的径流","JALUR HUJAN · elak air larian"],
+"RAIN EASING · move between sites":["雨势减弱 · 趁机转移地点","HUJAN BERKURANG · bergerak antara tapak"],
+"Move closer to a hyphal front":["靠近菌丝前沿","Dekati barisan hifa"],
+"Move within the pulse radius":["进入脉冲范围内","Masuk dalam jejari denyut"],
+"WAVE CLEARED! +25 HP · {next}":["本波清除！+25 生命 · {next}","GELOMBANG TAMAT! +25 HP · {next}"],
+"Next wave incoming":["下一波来了","Gelombang seterusnya datang"],
+"Arena complete":["竞技场完成","Gelanggang selesai"],
+"Fungal growth front! Dash away":["真菌生长前沿！快冲刺躲开","Barisan kulat tumbuh! Pecut menjauh"],
+"Collision · hold B to dodge":["相撞了 · 按住 B 闪避","Berlanggar · tekan lama B untuk mengelak"],
+"Recovered at wave checkpoint · try again!":["已在本波检查点恢复 · 再试一次！","Dipulihkan di titik semak gelombang · cuba lagi!"],
+"Runoff hazard · dodge or use shelter":["径流危险 · 闪避或去避雨棚","Bahaya air larian · elak atau guna tempat berteduh"],
+"Retreated to station · completed tasks retained":["已撤回野外站 · 完成的任务保留","Berundur ke stesen · tugasan yang siap disimpan"],
+"Field station · power restored":["野外站 · 电量已恢复","Stesen lapangan · kuasa dipulihkan"],
+"Drain opened · pressure reduced":["排水沟已打开 · 压力降低","Parit dibuka · tekanan berkurang"],
+"Open all three drainage channels first":["先打开全部三条排水沟","Buka ketiga-tiga parit saliran dahulu"],
+"Site already surveyed and isolated":["这个地点已调查并隔离","Tapak sudah ditinjau dan diasingkan"],
+"Symptoms recorded · A again to isolate":["症状已记录 · 再按 A 隔离","Simptom direkod · tekan A lagi untuk asingkan"],
+"All sites secured! Return to field station":["所有地点已处理！回到野外站","Semua tapak selamat! Kembali ke stesen lapangan"],
+"Isolation logged · pressure reduced":["隔离已记录 · 压力降低","Pengasingan direkod · tekanan berkurang"],
+"Shelter · power restored":["避雨棚 · 电量已恢复","Tempat berteduh · kuasa dipulihkan"],
+"Trichoderma · close-range coiling":["木霉 · 近距离缠绕","Trichoderma · lilitan jarak dekat"],
+"Bacillus · wide metabolite pulse":["芽孢杆菌 · 大范围代谢物脉冲","Bacillus · denyut metabolit meluas"],
+/* ---------- ranks and medals ---------- */
+"Field trainee":["野外实习生","Pelatih lapangan"],
+"Junior microbiologist":["初级微生物学家","Ahli mikrobiologi muda"],
+"Rhizosphere specialist":["根际专家","Pakar rizosfera"],
+"Microbiome researcher":["微生物组研究员","Penyelidik mikrobiom"],
+"Biocontrol specialist":["生物防治专家","Pakar kawalan biologi"],
+"Field response leader":["野外应急队长","Ketua tindakan lapangan"],
+"Microbiome master":["微生物组大师","Pakar ulung mikrobiom"],
+"GOLD":["金牌","EMAS"],
+"SILVER":["银牌","PERAK"],
+"BRONZE":["铜牌","GANGSA"],
+"COMPLETE":["完成","SELESAI"],
+/* ---------- mission cards ---------- */
+"Mission briefing, scroll for story and equipment":["任务简报，向下滑动查看故事和装备","Taklimat misi, tatal untuk cerita dan peralatan"],
+"Mission:":["任务：","Misi:"],
+"INVENTORY":["装备","INVENTORI"],
+"RANK":["称号","PANGKAT"],
+"REWARD":["奖励","GANJARAN"],
+"A · BEGIN MISSION":["A · 开始任务","A · MULA MISI"],
+"SELECT · JOURNAL":["选择键 · 日志","PILIH · JURNAL"],
+"MISSION COMPLETE":["任务完成","MISI SELESAI"],
+"★ {medal} MEDAL · {xp} XP":["★ {medal} · {xp} 经验","★ PINGAT {medal} · {xp} XP"],
+"You have mastered the scientific microscope and unlocked the micro-explorer.":["你已学会使用科学显微镜，并解锁了微型探测器。","Anda telah menguasai mikroskop saintifik dan membuka penjelajah mikro."],
+"You explored the soil food web and returned your samples. Organic matter supports decomposition and nutrient cycling.":["你探索了土壤食物网并带回了样本。有机质支撑着分解作用和养分循环。","Anda telah meneroka siratan makanan tanah dan membawa pulang sampel. Bahan organik menyokong penguraian dan kitaran nutrien."],
+"Your fungal network linked all three root sites. In real AMF, arbuscules form inside root cortical cells and facilitate exchange of nutrients for plant carbon.":["你的真菌网络连接了全部三个根部地点。在真实的丛枝菌根真菌（AMF）中，丛枝在根的皮层细胞内形成，帮助用养分交换植物的碳。","Rangkaian kulat anda menghubungkan ketiga-tiga tapak akar. Dalam AMF sebenar, arbuskul terbentuk di dalam sel korteks akar dan membantu pertukaran nutrien dengan karbon tumbuhan."],
+"Reward:":["奖励：","Ganjaran:"],
+"Read scientific reference ↗":["阅读科学参考资料 ↗","Baca rujukan saintifik ↗"],
+"A · FINISH EXPEDITION":["A · 完成探险","A · TAMATKAN EKSPEDISI"],
+"A · NEXT CHAPTER":["A · 下一章","A · BAB SETERUSNYA"],
+"CAMPAIGN COMPLETE":["全部关卡完成","SEMUA MISI SELESAI"],
+"★ {xp} XP · {n}/7 atlas entries":["★ {xp} 经验 · 图鉴 {n}/7","★ {xp} XP · {n}/7 entri atlas"],
+"CHAPTER {n}":["第 {n} 章","BAB {n}"],
+"All five missions completed in {m}m {s}s. Your scientific atlas is available for review.":["五个任务全部完成，用时 {m} 分 {s} 秒。你可以随时翻看科学图鉴。","Kelima-lima misi selesai dalam {m}m {s}s. Atlas saintifik anda boleh disemak."],
+"NEW EXPEDITION":["重新探险","EKSPEDISI BARU"],
+"Start a new expedition and erase campaign progress?":["要重新开始探险并清除所有进度吗？","Mulakan ekspedisi baru dan padam kemajuan permainan?"],
+"PAUSED":["已暂停","DIJEDA"],
+"Mission progress and discoveries autosave on this device. Position and power reset when reopening.":["任务进度和发现会自动保存在这台设备上。重新打开时，位置和电量会重置。","Kemajuan misi dan penemuan disimpan sendiri dalam peranti ini. Kedudukan dan kuasa ditetapkan semula apabila dibuka semula."],
+"START · RESUME":["开始键 · 继续","MULA · SAMBUNG"],
+"Reset expedition":["重置探险","Tetapkan semula ekspedisi"],
+"FIELD JOURNAL":["野外日志","JURNAL LAPANGAN"],
+"RETURN TO CAMPAIGN":["回到主线任务","KEMBALI KE MISI UTAMA"],
+"ARCADE · QUICK PLAY":["街机 · 快速游戏","ARKED · MAIN PANTAS"],
+/* ---------- journal ---------- */
+"MISSIONS":["任务","MISI"],
+"ATLAS {n}/7":["图鉴 {n}/7","ATLAS {n}/7"],
+"EQUIPMENT":["装备","PERALATAN"],
+"Find all 3 sample trays":["找到全部 3 个样本托盘","Cari ketiga-tiga dulang sampel"],
+"Analyse the three slides":["分析三片玻片","Analisis tiga slaid"],
+"Finish lab training":["完成实验室训练","Tamatkan latihan makmal"],
+"Explore organic matter sites":["探索有机质地点","Teroka tapak bahan organik"],
+"Return to recharge dock":["回到充电站","Kembali ke dok cas semula"],
+"Unlock root-tracking equipment":["解锁根部追踪装备","Buka peralatan penjejak akar"],
+"Acquire mineral phosphorus":["获取矿物磷","Dapatkan fosforus mineral"],
+"{n} deposits":["{n} 个矿点","{n} longgokan"],
+"Connect 3 root exchange sites":["连接 3 个根部交换点","Sambungkan 3 tapak pertukaran akar"],
+"Complete the living network":["完成生命网络","Lengkapkan rangkaian hidup"],
+"Clear the three microbial waves":["清除三波微生物","Tewaskan tiga gelombang mikrob"],
+"Use SELECT to switch biological abilities":["用选择键切换生物能力","Guna PILIH untuk menukar kebolehan biologi"],
+"Collect nutrient drops to recover HP":["收集养分来恢复生命","Kumpul titisan nutrien untuk memulihkan HP"],
+"Best combo {n}×":["最高连击 {n}","Kombo terbaik {n}×"],
+"Open drainage channels":["打开排水沟","Buka parit saliran"],
+"Survey affected trees":["调查受影响的树","Tinjau pokok yang terjejas"],
+"Secure affected sites":["处理受影响的地点","Selamatkan tapak yang terjejas"],
+"Return to field station":["回到野外站","Kembali ke stesen lapangan"],
+"Collect {x}":["收集{x}","Kumpul {x}"],
+"Scan {x}":["扫描{x}","Imbas {x}"],
+"Root cell {n}":["根细胞 {n}","Sel akar {n}"],
+"surveyed":["已调查","ditinjau"],
+"Chapter {c} of 5 · {r} rescues · {m}m {s}s in current chapter":["第 {c}/5 章 · 救援 {r} 次 · 本章用时 {m} 分 {s} 秒","Bab {c} daripada 5 · {r} kali diselamatkan · {m}m {s}s dalam bab ini"],
+"Scientific atlas":["科学图鉴","Atlas saintifik"],
+"— Undiscovered specimen":["— 未发现的标本","— Spesimen belum ditemui"],
+"Illustrative teaching specimens; morphology alone cannot establish species identity.":["这些是教学用的示意标本；单凭形态不能确定是哪个物种。","Spesimen ini hanya ilustrasi pengajaran; rupa bentuk sahaja tidak dapat menentukan spesies."],
+"Equipment & rank":["装备和称号","Peralatan & pangkat"],
+"{n} XP":["{n} 经验","{n} XP"],
+"Field sampler & microscope":["野外采样器和显微镜","Alat persampelan lapangan & mikroskop"],
+"Micro-explorer capsule":["微型探测舱","Kapsul penjelajah mikro"],
+"B · BACK":["B · 返回","B · UNDUR"],
+"SCIENTIFIC ATLAS":["科学图鉴","ATLAS SAINTIFIK"],
+"SOURCE":["资料来源","SUMBER"],
+"B · JOURNAL":["B · 日志","B · JURNAL"],
+/* ---------- microscope ---------- */
+"Bring the specimen into focus":["把标本调到清晰","Fokuskan spesimen"],
+"Press {A} when the pointer enters the green zone.":["指针进入绿色区域时按 {A}。","Tekan {A} apabila penunjuk masuk ke zon hijau."],
+"Try again · no XP lost":["再试一次 · 不会扣经验","Cuba lagi · XP tidak hilang"],
+"A sharp image reveals morphological structures.":["图像清晰才能看清形态结构。","Imej yang tajam menunjukkan struktur morfologi."],
+"A · CAPTURE":["A · 拍摄","A · TANGKAP"],
+"B · Return to lab":["B · 回到实验室","B · Kembali ke makmal"],
+"Almost! Wait until the pointer is in the green zone.":["差一点！等指针进入绿色区域再按。","Hampir! Tunggu sehingga penunjuk berada di zon hijau."],
+"ANALYSIS COMPLETE · +75 XP":["分析完成 · +75 经验","ANALISIS SELESAI · +75 XP"],
+"Recorded in scientific atlas. Morphology is not a species-level diagnosis.":["已记入科学图鉴。形态不能用来诊断到物种。","Direkod dalam atlas saintifik. Morfologi bukan diagnosis peringkat spesies."],
+"A · Complete training":["A · 完成训练","A · Tamatkan latihan"],
+"A · Next specimen":["A · 下一个标本","A · Spesimen seterusnya"],
+/* ---------- specimens (atlas) ---------- */
+"Phytophthora-like oomycete":["疑似疫霉的卵菌","Oomiset seperti Phytophthora"],
+"Bacillus-like endospore-former":["疑似芽孢杆菌的产芽孢细菌","Bakteria pembentuk endospora seperti Bacillus"],
+"Arbuscular mycorrhizal fungus (AMF)":["丛枝菌根真菌（AMF）","Kulat mikoriza arbuskul (AMF)"],
+"Trichoderma-like fungus":["疑似木霉的真菌","Kulat seperti Trichoderma"],
+"Fusarium-like fungus":["疑似镰刀菌的真菌","Kulat seperti Fusarium"],
+"Beauveria-like fungus":["疑似白僵菌的真菌","Kulat seperti Beauveria"],
+"Ganoderma-like fungus":["疑似灵芝菌的真菌","Kulat seperti Ganoderma"],
+"Crop pathogen suspect":["疑似作物病原菌","Disyaki patogen tanaman"],
+"Beneficial candidate":["可能有益的微生物","Calon mikrob berfaedah"],
+"Beneficial symbiont":["有益的共生菌","Simbion berfaedah"],
+"Insect-pathogenic fungus":["昆虫病原真菌","Kulat patogen serangga"],
+"Papillate, lemon-like sporangia and broad hyphae; swimming zoospores are illustrated below.":["孢子囊顶端有乳突，形状像柠檬，菌丝较宽；下方画的是会游动的游动孢子。","Sporangium berpapila berbentuk seperti limau dan hifa yang lebar; zoospora yang berenang ditunjukkan di bawah."],
+"Rod-shaped cells, some in chains. The endospore stain distinguishes green oval endospores from pink vegetative cells.":["杆状细胞，有些连成链。芽孢染色后，椭圆形的芽孢呈绿色，普通营养细胞呈粉红色。","Sel berbentuk rod, ada yang bersambung menjadi rantai. Pewarnaan endospora membezakan endospora bujur berwarna hijau daripada sel vegetatif berwarna merah jambu."],
+"Finely branched, tree-like arbuscules inside root cells, with hyphae and vesicles in this illustrative section.":["根细胞内有分枝细密、像小树一样的丛枝；这张示意切片里还有菌丝和泡囊。","Arbuskul yang bercabang halus seperti pokok kecil di dalam sel akar, bersama hifa dan vesikel dalam keratan ilustrasi ini."],
+"Branched conidiophores terminate in phialides that bear clusters of conidia. Green is an illustrative conidial pigment, not a universal identifier.":["分枝的分生孢子梗末端是瓶梗，瓶梗上长着成团的分生孢子。绿色只是示意的孢子颜色，不能单凭颜色鉴定。","Konidiofor bercabang berakhir dengan fialid yang membawa gugusan konidia. Warna hijau hanya pigmen konidia ilustrasi, bukan penanda yang tetap."],
+"Sickle-shaped, septate macroconidia; smaller microconidia and thick-walled chlamydospore-like structures.":["镰刀形、有横隔的大型分生孢子；还有较小的小型分生孢子和厚壁的厚垣孢子状结构。","Makrokonidia berbentuk sabit dan bersepta; mikrokonidia yang lebih kecil dan struktur seperti klamidospora yang berdinding tebal."],
+"Globose conidia on distinctive zigzag spore-bearing structures; small spore-producing cells.":["圆球形的分生孢子长在特有的“之”字形产孢结构上；还有细小的产孢细胞。","Konidia bulat pada struktur pembawa spora berbentuk zigzag yang khas; sel penghasil spora yang kecil."],
+"Brown, ovate, double-walled basidiospores with a truncated end; schematic inner wall detail.":["褐色、卵圆形、双层壁的担孢子，一端平截；内壁细节为示意图。","Basidiospora perang, bujur dan berdinding dua dengan satu hujung yang terpangkas; butiran dinding dalam ialah gambaran skema."],
+"Phytophthora is an oomycete, not a true fungus. Water can assist spread. The slide and site clues support this hypothesis but do not establish species or causation.":["疫霉是卵菌，不是真正的真菌。水会帮助它传播。玻片和现场线索支持这个推测，但不能确定物种，也不能证明就是它引起病害。","Phytophthora ialah oomiset, bukan kulat sebenar. Air boleh membantu ia merebak. Slaid dan petunjuk di tapak menyokong andaian ini tetapi tidak menentukan spesies atau punca penyakit."],
+"Endospore formation can help cells survive stress. Similar rods occur in different taxa; product benefits and safety depend on strain, formulation and intended use.":["形成芽孢能帮助细胞熬过恶劣环境。不同类群都有相似的杆菌；产品的效果和安全性取决于菌株、剂型和用途。","Pembentukan endospora membantu sel bertahan dalam tekanan. Rod yang serupa wujud dalam taksa yang berlainan; faedah dan keselamatan produk bergantung pada strain, formulasi dan kegunaannya."],
+"Arbuscules are exchange interfaces in root cells. AMF can support mineral acquisition, but effect size and even benefit vary with fungus, host and conditions.":["丛枝是根细胞里的交换界面。丛枝菌根真菌能帮助植物吸收矿质养分，但效果大小甚至是否有益，都因菌种、寄主和环境而异。","Arbuskul ialah tempat pertukaran dalam sel akar. AMF boleh membantu pengambilan mineral, tetapi besarnya kesan, malah ada faedah atau tidak, berbeza mengikut kulat, perumah dan keadaan."],
+"Trichoderma includes strains with biocontrol activity through multiple mechanisms. Genus-like morphology is not proof of strain identity or field efficacy.":["木霉中有些菌株能通过多种机制进行生物防治。形态像木霉属，不能证明是哪个菌株，也不能证明田间有效。","Trichoderma termasuk strain yang mempunyai aktiviti kawalan biologi melalui pelbagai mekanisme. Morfologi seperti genus ini bukan bukti identiti strain atau keberkesanan di ladang."],
+"Fusarium-like macroconidia support a genus-level hypothesis. Symptoms overlap other wilts and many Fusarium isolates are not host-pathogenic.":["像镰刀菌的大型分生孢子只支持属一级的推测。症状和其他萎蔫病相似，而且很多镰刀菌分离株并不会让寄主得病。","Makrokonidia seperti Fusarium menyokong andaian peringkat genus. Simptomnya bertindih dengan penyakit layu lain dan banyak isolat Fusarium tidak menyebabkan penyakit pada perumah."],
+"Beauveria-like morphology and insect association support the hypothesis. Entomopathogenic fungi can contribute to integrated pest management, but the result is not proof of field control.":["像白僵菌的形态加上长在昆虫上，支持这个推测。昆虫病原真菌可以用在病虫害综合治理中，但这个结果不能证明田间已经控制住害虫。","Morfologi seperti Beauveria dan kaitannya dengan serangga menyokong andaian ini. Kulat entomopatogen boleh menyumbang kepada pengurusan perosak bersepadu, tetapi keputusan ini bukan bukti kawalan di ladang."],
+"Ganoderma species characteristically produce double-walled, often truncate basidiospores. G. boninense is important in Malaysian oil palm disease, but this drawing cannot distinguish species.":["灵芝属真菌的特征是产生双层壁、常一端平截的担孢子。G. boninense 是马来西亚油棕病害的重要病原，但这张图不能区分物种。","Spesies Ganoderma lazimnya menghasilkan basidiospora berdinding dua yang selalunya terpangkas hujungnya. G. boninense penting dalam penyakit kelapa sawit di Malaysia, tetapi lukisan ini tidak dapat membezakan spesies."],
+/* ---------- chapter results (arcade chapters) ---------- */
+"ARCADE CLEAR":["街机过关","ARKED SELESAI"],
+"{n}× combo":["{n} 连击","{n}× kombo"],
+"Some Trichoderma strains antagonize fungi via contact and mycoparasitism. Some Bacillus strains produce inhibitory metabolites. Arcade damage and pulse effects are fictional.":["有些木霉菌株会通过接触和重寄生来对抗其他真菌。有些芽孢杆菌菌株会产生抑制性代谢物。街机里的伤害和脉冲效果是虚构的。","Sesetengah strain Trichoderma melawan kulat lain melalui sentuhan dan mikoparasitisme. Sesetengah strain Bacillus menghasilkan metabolit perencat. Kerosakan dan kesan denyut dalam arked adalah rekaan."],
+"Drainage and preventing movement of contaminated material can reduce disease risk. Completing this game is not proof of field control or an eradication claim.":["做好排水、不移动受污染的材料，可以降低病害风险。通关不代表田间已经控制住病害，也不代表能根除病害。","Saliran yang baik dan tidak memindahkan bahan yang tercemar boleh mengurangkan risiko penyakit. Menamatkan permainan ini bukan bukti kawalan di ladang atau tuntutan penghapusan penyakit."],
+"Scientific background ↗":["科学背景 ↗","Latar belakang saintifik ↗"],
+"Bacillus strain evidence ↗":["芽孢杆菌菌株证据 ↗","Bukti strain Bacillus ↗"],
+"A · ARCADE MENU":["A · 街机菜单","A · MENU ARKED"],
+"A · FINISH CAMPAIGN":["A · 完成全部关卡","A · TAMATKAN SEMUA MISI"],
+/* ---------- arcade menu ---------- */
+"{medal} · {s}s":["{medal} · {s} 秒","{medal} · {s}s"],
+"No record yet":["还没有记录","Belum ada rekod"],
+"QUICK PLAY · NO CAMPAIGN PROGRESS LOST":["快速游戏 · 不影响主线进度","MAIN PANTAS · KEMAJUAN MISI TIDAK HILANG"],
+"Arcade challenges":["街机挑战","Cabaran arked"],
+"Set your difficulty and jump straight into the action.":["选好难度，直接开始战斗。","Pilih tahap kesukaran dan terus bermain."],
+"ARENA":["竞技场","GELANGGANG"],
+"MONSOON":["季风","MONSUN"],
+"DIFFICULTY":["难度","KESUKARAN"],
+"EXPERT":["专家","PAKAR"],
+"NORMAL":["普通","BIASA"],
+"MICROBIAL ARENA":["微生物竞技场","GELANGGANG MIKROB"],
+"MONSOON CRISIS":["季风危机","KRISIS MONSUN"],
+"EXPERT · CHANGE":["专家 · 更换","PAKAR · TUKAR"],
+"NORMAL · CHANGE":["普通 · 更换","BIASA · TUKAR"],
+/* ---------- map and hints ---------- */
+"Interact":["互动","Bertindak"],
+"Collect":["收集","Kumpul"],
+"Analyse":["分析","Analisis"],
+"Scan":["扫描","Imbas"],
+"Return":["回到","Kembali ke"],
+"Acquire":["获取","Ambil"],
+"Exchange":["交换","Tukar"],
+"Recharge":["充电","Cas semula"],
+"Open":["打开","Buka"],
+"Isolate":["隔离","Asingkan"],
+"Survey":["调查","Tinjau"],
+"Microscope ({n}/3 analysed)":["显微镜（已分析 {n}/3）","Mikroskop ({n}/3 dianalisis)"],
+"Recharge dock":["充电站","Dok cas semula"],
+"Phosphate {n}":["磷酸盐 {n}","Fosfat {n}"],
+"Carbon root":["碳源根","Akar karbon"],
+"Linked root":["已连接的根","Akar yang disambung"],
+"Shelter":["避雨棚","Tempat berteduh"],
+"Field station":["野外站","Stesen lapangan"],
+"Mission map, marker numbers correspond to checklist":["任务地图，标记的数字对应清单","Peta misi, nombor penanda sepadan dengan senarai semak"],
+"Your position":["你的位置","Kedudukan anda"],
+"Hold A to attack. SELECT switches abilities: Coil close up, Pulse farther away. Move away from enemies and collect green nutrient drops.":["按住 A 攻击。选择键切换能力：缠绕打近处，脉冲打远处。离敌人远一点，收集绿色的养分。","Tekan lama A untuk menyerang. PILIH menukar kebolehan: Lilit untuk jarak dekat, Denyut untuk jarak jauh. Jauhi musuh dan kumpul titisan nutrien hijau."],
+"{action} {label} · {hint}":["{action}{label} · {hint}","{action} {label} · {hint}"],
+"Press A here.":["在这里按 A。","Tekan A di sini."],
+"Follow the yellow trail and press A at the marker.":["跟着黄色路线走，到标记处按 A。","Ikut laluan kuning dan tekan A di penanda."],
+"All objectives recorded.":["所有目标都已完成。","Semua objektif sudah direkod."],
+"Field map & hints":["野外地图和提示","Peta lapangan & petunjuk"],
+"◆ You · ✓ Done · Yellow: ready · Grey: later":["◆ 你 · ✓ 已完成 · 黄色：可以去 · 灰色：稍后","◆ Anda · ✓ Siap · Kuning: sedia · Kelabu: nanti"],
+"NEXT":["下一个","SETERUSNYA"],
+"later":["稍后","nanti"],
+"Guide ON · Hide trail":["导航开 · 隐藏路线","Panduan hidup · Sorok laluan"],
+"Guide OFF · Show trail":["导航关 · 显示路线","Panduan mati · Tunjuk laluan"],
+"Waves complete: {n}/3":["已完成波数：{n}/3","Gelombang selesai: {n}/3"],
+"Best combo: {n}×":["最高连击：{n}","Kombo terbaik: {n}×"]
+};
+
+/* MicrobeScope drawing engine.
    Every view is drawn inside an eyepiece: a 340×284 frame with a round field
    (centre 170,140, radius 124). Drawings are inline SVG. Colours for stains
    come from CSS (see css/app.css, "Stains"), so one drawing can be shown as a
@@ -1556,7 +2022,7 @@ function chipLevel(node,value){if(node&&ac){node.gain.cancelScheduledValues(ac.c
 const CHIP_SOUND_KEY="gameofmicrobes-sound-v1";
 function chipSavedSound(){try{return localStorage.getItem(CHIP_SOUND_KEY)!=="off"}catch{return true}}
 function chipRemember(on){try{localStorage.setItem(CHIP_SOUND_KEY,on?"on":"off")}catch{}}
-function chipLabel(){let b=$("sound");if(!b)return;b.textContent=sound?"♫ Sound on":"♫ Sound off";b.setAttribute("aria-pressed",String(sound))}
+function chipLabel(){let b=$("sound");if(!b)return;b.textContent=tr(sound?"♫ Sound on":"♫ Sound off");b.setAttribute("aria-pressed",String(sound))}
 function chipSetSound(on){sound=on;chipRemember(on);if(on&&!chipUnlock()){sound=false;}chipLabel();chipLevel(chipMaster,sound?.82:0);if(!sound)chipStopMusic()}
 function chipTrackNode(node,gain,bus,stop){node.connect(gain);gain.connect(bus);let entry={node,gain,bus};chipNodes.add(entry);node.onended=()=>{chipNodes.delete(entry);try{node.disconnect();gain.disconnect()}catch{}};node.stop(stop)}
 function chipOsc(note,at,duration,amp,wave,bus,endNote=null){
@@ -1617,26 +2083,32 @@ function chipEffect(kind){
  else if(kind==="dash"){chipOsc(50,t,.12,.17,"pulse12",chipFx,88);chipDrum("hat",t,.045,chipFx)}
  else seq([72],.04,.045,.11,"pulse25")
 }
+/* v0.7.0: track names follow the chosen language; rebuilt when the language changes. */
+function chipTrackOptions(){const track=$("trackPreview");if(!track)return;let v=track.value;track.innerHTML=chipTracks.map((s,i)=>'<option value="'+i+'">'+esc(tr(s.name))+' · '+s.bpm+' BPM</option>').join("");if(v!==undefined&&v!=="")track.value=v}
 function chipMixerInit(){
  const panel=$("audioPanel"), music=$("musicVolume"),fx=$("effectsVolume"),track=$("trackPreview");
  if(!panel||!music||!fx||!track)return;
  music.value=Math.round(chipMusicLevel*100);fx.value=Math.round(chipFxLevel*100);
- track.innerHTML=chipTracks.map((s,i)=>'<option value="'+i+'">'+s.name+' · '+s.bpm+' BPM</option>').join("");
+ chipTrackOptions();
  const setReadout=()=>{$("musicValue").textContent=music.value+"%";$("effectsValue").textContent=fx.value+"%"};setReadout();
  music.oninput=()=>{chipMusicLevel=Number(music.value)/100;chipLevel(chipMusic,chipMusicLevel);setReadout();chipSave()};
  fx.oninput=()=>{chipFxLevel=Number(fx.value)/100;chipLevel(chipFx,chipFxLevel);setReadout();chipSave()};
  bind("musicMixer",()=>{mixerOpen=true;releaseKeys();chipPreview=-1;track.value=String(state.chapter+1);if(typeof panel.showModal==="function")panel.showModal();else panel.hidden=false;});
- bind("previewTrack",()=>{chipSetSound(true);if(!sound){$("previewLabel").textContent="Audio unavailable in this browser.";return}chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent="Previewing: "+chipTracks[chipPreview].name});
+ bind("previewTrack",()=>{chipSetSound(true);if(!sound){$("previewLabel").textContent=tr("Audio unavailable in this browser.");return}chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent=tr("Previewing: {x}",{x:tr(chipTracks[chipPreview].name)})});
  bind("previewEffect",()=>{chipSetSound(true);chipEffect("pickup")});
- const close=()=>{mixerOpen=false;chipPreview=-1;chipStopMusic();$("previewLabel").textContent="Choose a track to listen.";if(panel.open&&typeof panel.close==="function")panel.close();else panel.hidden=true;releaseKeys()};
+ const close=()=>{mixerOpen=false;chipPreview=-1;chipStopMusic();$("previewLabel").textContent=tr("Choose a track to listen.");if(panel.open&&typeof panel.close==="function")panel.close();else panel.hidden=true;releaseKeys()};
  bind("audioClose",close);panel.addEventListener("cancel",e=>{e.preventDefault();close()});
- track.onchange=()=>{if(chipPreview>=0){chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent="Previewing: "+chipTracks[chipPreview].name}};
+ track.onchange=()=>{if(chipPreview>=0){chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent=tr("Previewing: {x}",{x:tr(chipTracks[chipPreview].name)})}};
 }
 
 "use strict";
 const $=id=>document.getElementById(id), cv=$("world"), ctx=cv.getContext("2d");
 ctx.imageSmoothingEnabled=false;
 const W=384,H=240, MW=608,MH=384;
+/* v0.7.0: Chinese labels need more pixels than the 384×240 screen has, so in Chinese the canvas is
+   drawn at twice the resolution. The game still works in 384×240 units; English and Malay are unchanged. */
+function canvasScale(){let k=LANG==="zh"?2:1;if(cv.width!==W*k){cv.width=W*k;cv.height=H*k}if(typeof ctx.setTransform==="function")ctx.setTransform(k,0,0,k,0,0);ctx.imageSmoothingEnabled=false}
+canvasScale();
 const chapterInfo=[
  {title:"The Microbiology Laboratory",subtitle:"Chapter 1 • The first discovery",story:"Professor Lin has prepared three mystery slides. Find the specimen trays and master the microscope before you enter the hidden world.",task:"Collect 3 slides, then focus and analyse them at the microscope.",reward:"Micro-explorer unlocked",kit:"Field kit",ref:""},
  {title:"Journey into the Soil",subtitle:"Chapter 2 • A world beneath your feet",story:"Take the micro-explorer through soil pores. Navigate particles and moving grazers, gather organic-matter signals and return to your recharge dock.",task:"Scan five decomposition sites, keep the explorer powered and return to the dock.",reward:"Root-tracking module",kit:"Micro-explorer",ref:"https://extension.colostate.edu/resource/the-living-soil/"},
@@ -1655,7 +2127,7 @@ const maps=[
 ];
 const grazers=[{x:218,y:176,rx:65,ry:30,phase:0},{x:480,y:142,rx:44,ry:32,phase:2.4},{x:380,y:310,rx:45,ry:22,phase:4.4}];
 const px=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};
-const txt=(v,x,y,c="#ebecd1",sz=8,align="left")=>{ctx.fillStyle=c;ctx.font="bold "+sz+"px monospace";ctx.textAlign=align;ctx.fillText(v,Math.round(x),Math.round(y))};
+const txt=(v,x,y,c="#ebecd1",sz=8,align="left")=>{ctx.fillStyle=c;ctx.font=canvasFont(sz);ctx.textAlign=align;ctx.fillText(trq(v),Math.round(x),Math.round(y))};
 const line=(points,c,w=2)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hash=(x,y)=>((Math.imul(x+71,374761393)^Math.imul(y+91,668265263))>>>0)%1000;
@@ -1671,13 +2143,13 @@ function tone(kind="click"){chipEffect(kind)}
 chipLabel();
 $("sound").onclick=()=>{chipSetSound(!sound);if(sound)tone("click")};
 function atStart(){let start=state.chapter===0?{x:50,y:180}:state.chapter===1?{x:58,y:202}:rootOrigin;player={...start,dir:"down",walk:0};energy=100;invuln=0;lastRoot=rootOrigin;trail=state.chapter===2?[[start.x,start.y]]:[];toastTime=0}
-function goal(){if(state.chapter===0)return state.analysed.length===3?"Return to the microscope":"Slides "+state.collected.length+"/3 · analysed "+state.analysed.length+"/3";if(state.chapter===1)return "Soil scans "+state.scanned.length+"/5";return "Root exchanges "+state.exchanges.length+"/3"}
+function goal(){if(state.chapter===0)return state.analysed.length===3?tr("Return to the microscope"):tr("Slides {a}/3 · analysed {b}/3",{a:state.collected.length,b:state.analysed.length});if(state.chapter===1)return tr("Soil scans {n}/5",{n:state.scanned.length});return tr("Root exchanges {n}/3",{n:state.exchanges.length})}
 let lastStatus="";
-function syncHUD(){$("count").textContent=(state.chapter+1)+"/5";$("xp").textContent=String(state.xp).padStart(3,"0");let bar='<span>'+goal()+'</span>';if(state.chapter!==0)bar+='<span>'+(state.chapter===1?"POWER":"CARBON")+' <span class="meter"><i style="width:'+Math.max(0,Math.round(energy))+'%"></i></span></span>';if(state.chapter===2)bar+='<span class="resource-icon">P '+state.phosphorus+'/4</span>';if(bar!==lastStatus){$("statusline").innerHTML=bar;lastStatus=bar}}
+function syncHUD(){$("count").textContent=(state.chapter+1)+"/5";$("xp").textContent=String(state.xp).padStart(3,"0");let bar='<span>'+goal()+'</span>';if(state.chapter!==0)bar+='<span>'+tr(state.chapter===1?"POWER":"CARBON")+' <span class="meter"><i style="width:'+Math.max(0,Math.round(energy))+'%"></i></span></span>';if(state.chapter===2)bar+='<span class="resource-icon">P '+state.phosphorus+'/4</span>';if(bar!==lastStatus){$("statusline").innerHTML=bar;lastStatus=bar}}
 function solid(x,y){if(x<14||y<40||x>MW-14||y>MH-14)return true;return maps[state.chapter].some(b=>x>b.x-5&&x<b.x+b.w+5&&y>b.y-5&&y<b.y+b.h+5)}
 function closest(list,r=28){let s=null,d=r;for(const p of list){let dd=dist(player,p);if(dd<d){d=dd;s=p}}return s}
-function notify(msg,duration=2.5){toastText=msg;toastTime=duration}
-function currentAction(){if(state.chapter===0){let s=closest(labSpots);if(s)return state.collected.includes(s.id)?"Slide already collected":"A · Collect "+s.name;if(dist(player,bench)<34)return state.collected.length===3?"A · Analyse samples": "Collect all 3 trays first";return "Find the three glowing sample trays"}if(state.chapter===1){if(dist(player,dock)<33)return state.scanned.length===5?"A · Return to lab":"A · Recharge explorer";let s=closest(soilSpots);return s?(state.scanned.includes(s.id)?"Site recorded":"A · Scan "+s.name):"Avoid grazers · B boosts · dock recharges"}if(dist(player,rootOrigin)<30)return "A · Replenish carbon at connected root";let root=closest(rootSites,31);if(root)return state.exchanges.includes(root.id)?"A · Replenish at linked root":state.phosphorus>=2?"A · Exchange 2 P for carbon":"Need 2 P to establish exchange";let m=closest(minerals,29);return m?(state.harvested.includes(m.id)?"Phosphate site depleted":state.phosphorus>=4?"P storage full":"A · Acquire 2 P units"):"Grow the hyphal tip · gather P · visit roots"}
+function notify(msg,duration=2.5){toastText=trq(msg);toastTime=duration}
+function currentAction(){if(state.chapter===0){let s=closest(labSpots);if(s)return state.collected.includes(s.id)?"Slide already collected":tr("A · Collect {x}",{x:tr(s.name)});if(dist(player,bench)<34)return state.collected.length===3?"A · Analyse samples": "Collect all 3 trays first";return "Find the three glowing sample trays"}if(state.chapter===1){if(dist(player,dock)<33)return state.scanned.length===5?"A · Return to lab":"A · Recharge explorer";let s=closest(soilSpots);return s?(state.scanned.includes(s.id)?"Site recorded":tr("A · Scan {x}",{x:tr(s.name)})):"Avoid grazers · B boosts · dock recharges"}if(dist(player,rootOrigin)<30)return "A · Replenish carbon at connected root";let root=closest(rootSites,31);if(root)return state.exchanges.includes(root.id)?"A · Replenish at linked root":state.phosphorus>=2?"A · Exchange 2 P for carbon":"Need 2 P to establish exchange";let m=closest(minerals,29);return m?(state.harvested.includes(m.id)?"Phosphate site depleted":state.phosphorus>=4?"P storage full":"A · Acquire 2 P units"):"Grow the hyphal tip · gather P · visit roots"}
 function grazerPos(g){return {x:g.x+Math.sin(t*.75+g.phase)*g.rx,y:g.y+Math.cos(t*.91+g.phase)*g.ry}}
 /* v0.6.7: move with corner assist. Pressing straight into the edge of an obstacle
    slides the player a few pixels sideways round the corner instead of stopping dead. */
@@ -1699,7 +2171,7 @@ function step(dt){if(screenMode==="focus"){focusValue+=focusDir*dt*.72;if(focusV
  if(state.chapter===1&&invuln===0&&grazers.some(g=>dist(player,grazerPos(g))<20)){energy-=22;invuln=2;notify("Grazer encounter! −22 power",2.4);tone("hit")}
  if(state.chapter===2&&energy<22&&toastTime<=0)notify("Carbon low · visit a connected root",2);
  if(state.chapter!==0&&energy<=0){state.retries++;save();if(state.chapter===1){player={...dock,dir:"down",walk:0};notify("Rescue tow · scans retained",3)}else{player={...lastRoot,dir:"down",walk:0};trail=[[lastRoot.x,lastRoot.y]];notify("Growth reset at linked root · P retained",3)}energy=100;invuln=2;tone("hit")}
- let prompt=toastTime>0?toastText:currentAction();if($("prompt").textContent!==prompt)$("prompt").textContent=prompt;syncHUD();
+ let prompt=toastTime>0?toastText:trq(currentAction());if($("prompt").textContent!==prompt)$("prompt").textContent=prompt;syncHUD();
 }
 function drawTiles(cx,cy){let ch=state.chapter;let bg=ch===0?"#777f6e":ch===1?"#674b3b":"#554335";px(0,0,W,H,bg);let x0=Math.floor(cx/16),y0=Math.floor(cy/16);
  for(let y=y0;y<Math.min(Math.ceil(MH/16),y0+17);y++)for(let x=x0;x<Math.min(Math.ceil(MW/16),x0+26);x++){
@@ -1709,7 +2181,7 @@ function drawTiles(cx,cy){let ch=state.chapter;let bg=ch===0?"#777f6e":ch===1?"#
   else{px(X,Y,16,16,n%4===0?"#6a5140":"#5b4739");if(n%3===0)px(X+5,Y+5,2,2,"#ae815c");if(n%7===0)px(X+11,Y+14,3,1,"#8c7053");}
  }
 }
-function label(v,x,y,color="#e8efd2"){ctx.font="bold 7px monospace";let tw=ctx.measureText(v).width;px(x-tw/2-3,y-8,tw+6,10,"#13291f");txt(v,x,y,color,7,"center")}
+function label(v,x,y,color="#e8efd2"){v=trq(v);ctx.font=canvasFont(7);let tw=ctx.measureText(v).width,big=LANG==="zh";px(x-tw/2-3,y-(big?11:8),tw+6,big?14:10,"#13291f");txt(v,x,y,color,7,"center")}
 function marker(x,y,color,done=false){let b=done?0:Math.round(Math.sin(t*3+x)*2);px(x-12,y+5,24,4,"#243f2d");px(x-8,y-7,16,13,done?"#5c7565":"#4f665b");px(x-6,y-9,12,11,done?"#83a58c":"#d2ead3");px(x-4,y-7,8,7,done?"#46644e":color);let yy=y-19+b;if(!done){ctx.save();ctx.globalAlpha=.17+.12*Math.sin(t*3+x);px(x-10,yy-10,20,20,color);ctx.restore();px(x-6,yy-3,12,6,color);px(x-3,yy-6,6,12,color);px(x-1,yy-3,2,4,"#48563b");px(x-1,yy+2,2,2,"#48563b")}else{px(x-5,yy-5,10,10,"#436d50");px(x-3,yy,3,2,"#eff6d2");px(x,yy-3,2,5,"#eff6d2")}}
 function cabinet(b,i){let {x,y,w,h}=b;px(x+3,y+6,w,h,"#465a4b");px(x,y,w,h,"#63786a");px(x+2,y+2,w-4,h-7,"#c3cbb2");px(x+3,y+5,w-6,5,"#e1e4d0");px(x+3,y+h-12,w-6,9,"#7b8e7c");for(let j=9;j<w-8;j+=23){px(x+j,y+13,15,20,"#91a28b");px(x+j+2,y+15,11,13,"#526c60");px(x+j+2,y+15,11,2,"#d2dfc2");px(x+j+5,y+29,5,2,"#e6e8cc");if(i%2===0){px(x+j+3,y+40,6,14,"#567a6e");px(x+j+2,y+38,8,3,"#e1ead6");px(x+j+4,y+44,4,6,"#91c3b1")}}}
 function microscope(x,y){px(x-24,y-14,48,29,"#344f44");px(x-24,y-16,48,24,"#c6cfbd");px(x-18,y-24,36,8,"#526954");px(x-6,y-35,8,25,"#e0e4d0");px(x-2,y-38,13,7,"#d6dec9");px(x+7,y-39,7,8,"#3c4f43");px(x+4,y-29,5,10,"#64796b");px(x-5,y-20,18,4,"#334b3e");px(x-4,y-16,16,3,"#91c5a6");px(x-9,y-11,22,4,"#5d7664");label("MICROSCOPE",x,y+26)}
@@ -1724,47 +2196,50 @@ function drawSoil(){maps[1].forEach(particle);for(let k=0;k<24;k++){let x=18+(k*
  line([[0,210],[50,202],[85,190],[130,166]],"#b58d65",12);px(dock.x-17,dock.y-13,34,25,"#26473d");px(dock.x-14,dock.y-10,28,19,"#87b2a2");px(dock.x-8,dock.y-6,16,10,"#325849");txt("+",dock.x,dock.y+2,"#d5f6b6",12,"center");label("RECHARGE",dock.x,dock.y+25);
  soilSpots.forEach(organic);grazers.forEach(grazer);pod(player.x,player.y,player.dir)}
 function rootLine(points){line(points,"#4b382a",25);line(points,"#bb9062",20);line(points,"#e3ba86",11);line(points,"#d4a879",4)}
-function cellRoot(r,active){let x=r.x,y=r.y;px(x-17,y-13,34,27,"#8e6847");px(x-15,y-11,30,23,"#e3c398");px(x-12,y-8,24,17,active?"#99b68a":"#caa979");px(x-2,y-6,6,5,active?"#5a8c5c":"#ad8b67");if(active){line([[x,y+10],[x,y-4],[x-6,y-9]],"#457b64",2);line([[x,y-1],[x+8,y-6]],"#457b64",2);line([[x-3,y-5],[x-9,y-3]],"#457b64",1);line([[x+3,y-3],[x+9,y+2]],"#457b64",1)}marker(x,y-2,active?"#91bb80":"#d7c290",active);label(active?"CONNECTED":"ROOT CELL "+(r.id+1),x,y-35)}
+function cellRoot(r,active){let x=r.x,y=r.y;px(x-17,y-13,34,27,"#8e6847");px(x-15,y-11,30,23,"#e3c398");px(x-12,y-8,24,17,active?"#99b68a":"#caa979");px(x-2,y-6,6,5,active?"#5a8c5c":"#ad8b67");if(active){line([[x,y+10],[x,y-4],[x-6,y-9]],"#457b64",2);line([[x,y-1],[x+8,y-6]],"#457b64",2);line([[x-3,y-5],[x-9,y-3]],"#457b64",1);line([[x+3,y-3],[x+9,y+2]],"#457b64",1)}marker(x,y-2,active?"#91bb80":"#d7c290",active);label(active?"CONNECTED":tr("ROOT CELL {n}",{n:r.id+1}),x,y-35)}
 function drawRoot(){maps[2].forEach(particle);rootLine([[0,200],[50,198],[110,196],[186,164],[210,196],[316,194],[405,145],[460,216],[444,292],[530,316],[608,350]]);for(let x=43;x<600;x+=54){let y=195+Math.round(12*Math.sin(x/46));line([[x,y],[x-7,y+22],[x-21,y+33]],"#c19a70",4);line([[x,y],[x+13,y-19]],"#c19a70",3)}
  for(let s of minerals){let done=state.harvested.includes(s.id);px(s.x-10,s.y-6,20,12,"#56483c");px(s.x-8,s.y-8,16,14,done?"#76674f":"#8a9e9d");px(s.x-5,s.y-6,9,10,done?"#938367":"#bfd1d1");if(!done)txt("P",s.x,s.y+3,"#34494b",10,"center");marker(s.x,s.y-2,"#c3e0de",done);label(done?"DEPLETED":"PHOSPHATE",s.x,s.y-33)}
  if(trail.length>1){line(trail,"#7b9a67",4);line(trail,"#d9d7aa",2)}for(let r of rootSites)cellRoot(r,state.exchanges.includes(r.id));px(rootOrigin.x-12,rootOrigin.y-9,24,18,"#8bab78");txt("C",rootOrigin.x,rootOrigin.y+3,"#385e45",10,"center");label("CARBON ROOT",rootOrigin.x,rootOrigin.y-19);let x=player.x,y=player.y;px(x-5,y-5,11,11,"#5e8b68");px(x-3,y-3,7,7,"#d7ecb5");px(x-1,y-3,4,4,"#f2f4d2")}
 function draw(){let cx=clamp(player.x-W/2,0,MW-W),cy=clamp(player.y-H/2,0,MH-H);ctx.save();ctx.translate(-Math.floor(cx),-Math.floor(cy));drawTiles(cx,cy);if(state.chapter===0)drawLab();else if(state.chapter===1)drawSoil();else drawRoot();ctx.restore()}
 function musicStep(){chipMusicStep()}
 function frame(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;step(dt);musicStep(dt);draw();requestAnimationFrame(frame)}
-function picture(c){let d=c.art();return '<svg class="il" data-stain="'+c.mode+'" data-gram="'+(d.gram||"")+'" viewBox="0 0 340 284" role="img" aria-label="'+esc(c.shape)+'"><defs><clipPath id="specclip"><circle cx="170" cy="140" r="124"/></clipPath></defs><circle cx="170" cy="140" r="129" fill="#93a98d"/><g clip-path="url(#specclip)"><circle class="fieldbg" cx="170" cy="140" r="124"/>'+d.field+'</g></svg>'}
+function picture(c){let d=c.art();return '<svg class="il" data-stain="'+c.mode+'" data-gram="'+(d.gram||"")+'" viewBox="0 0 340 284" role="img" aria-label="'+esc(tr(c.shape))+'"><defs><clipPath id="specclip"><circle cx="170" cy="140" r="124"/></clipPath></defs><circle cx="170" cy="140" r="129" fill="#93a98d"/><g clip-path="url(#specclip)"><circle class="fieldbg" cx="170" cy="140" r="124"/>'+d.field+'</g></svg>'}
 function releaseKeys(){pressed.clear();held.clear();padTouches.clear();document.querySelectorAll(".pressed").forEach(b=>b.classList.remove("pressed"))}
 function show(html,mode){screenMode=mode;releaseKeys();$("overlay").innerHTML=html;$("overlay").hidden=false;$("overlay").scrollTop=0}
 function resume(){screenMode="world";$("overlay").hidden=true;$("overlay").innerHTML="";releaseKeys();syncHUD();save()}
 function bind(id,fn){let el=$(id);if(el)el.onclick=fn}
 function rank(){return state.complete?"Microbiome researcher":state.chapter===2?"Rhizosphere specialist":state.chapter===1?"Junior microbiologist":"Field trainee"}
-function intro(){let c=chapterInfo[state.chapter];show('<div class="mission-intro mission-brief"><header class="brief-header"><div class="chapter">'+esc(c.subtitle)+'</div><h2>'+esc(c.title)+'</h2></header><div class="brief-scroll" tabindex="0" aria-label="Mission briefing, scroll for story and equipment"><p class="brief-task"><b>Mission:</b> '+esc(c.task)+'</p><p>'+esc(c.story)+'</p><div class="brief-grid"><div><b>INVENTORY</b><small>'+esc(c.kit)+'</small></div><div><b>RANK</b><small>'+esc(rank())+'</small></div><div><b>REWARD</b><small>'+esc(c.reward)+'</small></div></div></div><div class="buttonbar brief-actions"><button id="begin">A · BEGIN MISSION</button><button id="openJournal">SELECT · JOURNAL</button></div></div>',"intro");bind("begin",()=>{resume();fitMobileGame()});bind("openJournal",()=>journal("intro"))}
-function objectiveList(){if(state.chapter===0)return [["Find all 3 sample trays",state.collected.length===3,state.collected.length+"/3"],["Analyse the three slides",state.analysed.length===3,state.analysed.length+"/3"],["Finish lab training",state.finished.includes(0),""]];if(state.chapter===1)return [["Explore organic matter sites",state.scanned.length===5,state.scanned.length+"/5"],["Return to recharge dock",state.finished.includes(1),""],["Unlock root-tracking equipment",state.finished.includes(1),""]];return [["Acquire mineral phosphorus",state.harvested.length>0,state.harvested.length+" deposits"],["Connect 3 root exchange sites",state.exchanges.length===3,state.exchanges.length+"/3"],["Complete the living network",state.finished.includes(2),""]]}
-function journal(from="world",tab="mission"){returnMode=from;journalTab=tab;let tabs='<div class="journaltabs"><button id="missionTab" '+(tab==="mission"?'class="active"':'')+'>MISSIONS</button><button id="atlasTab" '+(tab==="atlas"?'class="active"':'')+'>ATLAS '+state.found.length+'/7</button><button id="kitTab" '+(tab==="kit"?'class="active"':'')+'>EQUIPMENT</button></div>',content="";
- if(tab==="mission")content='<h2>'+esc(chapterInfo[state.chapter].title)+'</h2><ul class="mission-list">'+objectiveList().map(o=>'<li class="'+(o[1]?"done":"")+'">'+(o[1]?"✓ ":"□ ")+esc(o[0])+' '+esc(o[2])+'</li>').join("")+'</ul><p class="text-muted">Chapter '+(state.chapter+1)+' of 5 · '+state.retries+' rescues · '+Math.floor(state.elapsed/60)+'m '+Math.floor(state.elapsed%60)+'s in current chapter</p>';
- if(tab==="atlas")content='<h2>Scientific atlas</h2><div class="atlas-list">'+cases.map((c,i)=>'<button data-entry="'+i+'" '+(state.found.includes(i)?"":"disabled")+'>'+esc(state.found.includes(i)?"✓ "+c.name:"— Undiscovered specimen")+'</button>').join("")+'</div><p class="text-muted">Illustrative teaching specimens; morphology alone cannot establish species identity.</p>';
- if(tab==="kit")content='<h2>Equipment &amp; rank</h2><p class="rank">'+esc(rank())+' · '+state.xp+' XP</p><ul class="mission-list"><li class="done">✓ Field sampler &amp; microscope</li><li class="'+(state.chapter>=1?"done":"")+'">'+(state.chapter>=1?"✓":"🔒")+' Micro-explorer capsule</li><li class="'+(state.chapter>=2?"done":"")+'">'+(state.chapter>=2?"✓":"🔒")+' Root-tracking module</li><li class="'+(state.complete?"done":"")+'">'+(state.complete?"✓":"🔒")+' Microbiome master medal</li></ul>';
- show('<div class="heading">FIELD JOURNAL</div>'+tabs+content+'<button id="journalClose" class="close">B · BACK</button>',"journal");bind("missionTab",()=>journal(from,"mission"));bind("atlasTab",()=>journal(from,"atlas"));bind("kitTab",()=>journal(from,"kit"));bind("journalClose",closeJournal);document.querySelectorAll("[data-entry]").forEach(b=>b.onclick=()=>record(Number(b.dataset.entry),from))}
+function intro(){let c=chapterInfo[state.chapter];show('<div class="mission-intro mission-brief"><header class="brief-header"><div class="chapter">'+esc(tr(c.subtitle))+'</div><h2>'+esc(tr(c.title))+'</h2></header><div class="brief-scroll" tabindex="0" aria-label="'+esc(tr("Mission briefing, scroll for story and equipment"))+'"><p class="brief-task"><b>'+esc(tr("Mission:"))+'</b> '+esc(tr(c.task))+'</p><p>'+esc(tr(c.story))+'</p><div class="brief-grid"><div><b>'+esc(tr("INVENTORY"))+'</b><small>'+esc(tr(c.kit))+'</small></div><div><b>'+esc(tr("RANK"))+'</b><small>'+esc(tr(rank()))+'</small></div><div><b>'+esc(tr("REWARD"))+'</b><small>'+esc(tr(c.reward))+'</small></div></div></div><div class="buttonbar brief-actions"><button id="begin">'+esc(tr("A · BEGIN MISSION"))+'</button><button id="openJournal">'+esc(tr("SELECT · JOURNAL"))+'</button></div></div>',"intro");bind("begin",()=>{resume();fitMobileGame()});bind("openJournal",()=>journal("intro"))}
+function objectiveList(){if(state.chapter===0)return [["Find all 3 sample trays",state.collected.length===3,state.collected.length+"/3"],["Analyse the three slides",state.analysed.length===3,state.analysed.length+"/3"],["Finish lab training",state.finished.includes(0),""]];if(state.chapter===1)return [["Explore organic matter sites",state.scanned.length===5,state.scanned.length+"/5"],["Return to recharge dock",state.finished.includes(1),""],["Unlock root-tracking equipment",state.finished.includes(1),""]];return [["Acquire mineral phosphorus",state.harvested.length>0,tr("{n} deposits",{n:state.harvested.length})],["Connect 3 root exchange sites",state.exchanges.length===3,state.exchanges.length+"/3"],["Complete the living network",state.finished.includes(2),""]]}
+function journal(from="world",tab="mission"){returnMode=from;journalTab=tab;let tabs='<div class="journaltabs"><button id="missionTab" '+(tab==="mission"?'class="active"':'')+'>'+esc(tr("MISSIONS"))+'</button><button id="atlasTab" '+(tab==="atlas"?'class="active"':'')+'>'+esc(tr("ATLAS {n}/7",{n:state.found.length}))+'</button><button id="kitTab" '+(tab==="kit"?'class="active"':'')+'>'+esc(tr("EQUIPMENT"))+'</button></div>',content="";
+ if(tab==="mission")content='<h2>'+esc(tr(chapterInfo[state.chapter].title))+'</h2><ul class="mission-list">'+objectiveList().map(o=>'<li class="'+(o[1]?"done":"")+'">'+(o[1]?"✓ ":"□ ")+esc(trq(o[0]))+' '+esc(trq(o[2]))+'</li>').join("")+'</ul><p class="text-muted">'+esc(tr("Chapter {c} of 5 · {r} rescues · {m}m {s}s in current chapter",{c:state.chapter+1,r:state.retries,m:Math.floor(state.elapsed/60),s:Math.floor(state.elapsed%60)}))+'</p>';
+ if(tab==="atlas")content='<h2>'+esc(tr("Scientific atlas"))+'</h2><div class="atlas-list">'+cases.map((c,i)=>'<button data-entry="'+i+'" '+(state.found.includes(i)?"":"disabled")+'>'+esc(state.found.includes(i)?"✓ "+tr(c.name):tr("— Undiscovered specimen"))+'</button>').join("")+'</div><p class="text-muted">'+esc(tr("Illustrative teaching specimens; morphology alone cannot establish species identity."))+'</p>';
+ if(tab==="kit")content='<h2>'+esc(tr("Equipment & rank"))+'</h2><p class="rank">'+esc(tr(rank()))+' · '+esc(tr("{n} XP",{n:state.xp}))+'</p><ul class="mission-list"><li class="done">✓ '+esc(tr("Field sampler & microscope"))+'</li><li class="'+(state.chapter>=1?"done":"")+'">'+(state.chapter>=1?"✓":"🔒")+' '+esc(tr("Micro-explorer capsule"))+'</li><li class="'+(state.chapter>=2?"done":"")+'">'+(state.chapter>=2?"✓":"🔒")+' '+esc(tr("Root-tracking module"))+'</li><li class="'+(state.complete?"done":"")+'">'+(state.complete?"✓":"🔒")+' '+esc(tr("Microbiome master medal"))+'</li></ul>';
+ show('<div class="heading">'+esc(tr("FIELD JOURNAL"))+'</div>'+tabs+content+'<button id="journalClose" class="close">'+esc(tr("B · BACK"))+'</button>',"journal");bind("missionTab",()=>journal(from,"mission"));bind("atlasTab",()=>journal(from,"atlas"));bind("kitTab",()=>journal(from,"kit"));bind("journalClose",closeJournal);document.querySelectorAll("[data-entry]").forEach(b=>b.onclick=()=>record(Number(b.dataset.entry),from))}
 function closeJournal(){let from=returnMode;if(from==="intro")intro();else if(from==="summary")campaignEnd();else if(from==="complete")completeChapter(false);else resume()}
-function record(i,from="world"){let c=cases[i],refs=c.refs.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+sources[k][1]+'">'+esc(sources[k][0])+' ↗</a>').join("<br>");returnMode=from;show('<div class="heading">'+esc(c.type)+' · SCIENTIFIC ATLAS</div><h2>'+esc(c.name)+'</h2><div class="record">'+picture(c)+'<div><p>'+esc(c.shape)+'</p><p>'+esc(c.explain)+'</p><p class="heading">SOURCE</p>'+refs+'</div></div><button class="close" id="recordBack">B · JOURNAL</button>',"record");bind("recordBack",()=>journal(from,"atlas"))}
+let recordIndex=0;
+function record(i,from="world"){recordIndex=i;let c=cases[i],refs=c.refs.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+sources[k][1]+'">'+esc(sources[k][0])+' ↗</a>').join("<br>");returnMode=from;show('<div class="heading">'+esc(tr(c.type))+' · '+esc(tr("SCIENTIFIC ATLAS"))+'</div><h2>'+esc(tr(c.name))+'</h2><div class="record">'+picture(c)+'<div><p>'+esc(tr(c.shape))+'</p><p>'+esc(tr(c.explain))+'</p><p class="heading">'+esc(tr("SOURCE"))+'</p>'+refs+'</div></div><button class="close" id="recordBack">'+esc(tr("B · JOURNAL"))+'</button>',"record");bind("recordBack",()=>journal(from,"atlas"))}
 function startFocus(){focusIndex=labSpots.findIndex(s=>!state.analysed.includes(s.id));if(focusIndex<0){finishChapter();return}focusValue=0;focusDir=1;focusTarget=[.50,.65,.36][focusIndex];focusMisses=0;renderFocus()}
-function renderFocus(){let s=labSpots[focusIndex],c=cases[s.id];let width=focusMisses>=3?.38:.25;show('<div class="heading">MICROSCOPE · '+(state.analysed.length+1)+'/3</div><h2>Bring the specimen into focus</h2><div class="focusui">'+picture(c)+'<div><p>Press <b>A</b> when the pointer enters the green zone.</p><div class="focus-meter"><div class="focus-target" style="left:'+((focusTarget-width/2)*100)+'%;width:'+(width*100)+'%"></div><i id="focusPointer" class="focus-pointer" style="left:'+(focusValue*100)+'%"></i></div><p id="focusHint" class="text-muted">'+(focusMisses?"Try again · no XP lost":"A sharp image reveals morphological structures.")+'</p><button id="capture">A · CAPTURE</button></div></div><button id="focusBack" class="close">B · Return to lab</button>',"focus");bind("capture",capture);bind("focusBack",resume)}
-function capture(){let width=focusMisses>=3?.38:.25;if(Math.abs(focusValue-focusTarget)>width/2){focusMisses++;tone("hit");if(focusMisses===3)renderFocus();else $("focusHint").textContent="Almost! Wait until the pointer is in the green zone.";return}
- let s=labSpots[focusIndex],c=cases[s.id];state.analysed.push(s.id);discover(s.id);addXP(75);tone("pickup");show('<div class="heading">ANALYSIS COMPLETE · +75 XP</div><h2>'+esc(c.name)+'</h2><div class="record">'+picture(c)+'<div><p>'+esc(c.shape)+'</p><p>'+esc(c.explain)+'</p><p class="text-muted">Recorded in scientific atlas. Morphology is not a species-level diagnosis.</p></div></div><button id="nextSlide" class="close">'+(state.analysed.length===3?"A · Complete training":"A · Next specimen")+'</button>',"analysis");bind("nextSlide",()=>state.analysed.length===3?finishChapter():startFocus())
+function renderFocus(){let s=labSpots[focusIndex],c=cases[s.id];let width=focusMisses>=3?.38:.25;show('<div class="heading">'+esc(tr("MICROSCOPE"))+' · '+(state.analysed.length+1)+'/3</div><h2>'+esc(tr("Bring the specimen into focus"))+'</h2><div class="focusui">'+picture(c)+'<div><p>'+tr("Press {A} when the pointer enters the green zone.",{A:"<b>A</b>"})+'</p><div class="focus-meter"><div class="focus-target" style="left:'+((focusTarget-width/2)*100)+'%;width:'+(width*100)+'%"></div><i id="focusPointer" class="focus-pointer" style="left:'+(focusValue*100)+'%"></i></div><p id="focusHint" class="text-muted">'+esc(tr(focusMisses?"Try again · no XP lost":"A sharp image reveals morphological structures."))+'</p><button id="capture">'+esc(tr("A · CAPTURE"))+'</button></div></div><button id="focusBack" class="close">'+esc(tr("B · Return to lab"))+'</button>',"focus");bind("capture",capture);bind("focusBack",resume)}
+function capture(){let width=focusMisses>=3?.38:.25;if(Math.abs(focusValue-focusTarget)>width/2){focusMisses++;tone("hit");if(focusMisses===3)renderFocus();else $("focusHint").textContent=tr("Almost! Wait until the pointer is in the green zone.");return}
+ let s=labSpots[focusIndex],c=cases[s.id];state.analysed.push(s.id);discover(s.id);addXP(75);tone("pickup");analysisCase=c;showAnalysis()
 }
+let analysisCase=null;
+function showAnalysis(){let c=analysisCase;show('<div class="heading">'+esc(tr("ANALYSIS COMPLETE · +75 XP"))+'</div><h2>'+esc(tr(c.name))+'</h2><div class="record">'+picture(c)+'<div><p>'+esc(tr(c.shape))+'</p><p>'+esc(tr(c.explain))+'</p><p class="text-muted">'+esc(tr("Recorded in scientific atlas. Morphology is not a species-level diagnosis."))+'</p></div></div><button id="nextSlide" class="close">'+esc(tr(state.analysed.length===3?"A · Complete training":"A · Next specimen"))+'</button>',"analysis");bind("nextSlide",()=>state.analysed.length===3?finishChapter():startFocus())}
 function interact(){
  if(state.chapter===0){let s=closest(labSpots);if(s&&!state.collected.includes(s.id)){state.collected.push(s.id);addXP(15);tone("pickup");notify("Slide collected · +15 XP");return}if(dist(player,bench)<34&&state.collected.length===3){startFocus();return}notify(currentAction());return}
  if(state.chapter===1){if(dist(player,dock)<33){energy=100;tone("pickup");if(state.scanned.length===5){finishChapter();return}notify("Explorer fully recharged");return}
-  let s=closest(soilSpots);if(s&&!state.scanned.includes(s.id)){state.scanned.push(s.id);discover(s.caseId);addXP(80);tone("pickup");notify(s.learn+" +80 XP",4);if(state.scanned.length===5)notify("All sites scanned! Return to recharge dock",4);return}notify(currentAction());return}
+  let s=closest(soilSpots);if(s&&!state.scanned.includes(s.id)){state.scanned.push(s.id);discover(s.caseId);addXP(80);tone("pickup");notify(tr("{x} +80 XP",{x:tr(s.learn)}),4);if(state.scanned.length===5)notify("All sites scanned! Return to recharge dock",4);return}notify(currentAction());return}
  if(dist(player,rootOrigin)<30){energy=100;lastRoot=rootOrigin;tone("pickup");notify("Carbon renewed by connected host root");return}
  let root=closest(rootSites,31);if(root){if(state.exchanges.includes(root.id)){energy=100;lastRoot=root;notify("Carbon restored at connected root");tone("pickup");return}if(state.phosphorus<2){notify("Acquire 2 phosphorus units first");return}state.phosphorus-=2;state.exchanges.push(root.id);lastRoot=root;energy=100;addXP(180);tone("win");notify("Exchange established! P delivered · carbon restored",4);if(state.exchanges.length===3){finishChapter();return}return}
  let m=closest(minerals,29);if(m&&!state.harvested.includes(m.id)&&state.phosphorus<=2){state.harvested.push(m.id);state.phosphorus+=2;addXP(50);tone("pickup");notify("Acquired 2 phosphorus units · +50 XP");return}notify(currentAction())
 }
 function finishChapter(){let ch=state.chapter;if(!state.finished.includes(ch)){state.finished.push(ch);let medal=state.retries===0?"GOLD":state.retries<=2?"SILVER":"BRONZE";state.scores[ch]={medal,seconds:Math.round(state.elapsed),rescues:state.retries};addXP([150,200,300,400,500][ch]);tone("win")}completeChapter()}
-function completeChapter(){let c=chapterInfo[state.chapter],result=state.scores[state.chapter]||{medal:"GOLD",seconds:0,rescues:0};show('<div class="mission-intro"><div class="chapter">MISSION COMPLETE</div><h2>'+esc(c.title)+'</h2><div class="medal">★ '+result.medal+' MEDAL · '+state.xp+' XP</div><p>'+(state.chapter===0?"You have mastered the scientific microscope and unlocked the micro-explorer.":state.chapter===1?"You explored the soil food web and returned your samples. Organic matter supports decomposition and nutrient cycling.":"Your fungal network linked all three root sites. In real AMF, arbuscules form inside root cortical cells and facilitate exchange of nutrients for plant carbon.")+'</p><p><b>Reward:</b> '+esc(c.reward)+'</p>'+(c.ref?'<a href="'+c.ref+'" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">Read scientific reference ↗</a>':'')+'<button id="advance">'+(state.chapter===4?"A · FINISH EXPEDITION":"A · NEXT CHAPTER")+'</button></div>',"complete");bind("advance",advance)}
+function completeChapter(){let c=chapterInfo[state.chapter],result=state.scores[state.chapter]||{medal:"GOLD",seconds:0,rescues:0};show('<div class="mission-intro"><div class="chapter">'+esc(tr("MISSION COMPLETE"))+'</div><h2>'+esc(tr(c.title))+'</h2><div class="medal">'+esc(tr("★ {medal} MEDAL · {xp} XP",{medal:tr(result.medal),xp:state.xp}))+'</div><p>'+esc(tr(state.chapter===0?"You have mastered the scientific microscope and unlocked the micro-explorer.":state.chapter===1?"You explored the soil food web and returned your samples. Organic matter supports decomposition and nutrient cycling.":"Your fungal network linked all three root sites. In real AMF, arbuscules form inside root cortical cells and facilitate exchange of nutrients for plant carbon."))+'</p><p><b>'+esc(tr("Reward:"))+'</b> '+esc(tr(c.reward))+'</p>'+(c.ref?'<a href="'+c.ref+'" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">'+esc(tr("Read scientific reference ↗"))+'</a>':'')+'<button id="advance">'+esc(tr(state.chapter===4?"A · FINISH EXPEDITION":"A · NEXT CHAPTER"))+'</button></div>',"complete");bind("advance",advance)}
 function advance(){if(state.chapter===4){state.complete=true;save();campaignEnd();return}state.chapter++;state.elapsed=0;state.retries=0;save();atStart();syncHUD();intro()}
-function campaignEnd(){let score=state.scores.reduce((a,s)=>a+(s?.seconds||0),0);show('<div class="mission-intro"><div class="chapter">CAMPAIGN COMPLETE</div><h2>Microbiome master</h2><p class="medal">★ '+state.xp+' XP · '+state.found.length+'/7 atlas entries</p><div class="brief-grid">'+chapterInfo.map((c,i)=>'<div><b>CHAPTER '+(i+1)+'</b><small>'+esc(state.scores[i]?.medal||"COMPLETE")+'</small></div>').join("")+'</div><p>All five missions completed in '+Math.floor(score/60)+'m '+score%60+'s. Your scientific atlas is available for review.</p><div class="buttonbar"><button id="finalJournal">SELECT · JOURNAL</button><button id="replay">NEW EXPEDITION</button></div></div>',"summary");bind("finalJournal",()=>journal("summary","atlas"));bind("replay",resetGame)}
-function resetGame(){if(!confirm("Start a new expedition and erase campaign progress?"))return;state=initial();save();atStart();syncHUD();intro()}
-function pause(){show('<div class="pause"><h2>PAUSED</h2><p>Mission progress and discoveries autosave on this device. Position and power reset when reopening.</p><button id="resume">START · RESUME</button><button id="reset">Reset expedition</button></div>',"pause");bind("resume",resume);bind("reset",resetGame)}
+function campaignEnd(){let score=state.scores.reduce((a,s)=>a+(s?.seconds||0),0);show('<div class="mission-intro"><div class="chapter">'+esc(tr("CAMPAIGN COMPLETE"))+'</div><h2>'+esc(tr("Microbiome master"))+'</h2><p class="medal">'+esc(tr("★ {xp} XP · {n}/7 atlas entries",{xp:state.xp,n:state.found.length}))+'</p><div class="brief-grid">'+chapterInfo.map((c,i)=>'<div><b>'+esc(tr("CHAPTER {n}",{n:i+1}))+'</b><small>'+esc(tr(state.scores[i]?.medal||"COMPLETE"))+'</small></div>').join("")+'</div><p>'+esc(tr("All five missions completed in {m}m {s}s. Your scientific atlas is available for review.",{m:Math.floor(score/60),s:score%60}))+'</p><div class="buttonbar"><button id="finalJournal">'+esc(tr("SELECT · JOURNAL"))+'</button><button id="replay">'+esc(tr("NEW EXPEDITION"))+'</button></div></div>',"summary");bind("finalJournal",()=>journal("summary","atlas"));bind("replay",resetGame)}
+function resetGame(){if(!confirm(tr("Start a new expedition and erase campaign progress?")))return;state=initial();save();atStart();syncHUD();intro()}
+function pause(){show('<div class="pause"><h2>'+esc(tr("PAUSED"))+'</h2><p>'+esc(tr("Mission progress and discoveries autosave on this device. Position and power reset when reopening."))+'</p><button id="resume">'+esc(tr("START · RESUME"))+'</button><button id="reset">'+esc(tr("Reset expedition"))+'</button></div>',"pause");bind("resume",resume);bind("reset",resetGame)}
 function goBack(){switch(screenMode){case"journal":closeJournal();break;case"record":journal(returnMode,"atlas");break;case"focus":resume();break;case"analysis":resume();break;case"pause":resume();break;}}
 function cmd(k){if(k==="a"){if(screenMode==="world")interact();else if(screenMode==="intro")resume();else if(screenMode==="focus")capture();else if(screenMode==="analysis")state.analysed.length===3?finishChapter():startFocus();else if(screenMode==="complete")advance();else if(screenMode==="pause")resume()}
  else if(k==="b"&&screenMode!=="world")goBack();else if(k==="select"){if(screenMode==="journal")closeJournal();else if(screenMode==="record")journal(returnMode,"atlas");else if(["world","intro","summary","complete"].includes(screenMode))journal(screenMode)}
@@ -1843,15 +2318,15 @@ const baseAtStart=atStart,baseGoal=goal,baseHUD=syncHUD,baseSolid=solid,baseActi
 const pressure=()=>Math.max(0,100-state.drains.length*12-state.isolated.length*20);
 function newWave(){let wave=state.arenaWave;enemies=[];drops=[];effects=[];waveWait=1.1;waveActive=true;let loc=[[48,73],[330,73],[52,202],[334,202],[190,64],[190,207]];
  for(let i=0;i<arenaWaves[wave];i++){let p=loc[(i+wave*2)%loc.length];enemies.push({x:p[0],y:p[1],hp:46+wave*13+(practiceMode&&arcadeHard?20:0),max:46+wave*13+(practiceMode&&arcadeHard?20:0),phase:i*1.7+wave,flash:0,kind:i%3===2?"spore":"hypha",windup:1.6+i*.22,stun:0})}
- notify("WAVE "+(wave+1)+" · Prepare!",1.4);tone("pickup");
+ notify(tr("WAVE {n} · Prepare!",{n:wave+1}),1.4);tone("pickup");
 }
 function resetArena(){bio="tricho";arenaClock=0;attackCd=0;dashCd=0;dashTime=0;combo=0;comboTimer=0;effects=[];drops=[];waveWait=0;waveActive=false;player={x:192,y:155,dir:"down",walk:0};energy=100;invuln=0;if(state.arenaWave<3)newWave();else waveWait=.3}
 function resetStorm(){stormClock=0;stormPulses=[];stormSpawn=1.2;stormFlash=0;dashCd=0;dashTime=0;attackCd=0;effects=[];player={...stormHQ,dir:"down",walk:0};energy=100;invuln=0}
 atStart=function(){if(state.chapter<3){baseAtStart();return}toastTime=0;if(state.chapter===3)resetArena();else resetStorm()}
-goal=function(){if(state.chapter<3)return baseGoal();return state.chapter===3?"Wave "+Math.min(state.arenaWave+1,3)+"/3 · "+enemies.filter(e=>e.hp>0).length+" left":"Drains "+state.drains.length+"/3 · Sites "+state.isolated.length+"/3"}
+goal=function(){if(state.chapter<3)return baseGoal();return state.chapter===3?tr("Wave {a}/3 · {b} left",{a:Math.min(state.arenaWave+1,3),b:enemies.filter(e=>e.hp>0).length}):tr("Drains {a}/3 · Sites {b}/3",{a:state.drains.length,b:state.isolated.length})}
 function meter(n){return '<span class="meter"><i style="width:'+clamp(Math.round(n),0,100)+'%"></i></span>'}
-syncHUD=function(){if(state.chapter<3){baseHUD();return}$("count").textContent=(state.chapter+1)+"/5";$("xp").textContent=String(state.xp).padStart(3,"0");let bar='<span>'+goal()+'</span><span>HP '+meter(energy)+'</span>';
- if(state.chapter===3)bar+='<span>'+(bio==="tricho"?"COIL":"PULSE")+' '+(attackCd>0?meter(100*(1-attackCd/(bio==="tricho"?.45:.74))):"READY")+'</span>';else bar+='<span>PRESSURE '+meter(pressure())+'</span>';
+syncHUD=function(){if(state.chapter<3){baseHUD();return}$("count").textContent=(state.chapter+1)+"/5";$("xp").textContent=String(state.xp).padStart(3,"0");let bar='<span>'+goal()+'</span><span>'+tr("HP")+' '+meter(energy)+'</span>';
+ if(state.chapter===3)bar+='<span>'+tr(bio==="tricho"?"COIL":"PULSE")+' '+(attackCd>0?meter(100*(1-attackCd/(bio==="tricho"?.45:.74))):tr("READY"))+'</span>';else bar+='<span>'+tr("PRESSURE")+' '+meter(pressure())+'</span>';
  if(bar!==lastStatus){$("statusline").innerHTML=bar;lastStatus=bar}}
 solid=function(x,y){if(state.chapter===3)return x<arenaBounds.x1||x>arenaBounds.x2||y<arenaBounds.y1||y>arenaBounds.y2;return baseSolid(x,y)}
 rank=function(){return state.complete?"Microbiome master":state.chapter===4?"Field response leader":state.chapter===3?"Biocontrol specialist":baseRank()}
@@ -1869,10 +2344,10 @@ function drawFx(){for(let f of effects){ctx.save();ctx.globalAlpha=clamp(f.life/
 function arenaAttack(){if(screenMode!=="world"||attackCd>0||waveWait>0)return;let coil=bio==="tricho",r=coil?44:82,damage=coil?38:23;attackCd=coil?.45:.74;
  ringEffect(player.x,player.y,r,coil?"#9df4a5":"#8ae9e4");tone("attack");let hits=0;
  for(let e of enemies){if(e.hp<=0||dist(player,e)>r)continue;hits++;e.hp-=damage;e.flash=.20;e.stun=.18;let a=Math.atan2(e.y-player.y,e.x-player.x);e.x=clamp(e.x+Math.cos(a)*(coil?11:19),arenaBounds.x1,arenaBounds.x2);e.y=clamp(e.y+Math.sin(a)*(coil?11:19),arenaBounds.y1,arenaBounds.y2);sparks(e.x,e.y,coil?"#c0ed91":"#8be9ec",6);floating(e.x,e.y-10,"−"+damage,"#f8e8ae");
-  if(e.hp<=0){combo=comboTimer>0?combo+1:1;comboTimer=3.6;state.bestCombo=Math.max(state.bestCombo,combo);floating(e.x,e.y-17,combo>1?combo+"× COMBO":"CLEAR!","#ccefa0");drops.push({x:e.x,y:e.y,life:12});tone("pickup")}
+  if(e.hp<=0){combo=comboTimer>0?combo+1:1;comboTimer=3.6;state.bestCombo=Math.max(state.bestCombo,combo);floating(e.x,e.y-17,combo>1?tr("{n}× COMBO",{n:combo}):"CLEAR!","#ccefa0");drops.push({x:e.x,y:e.y,life:12});tone("pickup")}
  }
  if(!hits)notify(coil?"Move closer to a hyphal front":"Move within the pulse radius",.8)
- if(enemies.every(e=>e.hp<=0)&&waveActive){waveActive=false;state.arenaWave++;addXP(160+state.arenaWave*40);tone("win");energy=Math.min(100,energy+25);waveWait=2.2;notify("WAVE CLEARED! +25 HP · "+(state.arenaWave<3?"Next wave incoming":"Arena complete"),2.3);save()}
+ if(enemies.every(e=>e.hp<=0)&&waveActive){waveActive=false;state.arenaWave++;addXP(160+state.arenaWave*40);tone("win");energy=Math.min(100,energy+25);waveWait=2.2;notify(tr("WAVE CLEARED! +25 HP · {next}",{next:tr(state.arenaWave<3?"Next wave incoming":"Arena complete")}),2.3);save()}
 }
 function moveArcade(dt,baseSpeed){let dx=Number(pressed.has("right"))-Number(pressed.has("left")),dy=Number(pressed.has("down"))-Number(pressed.has("up"));if(pressed.has("b")&&dashCd<=0&&(dx||dy)){dashCd=1.55;dashTime=.20;invuln=Math.max(invuln,.28);ringEffect(player.x,player.y,22,"#dfefd5");tone("dash")}
  if(!dx&&!dy){player.walk=0;return}let mag=Math.hypot(dx,dy),speed=dashTime>0?baseSpeed*2.65:baseSpeed;let nx=dx/mag*speed*dt,ny=dy/mag*speed*dt;slideMove(nx,ny);player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.walk+=dt*(dashTime>0?18:9)}
@@ -1896,7 +2371,7 @@ function stepStorm(dt){stormClock+=dt;moveArcade(dt,95);stormSpawn-=dt;if(stormS
  stormPulses=stormPulses.filter(p=>p.life>0&&p.x>-30&&p.x<MW+30&&p.y<MH+30);
  if(energy<=0){state.retries++;save();resetStorm();notify("Retreated to station · completed tasks retained",3)}
 }
-step=function(dt){if(state.chapter<3){baseStep(dt);return}if(screenMode!=="world")return;state.elapsed+=dt;toastTime=Math.max(0,toastTime-dt);invuln=Math.max(0,invuln-dt);dashCd=Math.max(0,dashCd-dt);dashTime=Math.max(0,dashTime-dt);tickFx(dt);if(state.chapter===3)stepArena(dt);else stepStorm(dt);let p=toastTime>0?toastText:currentAction();if($("prompt").textContent!==p)$("prompt").textContent=p;syncHUD()}
+step=function(dt){if(state.chapter<3){baseStep(dt);return}if(screenMode!=="world")return;state.elapsed+=dt;toastTime=Math.max(0,toastTime-dt);invuln=Math.max(0,invuln-dt);dashCd=Math.max(0,dashCd-dt);dashTime=Math.max(0,dashTime-dt);tickFx(dt);if(state.chapter===3)stepArena(dt);else stepStorm(dt);let p=toastTime>0?toastText:trq(currentAction());if($("prompt").textContent!==p)$("prompt").textContent=p;syncHUD()}
 interact=function(){if(state.chapter<3){baseInteract();return}if(state.chapter===3){arenaAttack();return}
  if(dist(player,stormHQ)<35){if(state.drains.length===3&&state.isolated.length===3){finishChapter();return}energy=100;tone("pickup");notify("Field station · power restored");return}
  let d=closest(stormDrains,32);if(d&&!state.drains.includes(d.id)){state.drains.push(d.id);addXP(100);ringEffect(d.x,d.y,29,"#9de5c8");sparks(d.x,d.y,"#a4e9cd");tone("pickup");notify("Drain opened · pressure reduced",2.8);return}
@@ -1919,9 +2394,9 @@ function drawArena(){px(0,0,W,H,"#20342e");ctx.save();ctx.fillStyle="#3f5c4c";ct
  ctx.restore();for(let d of drops){px(d.x-4,d.y-4,8,8,"#4c785b");px(d.x-2,d.y-5,4,10,"#c0e9a0");px(d.x-5,d.y-2,10,4,"#c0e9a0")}
  for(let e of enemies)if(e.hp>0)enemySprite(e);
  if(!(invuln>0&&Math.floor(t*12)%2===0))microbialSprite(player.x,player.y,bio,player.dir);
- drawFx();txt("PETRI ARENA",10,48,"#d6e7bc",8);txt(bio==="tricho"?"TRICHODERMA · COIL":"BACILLUS · PULSE",W-9,48,"#d6e7bc",8,"right");if(combo>1)txt(combo+"× COMBO",W-10,61,"#fff2bd",10,"right");
- if(waveWait>0){let mid=waveActive?"WAVE "+Math.min(state.arenaWave+1,3):"WAVE CLEARED";px(111,112,162,27,"#253e33");txt(mid,192,130,"#e2f1b8",13,"center")}
- if(dashCd>0){px(12,H-32,40,3,"#466b54");px(12,H-32,40*(1-dashCd/1.55),3,"#b9dea2")}else txt("DASH READY",10,H-29,"#d7eac1",7);
+ drawFx();txt("PETRI ARENA",10,48,"#d6e7bc",8);txt(bio==="tricho"?"TRICHODERMA · COIL":"BACILLUS · PULSE",W-9,48,"#d6e7bc",8,"right");if(combo>1)txt(tr("{n}× COMBO",{n:combo}),W-10,LANG==="zh"?65:61,"#fff2bd",10,"right");
+ if(waveWait>0){let mid=waveActive?tr("WAVE {n}",{n:Math.min(state.arenaWave+1,3)}):"WAVE CLEARED";px(111,112,162,27,"#253e33");txt(mid,192,130,"#e2f1b8",13,"center")}
+ if(dashCd>0){px(12,H-32,40,3,"#466b54");px(12,H-32,40*(1-dashCd/1.55),3,"#b9dea2")}else txt("DASH READY",10,LANG==="zh"?H-31:H-29,"#d7eac1",7);
 }
 function orchardTree(x,y,infected=false,isolated=false){px(x-20,y+14,40,8,"#305343");px(x-4,y-5,9,24,"#73523f");px(x-3,y+3,3,13,"#b18b5f");px(x-18,y-21,37,29,infected&&!isolated?"#627755":"#356a47");px(x-14,y-27,28,31,infected&&!isolated?"#84915a":"#51834f");px(x-23,y-14,46,18,infected&&!isolated?"#798354":"#5b9459");px(x-10,y-24,21,13,infected&&!isolated?"#a2a16e":"#93b969");px(x+9,y-11,8,5,"#71944f");for(let j=0;j<3;j++){px(x-10+j*11,y+3-j%2*6,6,7,"#b3b36c");px(x-8+j*11,y+3-j%2*6,3,3,"#e0ce8b")}if(infected&&!isolated){px(x-8,y+10,15,5,"#8c4f3b");px(x-5,y+14,9,4,"#ce8971")}if(isolated){px(x-17,y+16,35,2,"#cce6be");px(x-17,y+18,2,7,"#dbe9c4");px(x+16,y+18,2,7,"#dbe9c4")}}
 function stormGround(cx,cy){let x0=Math.max(0,Math.floor(cx/16)),y0=Math.max(0,Math.floor(cy/16));for(let y=y0;y<Math.min(MH/16,y0+17);y++)for(let x=x0;x<Math.min(MW/16,x0+26);x++){let n=hash(x,y),X=x*16,Y=y*16;px(X,Y,16,16,n%3===0?"#416748":n%5===0?"#466e4f":"#507653");if(n%4===0){px(X+3,Y+8,2,3,"#81a173");px(X+10,Y+3,3,1,"#345f46")}if(n%13===0)px(X+5,Y+5,3,2,"#b0be91")}
@@ -1940,8 +2415,8 @@ function drawStorm(){let cx=clamp(player.x-W/2,0,MW-W),cy=clamp(player.y-H/2,0,M
 
 }
 draw=function(){if(state.chapter<3){baseDraw();return}if(state.chapter===3)drawArena();else drawStorm()}
-objectiveList=function(){if(state.chapter<3)return baseObjectives();if(state.chapter===3)return [["Clear the three microbial waves",state.arenaWave===3,state.arenaWave+"/3"],["Use SELECT to switch biological abilities",false,""],["Collect nutrient drops to recover HP",false,"Best combo "+state.bestCombo+"×"]];return [["Open drainage channels",state.drains.length===3,state.drains.length+"/3"],["Survey affected trees",state.surveyed.length===3,state.surveyed.length+"/3"],["Secure affected sites",state.isolated.length===3,state.isolated.length+"/3"],["Return to field station",state.finished.includes(4),""]]}
-function arcadeMenu(){let records=bestArcade(),best=ch=>{let v=records[ch+"-"+Number(arcadeHard)];return v?v.medal+" · "+v.seconds+"s":"No record yet"};show('<div class="mission-intro"><div class="chapter">QUICK PLAY · NO CAMPAIGN PROGRESS LOST</div><h2>Arcade challenges</h2><p>Set your difficulty and jump straight into the action.</p><div class="brief-grid"><div><b>ARENA</b><small>'+esc(best(3))+'</small></div><div><b>MONSOON</b><small>'+esc(best(4))+'</small></div><div><b>DIFFICULTY</b><small>'+(arcadeHard?"EXPERT":"NORMAL")+'</small></div></div><div class="buttonbar"><button id="arenaQuick">MICROBIAL ARENA</button><button id="stormQuick">MONSOON CRISIS</button><button id="difficulty">'+(arcadeHard?"EXPERT · CHANGE":"NORMAL · CHANGE")+'</button><button id="arcadeBack">B · BACK</button></div></div>',"arcadeMenu");bind("arenaQuick",()=>startPractice(3));bind("stormQuick",()=>startPractice(4));bind("difficulty",()=>{arcadeHard=!arcadeHard;arcadeMenu()});bind("arcadeBack",exitArcadeMenu)}
+objectiveList=function(){if(state.chapter<3)return baseObjectives();if(state.chapter===3)return [["Clear the three microbial waves",state.arenaWave===3,state.arenaWave+"/3"],["Use SELECT to switch biological abilities",false,""],["Collect nutrient drops to recover HP",false,tr("Best combo {n}×",{n:state.bestCombo})]];return [["Open drainage channels",state.drains.length===3,state.drains.length+"/3"],["Survey affected trees",state.surveyed.length===3,state.surveyed.length+"/3"],["Secure affected sites",state.isolated.length===3,state.isolated.length+"/3"],["Return to field station",state.finished.includes(4),""]]}
+function arcadeMenu(){let records=bestArcade(),best=ch=>{let v=records[ch+"-"+Number(arcadeHard)];return v?tr("{medal} · {s}s",{medal:tr(v.medal),s:v.seconds}):tr("No record yet")};show('<div class="mission-intro"><div class="chapter">'+esc(tr("QUICK PLAY · NO CAMPAIGN PROGRESS LOST"))+'</div><h2>'+esc(tr("Arcade challenges"))+'</h2><p>'+esc(tr("Set your difficulty and jump straight into the action."))+'</p><div class="brief-grid"><div><b>'+esc(tr("ARENA"))+'</b><small>'+esc(best(3))+'</small></div><div><b>'+esc(tr("MONSOON"))+'</b><small>'+esc(best(4))+'</small></div><div><b>'+esc(tr("DIFFICULTY"))+'</b><small>'+esc(tr(arcadeHard?"EXPERT":"NORMAL"))+'</small></div></div><div class="buttonbar"><button id="arenaQuick">'+esc(tr("MICROBIAL ARENA"))+'</button><button id="stormQuick">'+esc(tr("MONSOON CRISIS"))+'</button><button id="difficulty">'+esc(tr(arcadeHard?"EXPERT · CHANGE":"NORMAL · CHANGE"))+'</button><button id="arcadeBack">'+esc(tr("B · BACK"))+'</button></div></div>',"arcadeMenu");bind("arenaQuick",()=>startPractice(3));bind("stormQuick",()=>startPractice(4));bind("difficulty",()=>{arcadeHard=!arcadeHard;arcadeMenu()});bind("arcadeBack",exitArcadeMenu)}
 let arcadeFrom="intro",arcadeHard=false;
 function bestArcade(){try{return JSON.parse(localStorage.getItem("microbescope-arcade-records-v1"))||{}}catch{return {}}}
 function saveArcadeRecord(){if(!practiceMode)return;let key=state.chapter+"-"+Number(arcadeHard),records=bestArcade(),score=state.scores[state.chapter];if(!score)return;let old=records[key];if(!old||score.rescues<old.rescues||(score.rescues===old.rescues&&score.seconds<old.seconds)){records[key]=score;try{localStorage.setItem("microbescope-arcade-records-v1",JSON.stringify(records))}catch{}}}
@@ -1949,11 +2424,11 @@ function exitArcadeMenu(){if(practiceMode)leavePractice();else if(arcadeFrom==="
 function startPractice(ch){if(!practiceMode){campaignSnapshot=JSON.parse(JSON.stringify(state));practiceMode=true}state=initial();state.chapter=ch;state.found=[0,1,2,3,4,5,6];atStart();syncHUD();intro()}
 function leavePractice(){if(practiceMode){state=campaignSnapshot||initial();campaignSnapshot=null;practiceMode=false;bind("arcadeLaunch",()=>{if(practiceMode){arcadeMenu();return}arcadeFrom=["world","pause","summary","complete"].includes(screenMode)?screenMode:"intro";arcadeMenu()});
 atStart();syncHUD();if(state.complete)campaignEnd();else if(state.finished.includes(state.chapter))completeChapter();else intro()}else intro()}
-function addAfterButton(id,txt,fn){let el=$(id);if(el){let b=document.createElement("button");b.textContent=txt;b.className="quick-play";b.onclick=fn;el.parentElement.appendChild(b)}}
+function addAfterButton(id,txt,fn){let el=$(id);if(el){let b=document.createElement("button");b.textContent=tr(txt);b.className="quick-play";b.onclick=fn;el.parentElement.appendChild(b)}}
 intro=function(){baseIntro();let el=$("openJournal");if(practiceMode&&el&&el.parentElement&&typeof document.createElement==="function")addAfterButton("openJournal","RETURN TO CAMPAIGN",leavePractice)}
 pause=function(){basePause();let reset=$("reset");if(reset&&reset.parentElement&&typeof document.createElement==="function"){addAfterButton("reset","FIELD JOURNAL",()=>journal("world"));addAfterButton("reset",practiceMode?"RETURN TO CAMPAIGN":"ARCADE · QUICK PLAY",()=>{if(practiceMode)leavePractice();else{arcadeFrom="pause";arcadeMenu()}})}}
 completeChapter=function(){saveArcadeRecord();if(state.chapter<3){baseComplete();return}let c=chapterInfo[state.chapter],result=state.scores[state.chapter]||{medal:"GOLD",seconds:0,rescues:0};
- show('<div class="mission-intro"><div class="chapter">'+(practiceMode?"ARCADE CLEAR":"MISSION COMPLETE")+'</div><h2>'+esc(c.title)+'</h2><div class="medal">★ '+result.medal+' · '+state.xp+' XP'+(state.chapter===3?" · "+state.bestCombo+"× combo":"")+'</div><p>'+(state.chapter===3?"Some Trichoderma strains antagonize fungi via contact and mycoparasitism. Some Bacillus strains produce inhibitory metabolites. Arcade damage and pulse effects are fictional.":"Drainage and preventing movement of contaminated material can reduce disease risk. Completing this game is not proof of field control or an eradication claim.")+'</p><p><b>Reward:</b> '+esc(c.reward)+'</p><a href="'+c.ref+'" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">Scientific background ↗</a>'+(state.chapter===3?'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4353342/" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">Bacillus strain evidence ↗</a>':'')+'<button id="advance">'+(practiceMode?"A · ARCADE MENU":state.chapter===4?"A · FINISH CAMPAIGN":"A · NEXT CHAPTER")+'</button></div>',"complete");bind("advance",advance);
+ show('<div class="mission-intro"><div class="chapter">'+esc(tr(practiceMode?"ARCADE CLEAR":"MISSION COMPLETE"))+'</div><h2>'+esc(tr(c.title))+'</h2><div class="medal">★ '+esc(tr(result.medal))+' · '+esc(tr("{n} XP",{n:state.xp}))+(state.chapter===3?" · "+esc(tr("{n}× combo",{n:state.bestCombo})):"")+'</div><p>'+esc(tr(state.chapter===3?"Some Trichoderma strains antagonize fungi via contact and mycoparasitism. Some Bacillus strains produce inhibitory metabolites. Arcade damage and pulse effects are fictional.":"Drainage and preventing movement of contaminated material can reduce disease risk. Completing this game is not proof of field control or an eradication claim."))+'</p><p><b>'+esc(tr("Reward:"))+'</b> '+esc(tr(c.reward))+'</p><a href="'+c.ref+'" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">'+esc(tr("Scientific background ↗"))+'</a>'+(state.chapter===3?'<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4353342/" target="_blank" rel="noopener noreferrer" style="font-size:10px;color:#cbe7a6">'+esc(tr("Bacillus strain evidence ↗"))+'</a>':'')+'<button id="advance">'+esc(tr(practiceMode?"A · ARCADE MENU":state.chapter===4?"A · FINISH CAMPAIGN":"A · NEXT CHAPTER"))+'</button></div>',"complete");bind("advance",advance);
 }
 advance=function(){if(practiceMode){arcadeMenu();return}baseAdvance()}
 campaignEnd=function(){baseEnd();let el=$("replay");if(el&&el.parentElement&&typeof document.createElement==="function")addAfterButton("replay","ARCADE · QUICK PLAY",()=>{arcadeFrom="summary";arcadeMenu()})}
@@ -1966,11 +2441,12 @@ bind("arcadeLaunch",()=>{if(practiceMode){arcadeMenu();return}arcadeFrom=["world
 atStart();syncHUD();if(state.complete)campaignEnd();else if(state.finished.includes(state.chapter))completeChapter();else intro();draw();requestAnimationFrame(frame);
 
 /* Field navigation: status-aware map, objective checklist and obstacle-aware guidance. */
-const navItem=(p,label,done=false,ready=true,action="Interact")=>({...p,label,done,ready,action});
+/* v0.7.0: labels and actions are translated here, so every map, list and hint shows the chosen language. */
+const navItem=(p,label,done=false,ready=true,action="Interact")=>({...p,label:trq(label),done,ready,action:trq(action)});
 function navItems(){
- if(state.chapter===0)return [...labSpots.map(s=>navItem(s,s.name,state.collected.includes(s.id),true,"Collect")),navItem(bench,"Microscope ("+state.analysed.length+"/3 analysed)",state.analysed.length===3,state.collected.length===3,"Analyse")];
+ if(state.chapter===0)return [...labSpots.map(s=>navItem(s,s.name,state.collected.includes(s.id),true,"Collect")),navItem(bench,tr("Microscope ({n}/3 analysed)",{n:state.analysed.length}),state.analysed.length===3,state.collected.length===3,"Analyse")];
  if(state.chapter===1)return [...soilSpots.map(s=>navItem(s,s.name,state.scanned.includes(s.id),true,"Scan")),navItem(dock,"Recharge dock",state.finished.includes(1),state.scanned.length===5,"Return")];
- if(state.chapter===2)return [...minerals.map((s,i)=>navItem(s,"Phosphate "+(i+1),state.harvested.includes(s.id),state.phosphorus<2,"Acquire")), ...rootSites.map((s,i)=>navItem(s,"Root cell "+(i+1),state.exchanges.includes(s.id),state.phosphorus>=2,"Exchange")),navItem(rootOrigin,"Carbon root",false,false,"Recharge")];
+ if(state.chapter===2)return [...minerals.map((s,i)=>navItem(s,tr("Phosphate {n}",{n:i+1}),state.harvested.includes(s.id),state.phosphorus<2,"Acquire")), ...rootSites.map((s,i)=>navItem(s,tr("Root cell {n}",{n:i+1}),state.exchanges.includes(s.id),state.phosphorus>=2,"Exchange")),navItem(rootOrigin,"Carbon root",false,false,"Recharge")];
  if(state.chapter===4)return [...stormDrains.map(s=>navItem(s,s.name,state.drains.includes(s.id),true,"Open")), ...stormTrees.map(s=>navItem(s,s.name,state.isolated.includes(s.id),state.drains.length===3,state.surveyed.includes(s.id)?"Isolate":"Survey")),navItem(stormHQ,"Field station",state.finished.includes(4),state.isolated.length===3&&state.drains.length===3,"Return")];
  return [];
 }
@@ -2008,7 +2484,7 @@ function drawNav(){
  if(route.length){for(let i=2;i<Math.min(19,route.length);i+=2){let p=route[i],x=p.x-cx,y=p.y-cy;if(x>8&&x<W-8&&y>46&&y<H-30){px(x-2,y-2,5,5,"#23392a");px(x-1,y-1,3,3,"#ffe38a")}}}
  if(target&&navAssist){let gx=target.x-cx,gy=target.y-cy;if(gx<10||gx>W-10||gy<45||gy>H-30){let X=clamp(gx,13,W-13),Y=clamp(gy,50,H-35);px(X-8,Y-8,16,16,"#20392d");txt(gx<10?"◀":gx>W-10?"▶":gy<45?"▲":"▼",X,Y+4,"#ffe28a",12,"center")}}
  let x=W-78,y=56,w=70,h=44;
- px(x-3,y-12,w+6,h+15,"#162c24");txt("MAP · "+(navAssist?"GUIDE":"FREE"),x+2,y-4,"#dce9bc",7);px(x,y,w,h,"#425b43");
+ let zh=LANG==="zh";px(x-3,y-(zh?15:12),w+6,h+(zh?18:15),"#162c24");txt(navAssist?"MAP · GUIDE":"MAP · FREE",x+2,y-4,"#dce9bc",7);px(x,y,w,h,"#425b43");
  for(let b of maps[state.chapter])px(x+b.x/MW*w,y+b.y/MH*h,Math.max(1,b.w/MW*w),Math.max(1,b.h/MH*h),"#263e32");
  let mp=p=>({x:x+Math.round(p.x/MW*w),y:y+Math.round(p.y/MH*h)});
  for(let s of items){let p=mp(s);if(s.done){px(p.x-2,p.y,2,2,"#a4dc89");px(p.x,p.y-2,2,4,"#a4dc89")}else{let active=sameSite(s,target),c=s.ready?"#ffe38a":"#82958c";if(active)px(p.x-4,p.y-4,9,9,Math.sin(t*5)>0?"#f4e6aa":"#756c42");px(p.x-2,p.y-2,5,5,"#20392e");px(p.x-1,p.y-1,3,3,c)}}
@@ -2021,14 +2497,14 @@ function navMapHTML(items,target){
  let blocks=maps[state.chapter].map(b=>'<i class="nav-block" style="'+pos(b)+';width:'+b.w/MW*100+'%;height:'+b.h/MH*100+'%"></i>').join("");
  let markers=items.map((s,i)=>'<span class="nav-pin '+(s.done?'done':sameSite(s,target)?'target':s.ready?'pending':'locked')+'" style="'+pos(s)+'" title="'+esc(s.label)+'">'+(s.done?'✓':i+1)+'</span>').join("");
  let route=navAssist?navRoute(target):[];
- return '<div class="nav-map" aria-label="Mission map, marker numbers correspond to checklist">'+blocks+route.filter((_,i)=>i%3===0).map(p=>'<i class="nav-dot" style="'+pos(p)+'"></i>').join("")+markers+'<span class="nav-player" style="'+pos(player)+'" title="Your position">◆</span></div>';
+ return '<div class="nav-map" aria-label="'+esc(tr("Mission map, marker numbers correspond to checklist"))+'">'+blocks+route.filter((_,i)=>i%3===0).map(p=>'<i class="nav-dot" style="'+pos(p)+'"></i>').join("")+markers+'<span class="nav-player" style="'+pos(player)+'" title="'+esc(tr("Your position"))+'">◆</span></div>';
 }
 function openNav(){
  if(!["world","intro","pause","nav"].includes(screenMode))return;
  if(screenMode!=="nav")navReturn=screenMode;
  let items=navItems(),target=navTarget(items);
- let help=state.chapter===3?"Hold A to attack. SELECT switches abilities: Coil close up, Pulse farther away. Move away from enemies and collect green nutrient drops.":target?target.action+" "+target.label+" · "+(dist(player,target)<28?"Press A here.":"Follow the yellow trail and press A at the marker."):"All objectives recorded.";
- show('<div class="nav-head"><h2>Field map &amp; hints</h2><button id="navClose">B · BACK</button></div><p class="nav-next">'+esc(help)+'</p>'+(items.length?'<div class="nav-layout">'+navMapHTML(items,target)+'<div class="nav-list"><p class="nav-legend">◆ You · ✓ Done · Yellow: ready · Grey: later</p><ul class="mission-list">'+items.map((s,i)=>'<li class="'+(s.done?'done':sameSite(s,target)?'nav-current':'')+'">'+(s.done?'✓':i+1+'.')+' '+esc(s.label)+(s.done?'':sameSite(s,target)?' → NEXT':s.ready?'':' · later')+'</li>').join("")+'</ul></div></div><button id="navToggle">Guide '+(navAssist?'ON':'OFF')+' · '+(navAssist?'Hide':'Show')+' trail</button>':'<ul class="mission-list"><li>Waves complete: '+state.arenaWave+'/3</li><li>Best combo: '+state.bestCombo+'×</li></ul>'),"nav");
+ let help=state.chapter===3?tr("Hold A to attack. SELECT switches abilities: Coil close up, Pulse farther away. Move away from enemies and collect green nutrient drops."):target?tr("{action} {label} · {hint}",{action:target.action,label:target.label,hint:tr(dist(player,target)<28?"Press A here.":"Follow the yellow trail and press A at the marker.")}):tr("All objectives recorded.");
+ show('<div class="nav-head"><h2>'+esc(tr("Field map & hints"))+'</h2><button id="navClose">'+esc(tr("B · BACK"))+'</button></div><p class="nav-next">'+esc(help)+'</p>'+(items.length?'<div class="nav-layout">'+navMapHTML(items,target)+'<div class="nav-list"><p class="nav-legend">'+esc(tr("◆ You · ✓ Done · Yellow: ready · Grey: later"))+'</p><ul class="mission-list">'+items.map((s,i)=>'<li class="'+(s.done?'done':sameSite(s,target)?'nav-current':'')+'">'+(s.done?'✓':i+1+'.')+' '+esc(s.label)+(s.done?'':sameSite(s,target)?' → '+esc(tr('NEXT')):s.ready?'':' · '+esc(tr('later')))+'</li>').join("")+'</ul></div></div><button id="navToggle">'+esc(tr(navAssist?'Guide ON · Hide trail':'Guide OFF · Show trail'))+'</button>':'<ul class="mission-list"><li>'+esc(tr('Waves complete: {n}/3',{n:state.arenaWave}))+'</li><li>'+esc(tr('Best combo: {n}×',{n:state.bestCombo}))+'</li></ul>'),"nav");
  bind("navClose",closeNav);bind("navToggle",()=>{navAssist=!navAssist;openNav()});
 }
 function closeNav(){if(navReturn==="intro")intro();else if(navReturn==="pause")pause();else resume()}
@@ -2037,7 +2513,7 @@ const navCmd=cmd;
 cmd=function(k){if(screenMode==="nav"){if(["a","b","start","select"].includes(k))closeNav();return}navCmd(k)};
 window.addEventListener("keydown",e=>{if(!mixerOpen&&e.key.toLowerCase()==="m"&&!e.repeat){e.preventDefault();if(screenMode==="nav")closeNav();else openNav()}});
 const coarseObjectives=objectiveList;
-objectiveList=function(){let list=coarseObjectives();if(state.chapter===0)return [...list,...labSpots.map(s=>["Collect "+s.name,state.collected.includes(s.id),""])];if(state.chapter===1)return [...list,...soilSpots.map(s=>["Scan "+s.name,state.scanned.includes(s.id),""])];if(state.chapter===2)return [...list,...rootSites.map((s,i)=>["Root cell "+(i+1),state.exchanges.includes(s.id),""])];if(state.chapter===4)return [...list,...stormDrains.map(s=>[s.name,state.drains.includes(s.id),""]),...stormTrees.map(s=>[s.name,state.isolated.includes(s.id),state.surveyed.includes(s.id)&&!state.isolated.includes(s.id)?"surveyed":""])];return list};
+objectiveList=function(){let list=coarseObjectives();if(state.chapter===0)return [...list,...labSpots.map(s=>[tr("Collect {x}",{x:tr(s.name)}),state.collected.includes(s.id),""])];if(state.chapter===1)return [...list,...soilSpots.map(s=>[tr("Scan {x}",{x:tr(s.name)}),state.scanned.includes(s.id),""])];if(state.chapter===2)return [...list,...rootSites.map((s,i)=>[tr("Root cell {n}",{n:i+1}),state.exchanges.includes(s.id),""])];if(state.chapter===4)return [...list,...stormDrains.map(s=>[s.name,state.drains.includes(s.id),""]),...stormTrees.map(s=>[s.name,state.isolated.includes(s.id),state.surveyed.includes(s.id)&&!state.isolated.includes(s.id)?"surveyed":""])];return list};
 
 const stepWithoutHelp=step;step=function(dt){if(!helpOpen)stepWithoutHelp(dt)};
 const cmdWithoutHelp=cmd;cmd=function(k){if(helpOpen){if(k==="b"||k==="start")setHelp(false);return}cmdWithoutHelp(k)};
@@ -2057,7 +2533,7 @@ let shareOpen=false;
  if(!panel||!$("shareApp"))return;
  const setStatus=(msg,err)=>{status.textContent=msg;status.classList.toggle("err",!!err)};
  const open=()=>{if(shareOpen)return;shareOpen=true;releaseKeys();
-  $("shareWa").href="https://wa.me/?text="+encodeURIComponent(SHARE_MSG+" "+APP_URL);
+  $("shareWa").href="https://wa.me/?text="+encodeURIComponent(tr(SHARE_MSG)+" "+APP_URL);
   let canNative=false;try{canNative=!!navigator.share&&window.top===window}catch(e){}
   $("shareMore").hidden=!canNative;setStatus("");
   if(typeof panel.showModal==="function")panel.showModal();else panel.hidden=false;
@@ -2070,11 +2546,76 @@ let shareOpen=false;
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
  bind("shareCopy",()=>{const box=$("shareUrl");
   const fallback=()=>{box.focus();const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(e){}
-   setStatus(ok?"Link copied":"Couldn't copy automatically. The link is selected; copy it from there.",!ok)};
-  try{navigator.clipboard.writeText(APP_URL).then(()=>setStatus("Link copied"),fallback)}catch(e){fallback()}});
- bind("shareMore",()=>{navigator.share({title:"Game of Microbes",text:SHARE_MSG,url:APP_URL}).catch(()=>{})});
+   setStatus(tr(ok?"Link copied":"Couldn't copy automatically. The link is selected; copy it from there."),!ok)};
+  try{navigator.clipboard.writeText(APP_URL).then(()=>setStatus(tr("Link copied")),fallback)}catch(e){fallback()}});
+ bind("shareMore",()=>{navigator.share({title:tr("Game of Microbes"),text:tr(SHARE_MSG),url:APP_URL}).catch(()=>{})});
  window.addEventListener("keydown",e=>{if(shareOpen)e.stopImmediatePropagation()},true);
 })();
 const stepWithoutShare=step;step=function(dt){if(!shareOpen)stepWithoutShare(dt)};
 const cmdWithoutShare=cmd;cmd=function(k){if(!shareOpen)cmdWithoutShare(k)};
+
+/* v0.7.0 Language picker and switcher.
+   First launch (no valid saved language): a full-screen picker with the game's title and
+   中文 / English / Malay. The choice is saved and used on every later launch.
+   The top-bar button shows the current language (中文 / EN / BM); tapping it opens the same picker.
+   The game is paused (no steps, no commands, no key input) while the picker is open. */
+let langOpen=false,langMustPick=LANG_FIRST;
+function applyStaticLang(){
+ let root=document.documentElement;if(root)root.lang=GOM_LANGS[LANG];
+ if(document.body?.classList){for(let l in GOM_LANGS)document.body.classList.remove("lang-"+l);document.body.classList.add("lang-"+LANG)}
+ try{document.title=tr("Game of Microbes")}catch{}
+ for(let el of document.querySelectorAll("[data-t]"))el.textContent=tr(el.dataset.t);
+ for(let el of document.querySelectorAll("[data-t-aria]"))el.setAttribute("aria-label",tr(el.dataset.tAria));
+ for(let el of document.querySelectorAll("[data-t-title]"))el.setAttribute("title",tr(el.dataset.tTitle));
+ for(let el of document.querySelectorAll("[data-t-alt]"))el.setAttribute("alt",tr(el.dataset.tAlt));
+ let b=$("langBtn");if(b)b.textContent=GOM_LANG_LABEL[LANG];
+}
+// Rebuild whatever card is on the game screen, in the new language.
+function rerenderScreen(){
+ switch(screenMode){
+  case"intro":intro();break;
+  case"journal":journal(returnMode,journalTab);break;
+  case"record":record(recordIndex,returnMode);break;
+  case"focus":renderFocus();break;
+  case"analysis":showAnalysis();break;
+  case"complete":completeChapter();break;
+  case"summary":campaignEnd();break;
+  case"pause":pause();break;
+  case"arcadeMenu":arcadeMenu();break;
+  case"nav":openNav();break;
+ }
+}
+function applyLang(){
+ applyStaticLang();canvasScale();chipLabel();chipTrackOptions();
+ let pl=$("previewLabel");if(pl&&!(mixerOpen&&chipPreview>=0))pl.textContent=tr("Choose a track to listen.");
+ lastStatus="";syncHUD();toastTime=0;
+ if(screenMode!=="world")rerenderScreen();
+ else{let p=$("prompt");if(p)p.textContent=trq(currentAction())}
+ if(typeof draw==="function")draw();
+}
+function setLang(l){
+ if(!GOM_LANGS[l])return false;
+ let changed=l!==LANG;LANG=l;
+ try{localStorage.setItem(GOM_LANG_KEY,LANG)}catch{}   // saved even when it equals the default
+ langMustPick=false;
+ if(changed)applyLang();
+ return true;
+}
+function showLangPick(on){
+ let pick=$("langpick");if(!pick)return;
+ langOpen=on;pick.hidden=!on;releaseKeys();
+ document.body?.classList?.toggle?.("picking",on);
+ for(let n of [document.querySelector("main"),$("audioPanel"),$("sharePanel")])if(n)n.inert=on;
+ if(on){try{pick.focus()}catch{}}
+}
+(function(){
+ let pick=$("langpick");if(!pick)return;
+ pick.onclick=e=>{let l=e.target?.closest?.("[data-lang]")?.getAttribute("data-lang");if(setLang(l)){showLangPick(false);if(typeof window.scrollTo==="function")window.scrollTo(0,0)}};
+ bind("langBtn",()=>{if(!langOpen&&!shareOpen&&!mixerOpen)showLangPick(true)});
+ window.addEventListener("keydown",e=>{if(!langOpen)return;e.stopImmediatePropagation();if(e.key==="Escape"&&!langMustPick){e.preventDefault();showLangPick(false)}},true);
+})();
+const stepWithoutLang=step;step=function(dt){if(!langOpen)stepWithoutLang(dt)};
+const cmdWithoutLang=cmd;cmd=function(k){if(!langOpen)cmdWithoutLang(k)};
+applyLang();
+if(LANG_FIRST)showLangPick(true);
 </script><script>if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")) { window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>{})); }</script></body></html>

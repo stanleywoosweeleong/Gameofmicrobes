@@ -44,7 +44,7 @@ function chipLevel(node,value){if(node&&ac){node.gain.cancelScheduledValues(ac.c
 const CHIP_SOUND_KEY="gameofmicrobes-sound-v1";
 function chipSavedSound(){try{return localStorage.getItem(CHIP_SOUND_KEY)!=="off"}catch{return true}}
 function chipRemember(on){try{localStorage.setItem(CHIP_SOUND_KEY,on?"on":"off")}catch{}}
-function chipLabel(){let b=$("sound");if(!b)return;b.textContent=sound?"♫ Sound on":"♫ Sound off";b.setAttribute("aria-pressed",String(sound))}
+function chipLabel(){let b=$("sound");if(!b)return;b.textContent=tr(sound?"♫ Sound on":"♫ Sound off");b.setAttribute("aria-pressed",String(sound))}
 function chipSetSound(on){sound=on;chipRemember(on);if(on&&!chipUnlock()){sound=false;}chipLabel();chipLevel(chipMaster,sound?.82:0);if(!sound)chipStopMusic()}
 function chipTrackNode(node,gain,bus,stop){node.connect(gain);gain.connect(bus);let entry={node,gain,bus};chipNodes.add(entry);node.onended=()=>{chipNodes.delete(entry);try{node.disconnect();gain.disconnect()}catch{}};node.stop(stop)}
 function chipOsc(note,at,duration,amp,wave,bus,endNote=null){
@@ -105,18 +105,20 @@ function chipEffect(kind){
  else if(kind==="dash"){chipOsc(50,t,.12,.17,"pulse12",chipFx,88);chipDrum("hat",t,.045,chipFx)}
  else seq([72],.04,.045,.11,"pulse25")
 }
+/* v0.7.0: track names follow the chosen language; rebuilt when the language changes. */
+function chipTrackOptions(){const track=$("trackPreview");if(!track)return;let v=track.value;track.innerHTML=chipTracks.map((s,i)=>'<option value="'+i+'">'+esc(tr(s.name))+' · '+s.bpm+' BPM</option>').join("");if(v!==undefined&&v!=="")track.value=v}
 function chipMixerInit(){
  const panel=$("audioPanel"), music=$("musicVolume"),fx=$("effectsVolume"),track=$("trackPreview");
  if(!panel||!music||!fx||!track)return;
  music.value=Math.round(chipMusicLevel*100);fx.value=Math.round(chipFxLevel*100);
- track.innerHTML=chipTracks.map((s,i)=>'<option value="'+i+'">'+s.name+' · '+s.bpm+' BPM</option>').join("");
+ chipTrackOptions();
  const setReadout=()=>{$("musicValue").textContent=music.value+"%";$("effectsValue").textContent=fx.value+"%"};setReadout();
  music.oninput=()=>{chipMusicLevel=Number(music.value)/100;chipLevel(chipMusic,chipMusicLevel);setReadout();chipSave()};
  fx.oninput=()=>{chipFxLevel=Number(fx.value)/100;chipLevel(chipFx,chipFxLevel);setReadout();chipSave()};
  bind("musicMixer",()=>{mixerOpen=true;releaseKeys();chipPreview=-1;track.value=String(state.chapter+1);if(typeof panel.showModal==="function")panel.showModal();else panel.hidden=false;});
- bind("previewTrack",()=>{chipSetSound(true);if(!sound){$("previewLabel").textContent="Audio unavailable in this browser.";return}chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent="Previewing: "+chipTracks[chipPreview].name});
+ bind("previewTrack",()=>{chipSetSound(true);if(!sound){$("previewLabel").textContent=tr("Audio unavailable in this browser.");return}chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent=tr("Previewing: {x}",{x:tr(chipTracks[chipPreview].name)})});
  bind("previewEffect",()=>{chipSetSound(true);chipEffect("pickup")});
- const close=()=>{mixerOpen=false;chipPreview=-1;chipStopMusic();$("previewLabel").textContent="Choose a track to listen.";if(panel.open&&typeof panel.close==="function")panel.close();else panel.hidden=true;releaseKeys()};
+ const close=()=>{mixerOpen=false;chipPreview=-1;chipStopMusic();$("previewLabel").textContent=tr("Choose a track to listen.");if(panel.open&&typeof panel.close==="function")panel.close();else panel.hidden=true;releaseKeys()};
  bind("audioClose",close);panel.addEventListener("cancel",e=>{e.preventDefault();close()});
- track.onchange=()=>{if(chipPreview>=0){chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent="Previewing: "+chipTracks[chipPreview].name}};
+ track.onchange=()=>{if(chipPreview>=0){chipPreview=Number(track.value);chipStopMusic();$("previewLabel").textContent=tr("Previewing: {x}",{x:tr(chipTracks[chipPreview].name)})}};
 }

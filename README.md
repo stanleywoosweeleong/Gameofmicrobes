@@ -1,7 +1,9 @@
-# Game of Microbes (v0.6.8)
+# Game of Microbes (v0.7.0)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
+
+v0.7.0: the game speaks Chinese (Simplified), English and Malay. On the first launch a full-screen picker shows the game's title and three buttons, 中文 / English / Malay; the choice is saved and every later launch opens in that language. The button at the right end of the top bar shows the current language (中文 / EN / BM); tap it to pick another. Switching keeps the current card and position. Everything a player reads is translated: story and mission cards, journal, atlas, map and hints, prompts, status line, console labels, sound studio, share panel and the labels drawn inside the game screen. Chinese title: 微生物大冒险; Malay title: Pengembaraan Mikrob. In Chinese the game screen is drawn at twice the resolution so its labels stay readable; English and Malay look as before. Reference titles in the atlas stay in English because the linked pages are in English. Translations live in `src/i18n-text.js` (English text → [Chinese, Malay]); `GOM_TEST_LANG=zh node src/test.cjs` (or `ms`) plays the whole campaign in that language and fails if any text has no translation.
 
 v0.6.8: sound is on by default. Phones and browsers only allow sound after a tap, so the music starts on the first tap or key press anywhere, such as Begin Mission. Tap ♫ Sound on to mute; the game remembers that choice the next time it opens.
 
@@ -58,7 +60,7 @@ node src/pwa-test.cjs verifies manifest ID, icon dimensions, scope and mocked of
 node src/audio-test.cjs verifies the six arrangements and mocked WebAudio scheduling.
 node src/sound-default-test.cjs verifies sound is on by default, starts on the first tap or key press, and that muting is remembered.
 python3 build.py rebuilds all code and embedded art into the HTML file.
-node src/test.cjs runs a full five-chapter logic test (mocked DOM/canvas).
+node src/test.cjs runs a full five-chapter logic test (mocked DOM/canvas); set GOM_TEST_LANG=zh or ms to run it in Chinese or Malay and check that every text is translated.
 node src/balance-test.cjs runs continuous movement and combat through all 3 waves.
 node src/render-test.cjs (optional, requires @napi-rs/canvas) renders the new scenes for review.
 Automated tests include the three-of-five soil-sample scenario, map status and route collision checks. Physical device-specific touchscreen behavior remains unverified.

@@ -4,7 +4,7 @@ const js=html.match(/<script>([\s\S]*?)<\/script>/)[1],els=new Map(),events={};
 const canvas=new Proxy({measureText:t=>({width:t.length*4})},{get(o,k){return k in o?o[k]:(()=>{})},set(o,k,v){o[k]=v;return true}});
 function element(id){if(!els.has(id))els.set(id,{textContent:'',innerHTML:'',hidden:false,style:{},dataset:{},getContext:()=>canvas,addEventListener(){},setAttribute(){},classList:{add(){},remove(){}}});return els.get(id)}
 const buttons=['up','down','left','right','a','b','start','select'].map(k=>Object.assign(element('btn-'+k),{dataset:{key:k}}));
-const context={console,window:null,document:{getElementById:element,querySelectorAll:s=>s==='[data-key]'?buttons:[],querySelector:()=>null,addEventListener(){}},localStorage:{m:{},getItem(k){return this.m[k]||null},setItem(k,v){this.m[k]=v}},requestAnimationFrame(){},confirm:()=>true};context.window=context;context.addEventListener=(k,v)=>events[k]=v;vm.createContext(context);vm.runInContext(js,context);const r=s=>vm.runInContext(s,context);
+const context={console,window:null,document:{getElementById:element,querySelectorAll:s=>s==='[data-key]'?buttons:[],querySelector:()=>null,addEventListener(){}},localStorage:{m:{"gameofmicrobes-lang-v1":"en"},getItem(k){return this.m[k]||null},setItem(k,v){this.m[k]=v}},requestAnimationFrame(){},confirm:()=>true};context.window=context;context.addEventListener=(k,v)=>events[k]=v;vm.createContext(context);vm.runInContext(js,context);const r=s=>vm.runInContext(s,context);
 
 r('startPractice(3);resume();bio="bacillus";pressed.add("a")')
 let frames=0;

@@ -2,7 +2,7 @@
    deployed to GitHub Pages aren't hidden by a stale service-worker cache; on a weak signal the
    saved copy is used after NET_WAIT so the game still opens quickly. */
 const PREFIX="gameofmicrobes-shell-";
-const CACHE=PREFIX+"v0.6.8";
+const CACHE=PREFIX+"v0.7.0";
 const NET_WAIT=3500; // ms to wait for the network before using the offline copy
 const ROOT=new URL("./",self.location.href);
 const files=["./","index.html","manifest.webmanifest","icons/game-192.png","icons/game-512.png","icons/game-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];

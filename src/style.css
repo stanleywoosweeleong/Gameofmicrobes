@@ -282,3 +282,27 @@ body .note{font-size:12px!important}
 @media(max-width:380px){.topActions #musicMixer{padding-top:6px;padding-bottom:6px}}
 @media(orientation:landscape) and (max-height:540px){.topActions #musicMixer{padding-top:3px;padding-bottom:3px}}
 @media(orientation:portrait) and (max-height:620px){.qr-box{width:min(160px,50vw)}#sharePanel{padding:12px 14px}.share-body{gap:9px}.share-info{gap:8px}}
+/* v0.7.0: languages. Language button (shows the current language), first-launch picker,
+   Chinese fonts (the pixel/mono fonts have no Chinese letters). */
+.lang-launch{min-width:2.9em;justify-content:center}
+#langpick[hidden]{display:none}
+#langpick{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#32433a,#131d18 75%);color:#e6efd6;text-align:center;overflow:auto}
+#langpick:focus{outline:0}
+#langpick img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 18px #000a}
+#langpick .lptitle{margin:0 0 8px;display:grid;gap:3px}
+#langpick .lptitle b{font:800 24px system-ui;color:#d4eca5;letter-spacing:.02em}
+#langpick .lptitle span{font:600 17px system-ui;color:#c3d3b8}
+#langpick .lptitle span[lang="zh-Hans"]{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+#langpick button{width:min(18rem,84vw);min-height:58px;border:0;border-radius:10px;background:#c9e6a2;color:#1d3524;font:800 21px system-ui;cursor:pointer;box-shadow:0 4px 0 #6a8157}
+#langpick button[lang="zh-Hans"]{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',system-ui,sans-serif}
+#langpick button:active{transform:translateY(3px);box-shadow:0 1px 0 #6a8157}
+@media(orientation:landscape) and (max-height:540px){#langpick{gap:8px}#langpick img{width:56px;height:56px}#langpick .lptitle{margin:0}#langpick .lptitle b{font-size:19px}#langpick .lptitle span{font-size:14px}#langpick button{min-height:44px;font-size:18px}}
+body.picking{overflow:hidden}
+.help i{font-style:normal}
+.brandplate b{font-weight:inherit}
+/* Chinese: CJK font family everywhere text is shown; letter spacing removed (it splits characters). */
+body.lang-zh,body.lang-zh .overlay,body.lang-zh .overlay h2,body.lang-zh .overlay button,body.lang-zh .hud,body.lang-zh .prompt,body.lang-zh .audio,body.lang-zh .control-label,body.lang-zh .buttonwrap small,body.lang-zh .systemkeys label,body.lang-zh .bezelhead,body.lang-zh .bezelfoot,body.lang-zh .console-bottom,body.lang-zh .brandplate,body.lang-zh .focus-button,body.lang-zh .nav-button,body.lang-zh #audioPanel,body.lang-zh .audio-panel-head h2,body.lang-zh #sharePanel,body.lang-zh .btn-wa,body.lang-zh .btn-sec,body.lang-zh .help{font-family:'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Microsoft YaHei','WenQuanYi Zen Hei',system-ui,sans-serif}
+body.lang-zh .overlay .heading,body.lang-zh .control-label,body.lang-zh .bezelhead,body.lang-zh .console-bottom,body.lang-zh .brandplate,body.lang-zh .logo{letter-spacing:.04em}
+body.lang-zh .brandplate{font-style:normal}
+/* Malay: the console's long title word gets a smaller size so it stays between the D-pad and B. */
+body.lang-ms .brandplate{font-size:clamp(8px,1.75vw,14px);letter-spacing:-.06em}

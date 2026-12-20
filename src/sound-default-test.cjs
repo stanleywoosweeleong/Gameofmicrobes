@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('node:path'),assert=require('node:assert/strict');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-assert(html.includes('aria-pressed="true" title="Toggle sound">♫ Sound on</button>'),'button starts as Sound on');
+assert(html.includes('aria-pressed="true" data-t-title="Toggle sound" title="Toggle sound">♫ Sound on</button>'),'button starts as Sound on');
 function launch(saved){
  const els=new Map(),docEvents={},stats={contexts:0,resumes:0};
  const canvas=new Proxy({measureText:t=>({width:t.length*4})},{get(o,k){return k in o?o[k]:(()=>{})},set(o,k,v){o[k]=v;return true}});
@@ -14,7 +14,7 @@ function launch(saved){
   createDynamicsCompressor(){return {...node(),threshold:param(),knee:param(),ratio:param(),attack:param(),release:param()}}
   createPeriodicWave(){return {}}createBuffer(_,n){return {getChannelData(){return new Float32Array(n)}}}
   resume(){stats.resumes++;this.state='running';return Promise.resolve()}}
- const store={m:{...saved},getItem(k){return k in this.m?this.m[k]:null},setItem(k,v){this.m[k]=String(v)}};
+ const store={m:{"gameofmicrobes-lang-v1":"en",...saved},getItem(k){return k in this.m?this.m[k]:null},setItem(k,v){this.m[k]=String(v)}};
  const ctx={console,AudioContext,Float32Array,window:null,document:{hidden:false,getElementById:element,querySelectorAll:()=>[],querySelector:()=>null,addEventListener(type,fn,cap){(docEvents[type]??=[]).push(fn)}},localStorage:store,requestAnimationFrame(){},confirm:()=>true,addEventListener(){}};
  ctx.window=ctx;vm.createContext(ctx);vm.runInContext(js,ctx);
  const fire=type=>(docEvents[type]||[]).forEach(fn=>fn({type}));

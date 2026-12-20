@@ -12,7 +12,7 @@ class AudioContext{
 }
 const el={textContent:'',setAttribute(){}};
 const ctx={console,AudioContext,Float32Array,localStorage:{getItem(){return null},setItem(){}},$(){return el}};
-ctx.window=ctx;vm.createContext(ctx);
+ctx.tr=s=>s;ctx.esc=s=>String(s);ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext('let sound=false,ac=null,screenMode="intro",helpOpen=false,state={chapter:0};'+source,ctx);
 const r=s=>vm.runInContext(s,ctx);
 assert.equal(r('chipTracks.length'),6);
