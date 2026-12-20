@@ -68,10 +68,14 @@ function closeNav(){if(navReturn==="intro")intro();else if(navReturn==="pause")p
 bind("navButton",()=>screenMode==="nav"?closeNav():openNav());
 const navCmd=cmd;
 cmd=function(k){if(screenMode==="nav"){if(["a","b","start","select"].includes(k))closeNav();return}navCmd(k)};
-window.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="m"&&!e.repeat){e.preventDefault();if(screenMode==="nav")closeNav();else openNav()}});
+window.addEventListener("keydown",e=>{if(!mixerOpen&&e.key.toLowerCase()==="m"&&!e.repeat){e.preventDefault();if(screenMode==="nav")closeNav();else openNav()}});
 const coarseObjectives=objectiveList;
 objectiveList=function(){let list=coarseObjectives();if(state.chapter===0)return [...list,...labSpots.map(s=>["Collect "+s.name,state.collected.includes(s.id),""])];if(state.chapter===1)return [...list,...soilSpots.map(s=>["Scan "+s.name,state.scanned.includes(s.id),""])];if(state.chapter===2)return [...list,...rootSites.map((s,i)=>["Root cell "+(i+1),state.exchanges.includes(s.id),""])];if(state.chapter===4)return [...list,...stormDrains.map(s=>[s.name,state.drains.includes(s.id),""]),...stormTrees.map(s=>[s.name,state.isolated.includes(s.id),state.surveyed.includes(s.id)&&!state.isolated.includes(s.id)?"surveyed":""])];return list};
 
 const stepWithoutHelp=step;step=function(dt){if(!helpOpen)stepWithoutHelp(dt)};
 const cmdWithoutHelp=cmd;cmd=function(k){if(helpOpen){if(k==="b"||k==="start")setHelp(false);return}cmdWithoutHelp(k)};
 requestAnimationFrame(fitMobileGame);
+
+const stepWithHelp=step;step=function(dt){if(!mixerOpen)stepWithHelp(dt)};
+const commandWithHelp=cmd;cmd=function(k){if(!mixerOpen)commandWithHelp(k)};
+chipMixerInit();

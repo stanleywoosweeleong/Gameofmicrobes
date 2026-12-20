@@ -32,8 +32,8 @@ let state=load(),player={x:54,y:181,dir:"down",walk:0},energy=100,screenMode="in
 const save=()=>{if(practiceMode)return;try{localStorage.setItem("microbescope-campaign-v2",JSON.stringify(state))}catch{}};
 function addXP(n){state.xp+=n;save();syncHUD()}
 function discover(id){if(id!=null&&!state.found.includes(id))state.found.push(id)}
-function tone(kind="click"){if(!sound)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume().catch(()=>{});let notes=kind==="win"?[392,523,659,784,1047]:kind==="hit"?[220,147]:kind==="pickup"?[523,784]:[440];notes.forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain(),start=ac.currentTime+i*.075;o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.025,start);g.gain.exponentialRampToValueAtTime(.001,start+.12);o.connect(g).connect(ac.destination);o.start(start);o.stop(start+.13)})}catch{}}
-$("sound").onclick=()=>{sound=!sound;$("sound").textContent=sound?"♫ Sound on":"♫ Sound off";$("sound").setAttribute("aria-pressed",String(sound));tone()};
+function tone(kind="click"){chipEffect(kind)}
+$("sound").onclick=()=>{chipSetSound(!sound);if(sound)tone("click")};
 function atStart(){let start=state.chapter===0?{x:50,y:180}:state.chapter===1?{x:58,y:202}:rootOrigin;player={...start,dir:"down",walk:0};energy=100;invuln=0;lastRoot=rootOrigin;trail=state.chapter===2?[[start.x,start.y]]:[];toastTime=0}
 function goal(){if(state.chapter===0)return state.analysed.length===3?"Return to the microscope":"Slides "+state.collected.length+"/3 · analysed "+state.analysed.length+"/3";if(state.chapter===1)return "Soil scans "+state.scanned.length+"/5";return "Root exchanges "+state.exchanges.length+"/3"}
 let lastStatus="";
@@ -83,8 +83,7 @@ function drawRoot(){maps[2].forEach(particle);rootLine([[0,200],[50,198],[110,19
  for(let s of minerals){let done=state.harvested.includes(s.id);px(s.x-10,s.y-6,20,12,"#56483c");px(s.x-8,s.y-8,16,14,done?"#76674f":"#8a9e9d");px(s.x-5,s.y-6,9,10,done?"#938367":"#bfd1d1");if(!done)txt("P",s.x,s.y+3,"#34494b",10,"center");marker(s.x,s.y-2,"#c3e0de",done);label(done?"DEPLETED":"PHOSPHATE",s.x,s.y-33)}
  if(trail.length>1){line(trail,"#7b9a67",4);line(trail,"#d9d7aa",2)}for(let r of rootSites)cellRoot(r,state.exchanges.includes(r.id));px(rootOrigin.x-12,rootOrigin.y-9,24,18,"#8bab78");txt("C",rootOrigin.x,rootOrigin.y+3,"#385e45",10,"center");label("CARBON ROOT",rootOrigin.x,rootOrigin.y-19);let x=player.x,y=player.y;px(x-5,y-5,11,11,"#5e8b68");px(x-3,y-3,7,7,"#d7ecb5");px(x-1,y-3,4,4,"#f2f4d2")}
 function draw(){let cx=clamp(player.x-W/2,0,MW-W),cy=clamp(player.y-H/2,0,MH-H);ctx.save();ctx.translate(-Math.floor(cx),-Math.floor(cy));drawTiles(cx,cy);if(state.chapter===0)drawLab();else if(state.chapter===1)drawSoil();else drawRoot();ctx.restore()}
-let musicClock=0,musicBeat=0;
-function musicStep(dt){if(!sound||screenMode!=="world"||!ac||ac.state!=="running")return;musicClock+=dt;let period=state.chapter>=3?.23:.34;if(musicClock<period)return;musicClock-=period;let seq=state.chapter>=3?[48,55,60,55,50,57,62,57,53,60,65,60,50,57,62,57]:[48,60,55,64,53,65,60,67,50,62,57,65,47,59,55,62],m=seq[musicBeat++%seq.length];try{let o=ac.createOscillator(),g=ac.createGain(),start=ac.currentTime;o.type="triangle";o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(.012,start);g.gain.exponentialRampToValueAtTime(.001,start+.12);o.connect(g).connect(ac.destination);o.start(start);o.stop(start+.14)}catch{}}
+function musicStep(){chipMusicStep()}
 function frame(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;step(dt);musicStep(dt);draw();requestAnimationFrame(frame)}
 function picture(c){let d=c.art();return '<svg class="il" data-stain="'+c.mode+'" data-gram="'+(d.gram||"")+'" viewBox="0 0 340 284" role="img" aria-label="'+esc(c.shape)+'"><defs><clipPath id="specclip"><circle cx="170" cy="140" r="124"/></clipPath></defs><circle cx="170" cy="140" r="129" fill="#93a98d"/><g clip-path="url(#specclip)"><circle class="fieldbg" cx="170" cy="140" r="124"/>'+d.field+'</g></svg>'}
 function releaseKeys(){pressed.clear();held.clear();document.querySelectorAll(".pressed").forEach(b=>b.classList.remove("pressed"))}
@@ -164,7 +163,7 @@ window.addEventListener("resize",measureGameViewport);
 window.visualViewport?.addEventListener("resize",measureGameViewport);
 if(typeof ResizeObserver==="function"&&playArea){let stageObserver=new ResizeObserver(measureGameStage);stageObserver.observe(playArea)}
 const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right",z:"a",x:"b",j:"select",Enter:"start",Escape:"b"};
-window.addEventListener("keydown",e=>{if(e.target?.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;let k=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(!e.repeat)down(k,"k"+e.code)});
+window.addEventListener("keydown",e=>{if(mixerOpen)return;if(e.target?.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;let k=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(!e.repeat)down(k,"k"+e.code)});
 window.addEventListener("keyup",e=>up("k"+e.code));window.addEventListener("blur",releaseKeys);document.addEventListener("visibilitychange",()=>{if(document.hidden){releaseKeys();save()}});window.addEventListener("pagehide",save);window.addEventListener("orientationchange",()=>{releaseKeys();setTimeout(fitMobileGame,220)});
 /* Arcade expansion — two additional chapters. All resource, time and damage units are fictional. */
 chapterInfo.push(
@@ -207,14 +206,14 @@ function floating(x,y,v,c){effects.push({type:"text",x,y,text:v,life:.85,max:.85
 function tickFx(dt){for(let f of effects){f.life-=dt;if(f.type==="spark"){f.x+=f.vx*dt;f.y+=f.vy*dt}if(f.type==="text")f.y-=18*dt}effects=effects.filter(f=>f.life>0)}
 function drawFx(){for(let f of effects){ctx.save();ctx.globalAlpha=clamp(f.life/f.max,0,1);if(f.type==="spark")px(f.x,f.y,2,2,f.color);else if(f.type==="text")txt(f.text,f.x,f.y,f.color,9,"center");else{ctx.strokeStyle=f.color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1-f.life/f.max)*.75+f.r*.25,0,Math.PI*2);ctx.stroke()}ctx.restore()}}
 function arenaAttack(){if(screenMode!=="world"||attackCd>0||waveWait>0)return;let coil=bio==="tricho",r=coil?44:82,damage=coil?38:23;attackCd=coil?.45:.74;
- ringEffect(player.x,player.y,r,coil?"#9df4a5":"#8ae9e4");tone("click");let hits=0;
+ ringEffect(player.x,player.y,r,coil?"#9df4a5":"#8ae9e4");tone("attack");let hits=0;
  for(let e of enemies){if(e.hp<=0||dist(player,e)>r)continue;hits++;e.hp-=damage;e.flash=.20;e.stun=.18;let a=Math.atan2(e.y-player.y,e.x-player.x);e.x=clamp(e.x+Math.cos(a)*(coil?11:19),arenaBounds.x1,arenaBounds.x2);e.y=clamp(e.y+Math.sin(a)*(coil?11:19),arenaBounds.y1,arenaBounds.y2);sparks(e.x,e.y,coil?"#c0ed91":"#8be9ec",6);floating(e.x,e.y-10,"−"+damage,"#f8e8ae");
   if(e.hp<=0){combo=comboTimer>0?combo+1:1;comboTimer=3.6;state.bestCombo=Math.max(state.bestCombo,combo);floating(e.x,e.y-17,combo>1?combo+"× COMBO":"CLEAR!","#ccefa0");drops.push({x:e.x,y:e.y,life:12});tone("pickup")}
  }
  if(!hits)notify(coil?"Move closer to a hyphal front":"Move within the pulse radius",.8)
  if(enemies.every(e=>e.hp<=0)&&waveActive){waveActive=false;state.arenaWave++;addXP(160+state.arenaWave*40);tone("win");energy=Math.min(100,energy+25);waveWait=2.2;notify("WAVE CLEARED! +25 HP · "+(state.arenaWave<3?"Next wave incoming":"Arena complete"),2.3);save()}
 }
-function moveArcade(dt,baseSpeed){let dx=Number(pressed.has("right"))-Number(pressed.has("left")),dy=Number(pressed.has("down"))-Number(pressed.has("up"));if(pressed.has("b")&&dashCd<=0&&(dx||dy)){dashCd=1.55;dashTime=.20;invuln=Math.max(invuln,.28);ringEffect(player.x,player.y,22,"#dfefd5");tone("pickup")}
+function moveArcade(dt,baseSpeed){let dx=Number(pressed.has("right"))-Number(pressed.has("left")),dy=Number(pressed.has("down"))-Number(pressed.has("up"));if(pressed.has("b")&&dashCd<=0&&(dx||dy)){dashCd=1.55;dashTime=.20;invuln=Math.max(invuln,.28);ringEffect(player.x,player.y,22,"#dfefd5");tone("dash")}
  if(!dx&&!dy){player.walk=0;return}let mag=Math.hypot(dx,dy),speed=dashTime>0?baseSpeed*2.65:baseSpeed;let nx=dx/mag*speed*dt,ny=dy/mag*speed*dt;if(!solid(player.x+nx,player.y))player.x+=nx;if(!solid(player.x,player.y+ny))player.y+=ny;player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.walk+=dt*(dashTime>0?18:9)}
 function hurt(amount,message){if(invuln>0)return;if(practiceMode&&arcadeHard)amount+=5;energy=Math.max(0,energy-amount);invuln=1.1;floating(player.x,player.y-10,"−"+amount,"#f1a18b");sparks(player.x,player.y,"#f2ab8d",7);notify(message,1.4);tone("hit")}
 function stepArena(dt){arenaClock+=dt;attackCd=Math.max(0,attackCd-dt);comboTimer=Math.max(0,comboTimer-dt);if(comboTimer===0)combo=0;

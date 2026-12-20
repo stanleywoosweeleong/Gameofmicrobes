@@ -151,3 +151,19 @@ html{touch-action:manipulation;overscroll-behavior-x:none}
  #gameHelp.help-open .help,#gameHelp.help-open .note{display:block;font-size:12px;margin:8px 0;line-height:1.5}
  #closeHelp{display:inline-block;margin-top:8px;min-height:32px}
 }
+/* Chiptune mixer; kept out of the game viewport and independently scrollable. */
+#musicMixer{padding:4px 8px;white-space:nowrap;font-size:10px}
+#audioPanel{width:min(92vw,400px);max-height:calc(var(--visible-h,100dvh) - 18px);overflow:auto;padding:16px;background:#20372b;color:#e6efd6;border:1px solid #a8c58a;border-radius:14px;box-shadow:0 8px 38px #000b;touch-action:pan-y;font:13px system-ui}
+#audioPanel::backdrop{background:#071710b8}
+.audio-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.audio-panel-head h2{font:800 19px ui-monospace,monospace;margin:0;color:#d4eca5}
+#audioPanel label{display:flex;justify-content:space-between;font-weight:700;margin:8px 0 3px}
+#audioPanel input[type=range]{width:100%;accent-color:#c9e6a2;margin:4px 0 8px}
+#audioPanel select{width:100%;background:#15291e;color:#e6efd6;border:1px solid #78996e;border-radius:5px;padding:9px;font:inherit}
+#audioPanel button{border:0;border-radius:5px;background:#c9e6a2;color:#21392a;font:700 12px system-ui;padding:8px 12px;min-height:32px;cursor:pointer}
+.audio-panel-actions{display:flex;gap:7px;margin:8px 0}
+#audioPanel small{color:#b7c6ad}
+#audioPanel p{margin:5px 0;color:#ffe6a7}
+@media(orientation:landscape) and (max-height:540px){#audioPanel{padding:10px 12px}.audio-panel-head{margin-bottom:4px}#audioPanel label{margin-top:3px}#audioPanel input[type=range]{margin:0 0 2px}#audioPanel select{padding:5px}#audioPanel button{min-height:26px;padding:5px 9px}}
+@media(max-width:420px){.logo strong{font-size:12px}.logo small{font-size:7px}.logo-mark{font-size:25px}#musicMixer{font-size:9px;padding:6px 5px}.topActions{gap:2px}}
+@media(max-width:360px){.logo strong{font-size:10px}.logo small{display:none}.logo-mark{font-size:22px}.topActions .audio{padding:5px 5px;font-size:9px}}
