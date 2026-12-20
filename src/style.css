@@ -172,3 +172,20 @@ html{touch-action:manipulation;overscroll-behavior-x:none}
 @media(max-width:480px){.logo-mark.game-icon{width:27px;height:27px;border-radius:6px}.logo strong{font-size:11px;letter-spacing:.035em}.logo small{font-size:7px;letter-spacing:.12em}}
 @media(max-width:360px){.logo-mark.game-icon{width:23px;height:23px}.logo strong{font-size:9px}}
 @media(orientation:landscape) and (max-height:540px){.logo-mark.game-icon{width:23px;height:23px;border-radius:5px}.logo strong{font-size:11px}}
+
+/* v0.6.2: portrait phones. Mission cards and other screen overlays may grow
+   the screen into the spare console space instead of being cut off inside the
+   fixed 8:5 display. The canvas keeps its 8:5 shape at the top; the overlay
+   sits in the same grid cell, so the screen is never shorter than the game.
+   If a card is still taller than the space, its title and action buttons stay
+   pinned and only the middle scrolls. */
+.overlay{background:#152a23}
+@media (pointer:coarse) and (orientation:portrait){
+ main{--screen-cap:max(200px,calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 335px))}
+ .screen{display:grid;grid-template:minmax(0,auto)/minmax(0,1fr);aspect-ratio:auto;height:auto}
+ .screen canvas{grid-area:1/1;height:auto;aspect-ratio:8/5;align-self:start}
+ .screen>.overlay{grid-area:1/1;position:relative;inset:auto;max-height:var(--screen-cap)}
+ .screen:has(>.overlay:not([hidden])) .hud,.screen:has(>.overlay:not([hidden])) .statusline,.screen:has(>.overlay:not([hidden])) .prompt{visibility:hidden}
+ .overlay .mission-brief{height:auto;max-height:calc(var(--screen-cap) - 14px)}
+ .overlay .pause{min-height:100%}
+}
