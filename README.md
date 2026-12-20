@@ -1,4 +1,4 @@
-# MicrobeScope — Arcade Adventure (v0.4)
+# MicrobeScope — Arcade Adventure (v0.5)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
@@ -9,6 +9,7 @@ Open index.html in a normal web browser with JavaScript enabled. The game, illus
 - B / X: sprint in chapters 1–3, dash in chapters 4–5 (cooldown); back in menus
 - SELECT / J: journal; switches microbial abilities in the arena
 - START / Enter: pause or resume. Pause offers the field journal.
+- MAP / HINT (M): pause for a full map, individual checklist and current objective. Yellow markers are ready, green checks are completed, grey markers are not yet required. The white diamond shows your location. Follow the yellow route around obstacles; turn the guide off for exploration. In the arena, the button provides combat hints.
 - Sound: optional original synthesized tunes and game effects.
 - Arcade button at top: immediately open Quick Play.
 
@@ -34,4 +35,4 @@ python3 build.py rebuilds all code and embedded art into the HTML file.
 node src/test.cjs runs a full five-chapter logic test (mocked DOM/canvas).
 node src/balance-test.cjs runs continuous movement and combat through all 3 waves.
 node src/render-test.cjs (optional, requires @napi-rs/canvas) renders the new scenes for review.
-Actual Canvas2D scenes were rendered and inspected. Real browser layout, audio playback and device-specific touchscreen behavior remain unverified.
+Automated tests include the three-of-five soil-sample scenario, map status and route collision checks. Physical device-specific touchscreen behavior remains unverified.
