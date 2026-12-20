@@ -1,7 +1,7 @@
 /* Scoped offline shell for Game of Microbes. Network-first ensures updates
    deployed to GitHub Pages aren't hidden by a stale service-worker cache. */
 const PREFIX="gameofmicrobes-shell-";
-const CACHE=PREFIX+"v0.6.2";
+const CACHE=PREFIX+"v0.6.3";
 const ROOT=new URL("./",self.location.href);
 const files=["./","index.html","manifest.webmanifest","icons/game-192.png","icons/game-512.png","icons/game-maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 const urls=files.map(p=>new URL(p,ROOT).href);

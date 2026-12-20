@@ -189,3 +189,6 @@ html{touch-action:manipulation;overscroll-behavior-x:none}
  .overlay .mission-brief{height:auto;max-height:calc(var(--screen-cap) - 14px)}
  .overlay .pause{min-height:100%}
 }
+
+/* v0.6.3: console brand shows the game name on two lines. */
+.brandplate{line-height:.95;text-align:center;word-spacing:.18em}.brandplate span{display:block}

@@ -1,7 +1,7 @@
 {
   "id": "/Gameofmicrobes/",
   "name": "Game of Microbes",
-  "short_name": "Microbes",
+  "short_name": "Game of Microbes",
   "description": "Explore the hidden microbial world in a scientific handheld-style arcade adventure.",
   "start_url": "./",
   "scope": "./",
