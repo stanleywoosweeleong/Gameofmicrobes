@@ -1,0 +1,37 @@
+# MicrobeScope — Arcade Adventure (v0.4)
+Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
+
+Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
+
+## Controls
+- Direction pad / arrows / WASD: move
+- A / Z: interact, collect, capture, confirm; hold to repeat attacks in the arena
+- B / X: sprint in chapters 1–3, dash in chapters 4–5 (cooldown); back in menus
+- SELECT / J: journal; switches microbial abilities in the arena
+- START / Enter: pause or resume. Pause offers the field journal.
+- Sound: optional original synthesized tunes and game effects.
+- Arcade button at top: immediately open Quick Play.
+
+## Campaign
+1. Laboratory: collect three sample trays and complete three timed focus captures.
+2. Soil: navigate five decomposition sites, avoid moving grazers and recharge.
+3. Root partnership: grow a symbolic fungal hyphal tip, collect phosphorus and exchange nutrients at three root sites.
+4. Microbial warfare: three waves of animated fungal fronts. Switch between close-range Trichoderma coiling and wide-range Bacillus metabolite pulse. Hold A for repeated attacks, hold B while moving to dash; collect nutrients for HP. Combo chains and wave checkpoints.
+5. Monsoon Crisis: dynamic rain and moving runoff hazards. Open three symbolic drainage channels, then survey and isolate three affected durian sites. Return to the field station to complete the mission. Shelters restore power.
+
+Quick Play starts either of the two action chapters without changing saved campaign progress. Normal/Expert difficulty, separate best records, and restartable practice. Campaign objectives, XP, atlas and medals autosave on-device where localStorage is supported; current position/HP and incomplete waves reset at reopening.
+
+## Science
+The original MicrobeScope scientific illustrations and reference entries are adapted from https://github.com/stanleywoosweeleong/microbescope. The visuals are teaching schematics, not diagnostic images. Pixel art, time, pressure, health, attack damage, P/carbon units, and mechanics are fictional game abstractions. Strain-specific biocontrol mechanisms do not guarantee effectiveness. The drainage/isolation simulation is not a field control prescription or eradication claim.
+- Trichoderma mycoparasitism: https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2022.932839/full
+- Bacillus strain-specific lipopeptides: https://pmc.ncbi.nlm.nih.gov/articles/PMC4353342/
+- Phytophthora and tropical crop disease: https://www.aciar.gov.au/sites/default/files/legacy/node/598/mn114-part3.pdf
+- Soil food web: https://extension.colostate.edu/resource/the-living-soil/
+- AMF: https://invam.ku.edu/
+
+## Build and tests
+python3 build.py rebuilds all code and embedded art into the HTML file.
+node src/test.cjs runs a full five-chapter logic test (mocked DOM/canvas).
+node src/balance-test.cjs runs continuous movement and combat through all 3 waves.
+node src/render-test.cjs (optional, requires @napi-rs/canvas) renders the new scenes for review.
+Actual Canvas2D scenes were rendered and inspected. Real browser layout, audio playback and device-specific touchscreen behavior remain unverified.

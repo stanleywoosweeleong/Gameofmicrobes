@@ -1,0 +1,78 @@
+/* ---------- Stains (bacteria) ---------- */
+.il{--fb:#F6F1E2}
+.il .fieldbg{fill:var(--fb)}
+.il .c{stroke:rgba(0,0,0,.22);stroke-width:.6}
+.il .cS{fill:none;stroke-linecap:round}
+.il .halo{fill:none;stroke:transparent;stroke-linecap:round}
+.il .cap,.il .fla{display:none}
+.il .fla{fill:none;stroke-width:1.1;stroke-linecap:round}
+.il .sp{fill:#F3EEF7;stroke:#4B2A7A;stroke-width:.8}
+.il .cr{fill:#E9DFF2;stroke:#4B2A7A;stroke-width:.8}
+.il .gr{fill:#F3EEF7;opacity:.85}
+.il .mb{stroke:rgba(255,255,255,.55);stroke-width:.9;fill:none}
+/* Gram */
+.il[data-stain="gram"]{--fb:#F6F1E2}
+.il[data-stain="gram"][data-gram="pos"] .c,.il[data-stain="gram"][data-gram="var"] .c{fill:#5E3796}
+.il[data-stain="gram"][data-gram="pos"] .cS,.il[data-stain="gram"][data-gram="var"] .cS{stroke:#5E3796}
+.il[data-stain="gram"][data-gram="neg"] .c,.il[data-stain="gram"] .c.cn{fill:#D2577F}
+.il[data-stain="gram"][data-gram="neg"] .cS,.il[data-stain="gram"] .cS.cn{stroke:#D2577F}
+.il[data-stain="gram"][data-gram="mix"] .lab .c{fill:#5E3796}
+.il[data-stain="gram"][data-gram="mix"] .rho .c{fill:#D2577F}
+.il[data-stain="gram"] .sp{fill:#F3EEF7}
+/* Live, phase contrast */
+.il[data-stain="live"]{--fb:#8E918A}
+.il[data-stain="live"] .c{fill:#3E413C;stroke:#E2E5DB;stroke-width:1.3}
+.il[data-stain="live"] .cS{stroke:#3E413C}
+.il[data-stain="live"] .halo{stroke:#E2E5DB}
+.il[data-stain="live"] .sp{fill:#FFFFF4;stroke:#FFFFFF;stroke-width:1.2}
+.il[data-stain="live"] .cr{fill:#262824;stroke:#E2E5DB}
+.il[data-stain="live"] .gr{fill:#F4F4E8;opacity:1}
+.il[data-stain="live"] .mb{stroke:rgba(255,255,255,.3)}
+.il[data-stain="live"] .y{fill:#9EA196;stroke:#E8EBE1;stroke-width:1.4}
+.il[data-stain="live"] .vac{fill:#B6B9AE}
+/* Spore stain */
+.il[data-stain="spore"]{--fb:#F6F1E2}
+.il[data-stain="spore"] .c{fill:#D2577F}
+.il[data-stain="spore"] .cS{stroke:#D2577F}
+.il[data-stain="spore"] .sp{fill:#2E9B55;stroke:#1C6B39}
+.il[data-stain="spore"] .cr{fill:#E7B9C8;stroke:#A33A5E}
+/* Flagella */
+.il[data-stain="flag"]{--fb:#F2ECE6}
+.il[data-stain="flag"] .c{fill:#9B3554}
+.il[data-stain="flag"] .cS{stroke:#9B3554}
+.il[data-stain="flag"] .fla{display:inline;stroke:#9B3554}
+.il[data-stain="flag"] .sp{fill:#C9708C;stroke:#9B3554}
+/* Capsule (India ink) */
+.il[data-stain="caps"]{--fb:#2D2925}
+.il[data-stain="caps"] .cap{display:inline;fill:#F4EFE2}
+.il[data-stain="caps"] .c{fill:#7A4FB0}
+.il[data-stain="caps"] .cS{stroke:#7A4FB0}
+.il[data-stain="caps"] .sp{fill:#C7B4E2;stroke:#5B3C99}
+/* Fungi */
+.il{--hy:#BDB79A;--hyo:#8E8A70;--hyf:#E6E2CE}
+.il .fhs{fill:none;stroke:var(--hy);stroke-linecap:round;stroke-linejoin:round}
+.il .fho{fill:none;stroke:var(--hyo);stroke-linecap:round;stroke-linejoin:round}
+.il .fh{fill:var(--hyf);stroke:var(--hyo);stroke-width:1}
+.il[data-stain="natural"]{--fb:#EEF0E6}
+.il[data-stain="em"]{--fb:#2E2E33}
+.il[data-stain="cotton"]{--fb:#E9EEF6;--hy:#5C78C8;--hyo:#26408A;--hyf:#7189D0}
+.il[data-stain="stained"],.il[data-stain="field"]{--fb:#F6F1E2}
+.il[data-stain="plate"]{--fb:#3A332B}
+/* Yeast */
+.il .y{fill:#EDE6D0;stroke:#8D836A;stroke-width:1.2}
+.il .yd{fill:#EDE6D0;stroke:#8D836A;stroke-width:1.2}
+.il .vac{fill:#DCD3B8}
+.il .sep{stroke:#8D836A}
+.il .yhO{fill:none;stroke:#8D836A}.il .yhF{fill:none;stroke:#EDE6D0}
+.il[data-stain="mb"] .yhO{stroke:#6D7FA8}.il[data-stain="mb"] .yhF{stroke:#F4F6FA}.il[data-stain="mb"] .sep{stroke:#6D7FA8}
+.il[data-stain="mb"]{--fb:#EEF2F8}
+.il[data-stain="mb"] .y{fill:#F4F6FA;stroke:#6D7FA8}
+.il[data-stain="mb"] .yd{fill:#3E5BAE;stroke:#24397A}
+.il[data-stain="mb"] .vac{fill:#E2E7F1}
+/* Cyanobacteria */
+.il .cy{fill:#3F8A62;stroke:#2B6345;stroke-width:1}
+.il .het{fill:#E4DFA4;stroke:#8A8240;stroke-width:2.4}
+.il .het2{fill:#EFEBC2}
+.il .aki{fill:#5D7A2E;stroke:#3C521C;stroke-width:1.4}
+
+

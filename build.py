@@ -1,0 +1,7 @@
+from pathlib import Path
+root=Path(__file__).resolve().parent
+src=root/'src'
+css=(src/'style.css').read_text()+'\n'+(src/'stains.css').read_text()
+js='\n'.join((src/x).read_text() for x in ['art.js','art2.js','specimens.js','case-data.js','play.js'])
+html=(src/'index-template.html').read_text().replace('/* STYLE */',css).replace('/* CODE */',js)
+(root/'index.html').write_text(html)
