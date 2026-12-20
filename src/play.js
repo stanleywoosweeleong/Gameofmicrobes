@@ -28,11 +28,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 let practiceMode=false, campaignSnapshot=null;
 const initial=()=>({chapter:0,xp:0,found:[],collected:[],analysed:[],scanned:[],exchanges:[],phosphorus:0,harvested:[],finished:[],scores:[],retries:0,elapsed:0,complete:false,arenaWave:0,bestCombo:0,drains:[],isolated:[],surveyed:[]});
 function load(){try{let v=JSON.parse(localStorage.getItem("microbescope-campaign-v2"));if(v&&Number.isInteger(v.chapter)&&v.chapter>=0&&v.chapter<=4&&['found','collected','analysed','scanned','exchanges','harvested','finished','scores','drains','isolated','surveyed'].every(k=>Array.isArray(v[k]))&&Number.isFinite(v.xp)&&Number.isFinite(v.phosphorus))return {...initial(),...v}}catch{}return initial()}
-let state=load(),player={x:54,y:181,dir:"down",walk:0},energy=100,screenMode="intro",last=0,t=0,invuln=0,toastText="",toastTime=0,lastRoot=rootOrigin,trail=[],focusIndex=0,focusValue=0,focusTarget=0.53,focusDir=1,focusMisses=0,sound=false,ac=null,pressed=new Set(),held=new Map(),returnMode="world",journalTab="mission",padTouches=new Map();
+let state=load(),player={x:54,y:181,dir:"down",walk:0},energy=100,screenMode="intro",last=0,t=0,invuln=0,toastText="",toastTime=0,lastRoot=rootOrigin,trail=[],focusIndex=0,focusValue=0,focusTarget=0.53,focusDir=1,focusMisses=0,sound=chipSavedSound(),ac=null,pressed=new Set(),held=new Map(),returnMode="world",journalTab="mission",padTouches=new Map();
 const save=()=>{if(practiceMode)return;try{localStorage.setItem("microbescope-campaign-v2",JSON.stringify(state))}catch{}};
 function addXP(n){state.xp+=n;save();syncHUD()}
 function discover(id){if(id!=null&&!state.found.includes(id))state.found.push(id)}
 function tone(kind="click"){chipEffect(kind)}
+chipLabel();
 $("sound").onclick=()=>{chipSetSound(!sound);if(sound)tone("click")};
 function atStart(){let start=state.chapter===0?{x:50,y:180}:state.chapter===1?{x:58,y:202}:rootOrigin;player={...start,dir:"down",walk:0};energy=100;invuln=0;lastRoot=rootOrigin;trail=state.chapter===2?[[start.x,start.y]]:[];toastTime=0}
 function goal(){if(state.chapter===0)return state.analysed.length===3?"Return to the microscope":"Slides "+state.collected.length+"/3 · analysed "+state.analysed.length+"/3";if(state.chapter===1)return "Soil scans "+state.scanned.length+"/5";return "Root exchanges "+state.exchanges.length+"/3"}

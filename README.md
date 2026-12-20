@@ -1,7 +1,9 @@
-# Game of Microbes (v0.6.7)
+# Game of Microbes (v0.6.8)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
+
+v0.6.8: sound is on by default. Phones and browsers only allow sound after a tap, so the music starts on the first tap or key press anywhere, such as Begin Mission. Tap ♫ Sound on to mute; the game remembers that choice the next time it opens.
 
 v0.6.7: the game pauses itself when you switch to another app or lock the phone mid-mission; the D-pad follows a sliding thumb (8 directions, so diagonals work); sound wakes up again after an iPhone call or app switch; on a weak signal the installed game opens from its saved copy after 3.5 seconds instead of waiting for the network; the help line now says "A button or Z key"; and walking straight into the edge of an obstacle slides you round its corner.
 
@@ -31,7 +33,7 @@ Landscape uses the live visible viewport, with a non-scrolling game console, a c
 - SELECT / J: journal; switches microbial abilities in the arena
 - START / Enter: pause or resume. Pause offers the field journal.
 - MAP / HINT (M): pause for a full map, individual checklist and current objective. Yellow markers are ready, green checks are completed, grey markers are not yet required. The white diamond shows your location. Follow the yellow route around obstacles; turn the guide off for exploration. In the arena, the button provides combat hints.
-- Sound: six original looping chiptunes (title, lab, soil, roots, arena, monsoon) with two pulse voices, triangle bass and percussion/noise; music and effects levels are independently adjustable in MIX. Preview all tracks without leaving the current chapter. Sound starts only after user interaction.
+- Sound: six original looping chiptunes (title, lab, soil, roots, arena, monsoon) with two pulse voices, triangle bass and percussion/noise; music and effects levels are independently adjustable in MIX. Preview all tracks without leaving the current chapter. Sound is on by default and starts on the first tap or key press (browsers block audio before that); turning it off is remembered.
 - Arcade button at top: immediately open Quick Play.
 
 ## Campaign
@@ -54,6 +56,7 @@ The original MicrobeScope scientific illustrations and reference entries are ada
 ## Build and tests
 node src/pwa-test.cjs verifies manifest ID, icon dimensions, scope and mocked offline caching.
 node src/audio-test.cjs verifies the six arrangements and mocked WebAudio scheduling.
+node src/sound-default-test.cjs verifies sound is on by default, starts on the first tap or key press, and that muting is remembered.
 python3 build.py rebuilds all code and embedded art into the HTML file.
 node src/test.cjs runs a full five-chapter logic test (mocked DOM/canvas).
 node src/balance-test.cjs runs continuous movement and combat through all 3 waves.

@@ -40,7 +40,12 @@ function chipUnlock(){
  }catch{return false}
 }
 function chipLevel(node,value){if(node&&ac){node.gain.cancelScheduledValues(ac.currentTime);node.gain.setTargetAtTime(value,ac.currentTime,.025)}}
-function chipSetSound(on){sound=on;if(on&&!chipUnlock()){sound=false;}$("sound").textContent=sound?"♫ Sound on":"♫ Sound off";$("sound").setAttribute("aria-pressed",String(sound));chipLevel(chipMaster,sound?.82:0);if(!sound)chipStopMusic()}
+/* v0.6.8: sound is on by default. A player who turns it off keeps that choice on later launches. */
+const CHIP_SOUND_KEY="gameofmicrobes-sound-v1";
+function chipSavedSound(){try{return localStorage.getItem(CHIP_SOUND_KEY)!=="off"}catch{return true}}
+function chipRemember(on){try{localStorage.setItem(CHIP_SOUND_KEY,on?"on":"off")}catch{}}
+function chipLabel(){let b=$("sound");if(!b)return;b.textContent=sound?"♫ Sound on":"♫ Sound off";b.setAttribute("aria-pressed",String(sound))}
+function chipSetSound(on){sound=on;chipRemember(on);if(on&&!chipUnlock()){sound=false;}chipLabel();chipLevel(chipMaster,sound?.82:0);if(!sound)chipStopMusic()}
 function chipTrackNode(node,gain,bus,stop){node.connect(gain);gain.connect(bus);let entry={node,gain,bus};chipNodes.add(entry);node.onended=()=>{chipNodes.delete(entry);try{node.disconnect();gain.disconnect()}catch{}};node.stop(stop)}
 function chipOsc(note,at,duration,amp,wave,bus,endNote=null){
  if(!ac||!bus||amp<=0||!note)return;
@@ -85,9 +90,11 @@ function chipMusicStep(){
  }
 }
 /* v0.6.7: iPhones suspend audio after a call or app switch; wake it on return or on the next touch,
-   so "Sound on" never stays silent. */
-function chipWake(){if(sound&&ac&&ac.state!=="running")ac.resume().catch(()=>{})}
-if(typeof document!=="undefined"&&typeof document.addEventListener==="function"){document.addEventListener("visibilitychange",()=>{if(!document.hidden)chipWake()});document.addEventListener("pointerdown",chipWake,true);document.addEventListener("touchend",chipWake,true);document.addEventListener("keydown",chipWake,true)}
+   so "Sound on" never stays silent.
+   v0.6.8: browsers only allow audio after a tap or key press, so with sound on by default the first
+   tap or key press anywhere (Begin Mission, a game button, the D-pad) starts the audio and music. */
+function chipWake(){if(!sound)return;if(!ac){if(!chipUnlock()){sound=false;chipLabel()}return}if(ac.state!=="running")ac.resume().catch(()=>{})}
+if(typeof document!=="undefined"&&typeof document.addEventListener==="function"){document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ac)chipWake()});for(let type of ["pointerdown","touchend","mousedown","click","keydown"])document.addEventListener(type,chipWake,true)}
 function chipEffect(kind){
  if(!sound||!ac||ac.state!=="running"||!chipFx)return;
  let t=ac.currentTime+.012,seq=(notes,delta,len,amp=.22,wave="pulse25")=>notes.forEach((n,i)=>chipOsc(n,t+i*delta,len,amp,wave,chipFx));
