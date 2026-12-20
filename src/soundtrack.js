@@ -84,6 +84,10 @@ function chipMusicStep(){
   chipNext+=sixteenth;chipTick=(chipTick+1)%256
  }
 }
+/* v0.6.7: iPhones suspend audio after a call or app switch; wake it on return or on the next touch,
+   so "Sound on" never stays silent. */
+function chipWake(){if(sound&&ac&&ac.state!=="running")ac.resume().catch(()=>{})}
+if(typeof document!=="undefined"&&typeof document.addEventListener==="function"){document.addEventListener("visibilitychange",()=>{if(!document.hidden)chipWake()});document.addEventListener("pointerdown",chipWake,true);document.addEventListener("touchend",chipWake,true);document.addEventListener("keydown",chipWake,true)}
 function chipEffect(kind){
  if(!sound||!ac||ac.state!=="running"||!chipFx)return;
  let t=ac.currentTime+.012,seq=(notes,delta,len,amp=.22,wave="pulse25")=>notes.forEach((n,i)=>chipOsc(n,t+i*delta,len,amp,wave,chipFx));

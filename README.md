@@ -1,7 +1,9 @@
-# Game of Microbes (v0.6.6)
+# Game of Microbes (v0.6.7)
 Independent offline scientific adventure game, created for Stanley Woo. [Play on GitHub Pages](https://stanleywoosweeleong.github.io/Gameofmicrobes/).
 
 Open index.html in a normal web browser with JavaScript enabled. The game, illustrations, interface and original synthesized audio are embedded. Internet is only needed to follow optional source links. On mobile, if Files/attachment preview does not execute JavaScript, serve from your local computer using python3 -m http.server 8000 and open the corresponding LAN URL in your phone's browser.
+
+v0.6.7: the game pauses itself when you switch to another app or lock the phone mid-mission; the D-pad follows a sliding thumb (8 directions, so diagonals work); sound wakes up again after an iPhone call or app switch; on a weak signal the installed game opens from its saved copy after 3.5 seconds instead of waiting for the network; the help line now says "A button or Z key"; and walking straight into the edge of an obstacle slides you round its corner.
 
 The Share button in the top bar opens a share panel with an offline QR code of the game's address, Share on WhatsApp, Copy link and a link to more apps from Woo Brothers. The game pauses while the panel is open. Links shared on WhatsApp show a preview picture (`icons/og-image.png`). The top bar shows only the game icon, so the Arcade, Sound, MIX and Share buttons have room for larger labels. Regenerate the QR code and preview picture with `python3 make-share.py`, then `python3 build.py`.
 
@@ -19,12 +21,12 @@ Landscape uses the live visible viewport, with a non-scrolling game console, a c
 - Manifest: `manifest.webmanifest`; stable ID `/Gameofmicrobes/` (resolved at the Pages origin).
 - Start URL and scope are restricted to this game. The original MicrobeScope PWA is independent.
 - Dedicated PNG icons include 192px, 512px, maskable 512px, and 180px Apple touch icon. Regenerate with `python make-icons.py`.
-- The scoped service worker caches the game shell for offline use after a successful online load. Network-first navigation serves the latest online version; old game-specific caches are cleaned on activation.
+- The scoped service worker caches the game shell for offline use after a successful online load. Network-first navigation serves the latest online version, falling back to the saved copy after 3.5 seconds on a weak signal; old game-specific caches are cleaned on activation.
 - In Safari, use Share → Add to Home Screen. Existing saves use browser storage; installing can create a separate storage context on some devices, so do not delete your original web app solely to change the icon.
  
 ## Controls
-- Direction pad / arrows / WASD: move
-- A / Z: interact, collect, capture, confirm; hold to repeat attacks in the arena
+- Direction pad / arrows / WASD: move. On touch screens, slide your thumb across the pad to change direction; corners give diagonals.
+- A button / Z key (the keyboard A key moves left): interact, collect, capture, confirm; hold to repeat attacks in the arena
 - B / X: sprint in chapters 1–3, dash in chapters 4–5 (cooldown); back in menus
 - SELECT / J: journal; switches microbial abilities in the arena
 - START / Enter: pause or resume. Pause offers the field journal.

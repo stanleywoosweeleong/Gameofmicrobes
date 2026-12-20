@@ -28,7 +28,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 let practiceMode=false, campaignSnapshot=null;
 const initial=()=>({chapter:0,xp:0,found:[],collected:[],analysed:[],scanned:[],exchanges:[],phosphorus:0,harvested:[],finished:[],scores:[],retries:0,elapsed:0,complete:false,arenaWave:0,bestCombo:0,drains:[],isolated:[],surveyed:[]});
 function load(){try{let v=JSON.parse(localStorage.getItem("microbescope-campaign-v2"));if(v&&Number.isInteger(v.chapter)&&v.chapter>=0&&v.chapter<=4&&['found','collected','analysed','scanned','exchanges','harvested','finished','scores','drains','isolated','surveyed'].every(k=>Array.isArray(v[k]))&&Number.isFinite(v.xp)&&Number.isFinite(v.phosphorus))return {...initial(),...v}}catch{}return initial()}
-let state=load(),player={x:54,y:181,dir:"down",walk:0},energy=100,screenMode="intro",last=0,t=0,invuln=0,toastText="",toastTime=0,lastRoot=rootOrigin,trail=[],focusIndex=0,focusValue=0,focusTarget=0.53,focusDir=1,focusMisses=0,sound=false,ac=null,pressed=new Set(),held=new Map(),returnMode="world",journalTab="mission";
+let state=load(),player={x:54,y:181,dir:"down",walk:0},energy=100,screenMode="intro",last=0,t=0,invuln=0,toastText="",toastTime=0,lastRoot=rootOrigin,trail=[],focusIndex=0,focusValue=0,focusTarget=0.53,focusDir=1,focusMisses=0,sound=false,ac=null,pressed=new Set(),held=new Map(),returnMode="world",journalTab="mission",padTouches=new Map();
 const save=()=>{if(practiceMode)return;try{localStorage.setItem("microbescope-campaign-v2",JSON.stringify(state))}catch{}};
 function addXP(n){state.xp+=n;save();syncHUD()}
 function discover(id){if(id!=null&&!state.found.includes(id))state.found.push(id)}
@@ -43,10 +43,20 @@ function closest(list,r=28){let s=null,d=r;for(const p of list){let dd=dist(play
 function notify(msg,duration=2.5){toastText=msg;toastTime=duration}
 function currentAction(){if(state.chapter===0){let s=closest(labSpots);if(s)return state.collected.includes(s.id)?"Slide already collected":"A · Collect "+s.name;if(dist(player,bench)<34)return state.collected.length===3?"A · Analyse samples": "Collect all 3 trays first";return "Find the three glowing sample trays"}if(state.chapter===1){if(dist(player,dock)<33)return state.scanned.length===5?"A · Return to lab":"A · Recharge explorer";let s=closest(soilSpots);return s?(state.scanned.includes(s.id)?"Site recorded":"A · Scan "+s.name):"Avoid grazers · B boosts · dock recharges"}if(dist(player,rootOrigin)<30)return "A · Replenish carbon at connected root";let root=closest(rootSites,31);if(root)return state.exchanges.includes(root.id)?"A · Replenish at linked root":state.phosphorus>=2?"A · Exchange 2 P for carbon":"Need 2 P to establish exchange";let m=closest(minerals,29);return m?(state.harvested.includes(m.id)?"Phosphate site depleted":state.phosphorus>=4?"P storage full":"A · Acquire 2 P units"):"Grow the hyphal tip · gather P · visit roots"}
 function grazerPos(g){return {x:g.x+Math.sin(t*.75+g.phase)*g.rx,y:g.y+Math.cos(t*.91+g.phase)*g.ry}}
+/* v0.6.7: move with corner assist. Pressing straight into the edge of an obstacle
+   slides the player a few pixels sideways round the corner instead of stopping dead. */
+function slideMove(nx,ny){
+ let mx=false,my=false;
+ if(nx&&!solid(player.x+nx,player.y)){player.x+=nx;mx=true}
+ if(ny&&!solid(player.x,player.y+ny)){player.y+=ny;my=true}
+ const assist=(along,blockedX)=>{let stepLen=Math.abs(along);for(let o=1;o<=8;o++)for(let s of [-1,1]){let ok=true;for(let k=1;k<=o&&ok;k++)ok=blockedX?!solid(player.x,player.y+s*k):!solid(player.x+s*k,player.y);
+   if(ok&&(blockedX?!solid(player.x+along,player.y+s*o):!solid(player.x+s*o,player.y+along))){if(blockedX)player.y+=s*Math.min(stepLen,o);else player.x+=s*Math.min(stepLen,o);return}}};
+ if(nx&&!ny&&!mx)assist(nx,true);else if(ny&&!nx&&!my)assist(ny,false);
+}
 function step(dt){if(screenMode==="focus"){focusValue+=focusDir*dt*.72;if(focusValue>=1){focusValue=1;focusDir=-1}if(focusValue<=0){focusValue=0;focusDir=1}let p=$("focusPointer");if(p)p.style.left=(focusValue*100)+"%";let sv=document.querySelector(".focusui svg");if(sv)sv.style.filter="blur("+Math.round(Math.abs(focusValue-focusTarget)*8)+"px)";return}if(screenMode!=="world")return;state.elapsed+=dt;toastTime=Math.max(0,toastTime-dt);invuln=Math.max(0,invuln-dt);
  let dx=Number(pressed.has("right"))-Number(pressed.has("left")),dy=Number(pressed.has("down"))-Number(pressed.has("up")),moving=!!(dx||dy);
  if(moving){let b=pressed.has("b"),speed=state.chapter===0?(b?127:78):state.chapter===1?(b?142:91):(b?105:63);let mag=Math.hypot(dx,dy);dx=dx/mag*speed*dt;dy=dy/mag*speed*dt;let ox=player.x,oy=player.y;
-  if(!solid(player.x+dx,player.y))player.x+=dx;if(!solid(player.x,player.y+dy))player.y+=dy;
+  slideMove(dx,dy);
   let moved=Math.hypot(player.x-ox,player.y-oy);player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.walk+=dt*(b?16:10);
   if(state.chapter===1)energy-=moved*(b?.11:.05);if(state.chapter===2){energy-=moved*(b?.145:.095);let p=trail.at(-1);if(!p||Math.hypot(player.x-p[0],player.y-p[1])>5)trail.push([player.x,player.y]);if(trail.length>3800)trail.shift()}
  }else player.walk=0;
@@ -86,7 +96,7 @@ function draw(){let cx=clamp(player.x-W/2,0,MW-W),cy=clamp(player.y-H/2,0,MH-H);
 function musicStep(){chipMusicStep()}
 function frame(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;t+=dt;step(dt);musicStep(dt);draw();requestAnimationFrame(frame)}
 function picture(c){let d=c.art();return '<svg class="il" data-stain="'+c.mode+'" data-gram="'+(d.gram||"")+'" viewBox="0 0 340 284" role="img" aria-label="'+esc(c.shape)+'"><defs><clipPath id="specclip"><circle cx="170" cy="140" r="124"/></clipPath></defs><circle cx="170" cy="140" r="129" fill="#93a98d"/><g clip-path="url(#specclip)"><circle class="fieldbg" cx="170" cy="140" r="124"/>'+d.field+'</g></svg>'}
-function releaseKeys(){pressed.clear();held.clear();document.querySelectorAll(".pressed").forEach(b=>b.classList.remove("pressed"))}
+function releaseKeys(){pressed.clear();held.clear();padTouches.clear();document.querySelectorAll(".pressed").forEach(b=>b.classList.remove("pressed"))}
 function show(html,mode){screenMode=mode;releaseKeys();$("overlay").innerHTML=html;$("overlay").hidden=false;$("overlay").scrollTop=0}
 function resume(){screenMode="world";$("overlay").hidden=true;$("overlay").innerHTML="";releaseKeys();syncHUD();save()}
 function bind(id,fn){let el=$(id);if(el)el.onclick=fn}
@@ -130,13 +140,28 @@ function up(token){if(!held.has(token))return;let k=held.get(token);held.delete(
 const suppressNative=e=>{if(e.cancelable)e.preventDefault()};
 let pointerLast=new WeakMap();
 for(let b of controls){
- b.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;suppressNative(e);pointerLast.set(b,Date.now());try{b.setPointerCapture(e.pointerId)}catch{}down(b.dataset.key,"p"+e.pointerId)});
- for(let evt of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(evt,e=>{suppressNative(e);up("p"+e.pointerId)});
+ let dir=!!b.classList?.contains?.("dir");
+ if(!dir)b.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;suppressNative(e);pointerLast.set(b,Date.now());try{b.setPointerCapture(e.pointerId)}catch{}down(b.dataset.key,"p"+e.pointerId)});
+ if(!dir)for(let evt of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(evt,e=>{suppressNative(e);up("p"+e.pointerId)});
  // Safari can synthesize a second click; only genuine keyboard/assistive activations fall back to clicks.
  b.addEventListener("click",e=>{suppressNative(e);if(e.detail===0&&Date.now()-(pointerLast.get(b)||0)>650){down(b.dataset.key,"access"+b.dataset.key);up("access"+b.dataset.key)}});
  b.addEventListener("touchstart",suppressNative,{passive:false});b.addEventListener("contextmenu",suppressNative);
 }
-for(let evt of ["pointerup","pointercancel"])window.addEventListener(evt,e=>up("p"+e.pointerId));
+/* v0.6.7: the D-pad follows a sliding thumb. One finger on the pad sets the direction from its
+   position relative to the pad centre (8 ways, so diagonals work); rolling the thumb changes it. */
+const dpad=document.querySelector(".dpad");
+function padKeys(e){let r=dpad.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),dead=Math.min(r.width,r.height)*.12;
+ if(Math.hypot(x,y)<dead)return {x:null,y:null};let s=(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8;
+ return {x:[0,1,7].includes(s)?"right":[3,4,5].includes(s)?"left":null,y:[1,2,3].includes(s)?"down":[5,6,7].includes(s)?"up":null}}
+function padSet(id,keys){let cur=padTouches.get(id)||{x:null,y:null};for(let axis of ["x","y"]){let token="p"+id+axis;if(cur[axis]===keys[axis]&&(!keys[axis]||held.has(token)))continue;up(token);if(keys[axis])down(keys[axis],token)}padTouches.set(id,keys)}
+function padEnd(id){up("p"+id+"x");up("p"+id+"y");padTouches.delete(id)}
+if(dpad){
+ dpad.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;suppressNative(e);controls.filter(b=>b.classList?.contains?.("dir")).forEach(b=>pointerLast.set(b,Date.now()));try{dpad.setPointerCapture(e.pointerId)}catch{}padSet(e.pointerId,padKeys(e))});
+ dpad.addEventListener("pointermove",e=>{if(padTouches.has(e.pointerId))padSet(e.pointerId,padKeys(e))});
+ for(let evt of ["pointerup","pointercancel","lostpointercapture"])dpad.addEventListener(evt,e=>{suppressNative(e);padEnd(e.pointerId)});
+ dpad.addEventListener("touchstart",suppressNative,{passive:false});
+}
+for(let evt of ["pointerup","pointercancel"])window.addEventListener(evt,e=>{up("p"+e.pointerId);padEnd(e.pointerId)});
 const playArea=$("playArea");
 for(let evt of ["selectstart","contextmenu","dragstart","dblclick"])playArea?.addEventListener(evt,suppressNative);
 const gameHelp=$("gameHelp"),screenHelp=$("screenHelp");
@@ -164,7 +189,7 @@ window.visualViewport?.addEventListener("resize",measureGameViewport);
 if(typeof ResizeObserver==="function"&&playArea){let stageObserver=new ResizeObserver(measureGameStage);stageObserver.observe(playArea)}
 const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right",z:"a",x:"b",j:"select",Enter:"start",Escape:"b"};
 window.addEventListener("keydown",e=>{if(mixerOpen)return;if(e.target?.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;let k=keyMap[e.key]||keyMap[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(!e.repeat)down(k,"k"+e.code)});
-window.addEventListener("keyup",e=>up("k"+e.code));window.addEventListener("blur",releaseKeys);document.addEventListener("visibilitychange",()=>{if(document.hidden){releaseKeys();save()}});window.addEventListener("pagehide",save);window.addEventListener("orientationchange",()=>{releaseKeys();setTimeout(fitMobileGame,220)});
+window.addEventListener("keyup",e=>up("k"+e.code));window.addEventListener("blur",releaseKeys);document.addEventListener("visibilitychange",()=>{if(document.hidden){releaseKeys();save();if(screenMode==="world")pause()}});window.addEventListener("pagehide",save);window.addEventListener("orientationchange",()=>{releaseKeys();setTimeout(fitMobileGame,220)});
 /* Arcade expansion — two additional chapters. All resource, time and damage units are fictional. */
 chapterInfo.push(
  {title:"Microbial Warfare",subtitle:"Chapter 4 • Petri dish arena",story:"A simulated fungal colony is spreading across the agar. Switch between Trichoderma and Bacillus models, dodge growing hyphal fronts and survive three waves.",task:"A attacks (hold to repeat), B dashes, SELECT switches between two microbial abilities. Clear all 3 waves.",reward:"Storm response kit",kit:"Biocontrol avatars",ref:"https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2022.932839/full"},
@@ -214,7 +239,7 @@ function arenaAttack(){if(screenMode!=="world"||attackCd>0||waveWait>0)return;le
  if(enemies.every(e=>e.hp<=0)&&waveActive){waveActive=false;state.arenaWave++;addXP(160+state.arenaWave*40);tone("win");energy=Math.min(100,energy+25);waveWait=2.2;notify("WAVE CLEARED! +25 HP · "+(state.arenaWave<3?"Next wave incoming":"Arena complete"),2.3);save()}
 }
 function moveArcade(dt,baseSpeed){let dx=Number(pressed.has("right"))-Number(pressed.has("left")),dy=Number(pressed.has("down"))-Number(pressed.has("up"));if(pressed.has("b")&&dashCd<=0&&(dx||dy)){dashCd=1.55;dashTime=.20;invuln=Math.max(invuln,.28);ringEffect(player.x,player.y,22,"#dfefd5");tone("dash")}
- if(!dx&&!dy){player.walk=0;return}let mag=Math.hypot(dx,dy),speed=dashTime>0?baseSpeed*2.65:baseSpeed;let nx=dx/mag*speed*dt,ny=dy/mag*speed*dt;if(!solid(player.x+nx,player.y))player.x+=nx;if(!solid(player.x,player.y+ny))player.y+=ny;player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.walk+=dt*(dashTime>0?18:9)}
+ if(!dx&&!dy){player.walk=0;return}let mag=Math.hypot(dx,dy),speed=dashTime>0?baseSpeed*2.65:baseSpeed;let nx=dx/mag*speed*dt,ny=dy/mag*speed*dt;slideMove(nx,ny);player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.walk+=dt*(dashTime>0?18:9)}
 function hurt(amount,message){if(invuln>0)return;if(practiceMode&&arcadeHard)amount+=5;energy=Math.max(0,energy-amount);invuln=1.1;floating(player.x,player.y-10,"−"+amount,"#f1a18b");sparks(player.x,player.y,"#f2ab8d",7);notify(message,1.4);tone("hit")}
 function stepArena(dt){arenaClock+=dt;attackCd=Math.max(0,attackCd-dt);comboTimer=Math.max(0,comboTimer-dt);if(comboTimer===0)combo=0;
  moveArcade(dt,bio==="tricho"?89:103);if(waveWait>0){waveWait=Math.max(0,waveWait-dt);if(waveWait===0&&!waveActive){if(state.arenaWave>=3){finishChapter();return}newWave()}return}
